@@ -7,7 +7,8 @@
 <title>FOOTBALL QUIZ</title>
 <style>
 :root{--blue:#087cff;--gold:#ffd45a;--bg:#061329;--panel:#10264a}
-*{box-sizing:border-box} body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at 50% 5%,#174c8a,#07152d 52%,#030914);color:#fff;min-height:100vh}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at 50% 5%,#174c8a,#07152d 52%,#030914);color:#fff;min-height:100vh}
 .wrap{max-width:520px;margin:auto;padding:16px 14px 30px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .pill{background:#10264a;border:1px solid #398cff;border-radius:18px;padding:9px 12px;font-weight:bold}
@@ -29,6 +30,15 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid #5795dc;backgr
 .feedback{text-align:center;min-height:28px;margin-top:12px;font-weight:bold}
 .gold{color:var(--gold)} .smallbtn{background:#233f67;color:#fff;margin-top:10px;width:100%}
 footer{text-align:center;color:#92afd5;font-size:12px;margin-top:18px}
+.photo-card{margin:12px 0 16px;padding:10px;border:1px solid #3976b8;border-radius:18px;background:#06152b}
+.photo-title{display:flex;justify-content:space-between;gap:8px;color:#d9eaff;font-size:13px;margin-bottom:9px}
+.photo-window{height:270px;max-width:330px;margin:auto;position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(145deg,#153e70,#061329);border:1px solid #548ac2}
+.photo-window img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:center 16%}
+.photo-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#bdd0ec;font-size:14px}
+.reveal-mask{position:absolute;inset:0;background:#061329;pointer-events:none;transition:clip-path .45s ease;clip-path:inset(0 0 0 0)}
+.reveal-mask.revealed{clip-path:inset(var(--reveal) 0 0 0)}
+.reveal-note{text-align:center;color:#ffd45a;font-size:12px;margin-top:8px}
+@media(max-width:380px){.photo-window{height:235px}}
 </style>
 </head>
 <body>
@@ -44,21 +54,30 @@ footer{text-align:center;color:#92afd5;font-size:12px;margin-top:18px}
     <div class="hero">
       <div class="ball">⚽🏆</div>
       <h2>هل تعرف اللاعب؟</h2>
-      <p>جاوب على الأسئلة واجمع النقاط!</p>
+      <p>صورة اللاعب تتكشف بالتدريج… ركّز وخمّن!</p>
       <button class="primary" onclick="startGame()">ابدأ اللعب</button>
     </div>
     <div class="grid">
       <button class="tile" onclick="showInfo('كل جولة فيها 4 أسئلة، ومجموعها 5 نقاط.')">📊 نظام النقاط</button>
       <button class="tile" onclick="showInfo('عندك قلبان في كل جولة ❤️❤️')">❤️ القلوب</button>
-      <button class="tile" onclick="showInfo('في النسخة القادمة نضيف البطولات والأندية.')">🏆 البطولات</button>
-      <button class="tile" onclick="showInfo('هذه أول نسخة تجريبية، وسنطوّرها معاً!')">⚙️ حول اللعبة</button>
+      <button class="tile" onclick="showInfo('كل إجابة خاطئة تكشف جزءاً جديداً من الصورة وتخصم قلباً.')">🧩 كشف الصورة</button>
+      <button class="tile" onclick="showInfo('هذه نسخة تجريبية قابلة للتطوير.')">⚙️ حول اللعبة</button>
     </div>
-    <div class="panel muted">النسخة التجريبية الأولى — تعمل على هاتف Android من المتصفح.</div>
+    <div class="panel muted">كل جولة: الجنسية 1 نقطة · النادي 1 · المركز 1 · الاسم 2 نقاط.</div>
   </section>
 
   <section id="game" class="hidden">
     <div class="panel">
       <div class="muted" id="step">السؤال 1 من 4</div>
+      <div class="photo-card">
+        <div class="photo-title"><span>🔎 اكتشف اللاعب</span><span id="revealLevel">المرحلة 1 من 6</span></div>
+        <div class="photo-window">
+          <img id="playerPhoto" alt="صورة اللاعب" />
+          <div id="photoPlaceholder" class="photo-placeholder">أضف رابط صورة اللاعب في الكود<br>لتبدأ مراحل الكشف</div>
+          <div id="revealMask" class="reveal-mask"></div>
+        </div>
+        <div class="reveal-note" id="revealHint">الظاهر الآن: الشعر فقط</div>
+      </div>
       <div class="question" id="question">جنسية اللاعب؟</div>
       <div id="choices" class="answers"></div>
       <div id="nameEntry" class="hidden">
@@ -83,17 +102,44 @@ footer{text-align:center;color:#92afd5;font-size:12px;margin-top:18px}
   <footer>FOOTBALL QUIZ · صنعناها خطوة بخطوة ⚽</footer>
 </div>
 <script>
+// غيّر هذا الرابط برابط صورة واحدة واضحة وعالية الجودة للاعب، ويفضّل أن يكون الوجه في أعلى الصورة.
+const PLAYER_IMAGE_URL = "PASTE_PLAYER_IMAGE_URL_HERE";
+
 const player={name:"كريستيانو رونالدو",nationality:"البرتغال",club:"النصر",position:"مهاجم"};
-let q=0,score=0,hearts=2,answered=false;
+// نسب الكشف من أعلى الصورة إلى أسفلها: شعر، جبهة، عينان، أنف، وجه، الصورة كاملة.
+const revealStages=[
+ {amount:9,hint:"الظاهر الآن: الشعر فقط"},
+ {amount:19,hint:"ظهر الشعر والجبهة"},
+ {amount:34,hint:"ظهرت العينان وأعلى الوجه"},
+ {amount:52,hint:"ظهر الأنف ومنتصف الوجه"},
+ {amount:76,hint:"ظهر معظم الوجه"},
+ {amount:100,hint:"ظهرت الصورة كاملة"}
+];
+let q=0,score=0,hearts=2,answered=false,revealIndex=0;
 const questions=[
  {title:"ما جنسية هذا اللاعب؟",opts:["البرتغال","الأرجنتين","البرازيل","فرنسا"],correct:"البرتغال",points:1},
  {title:"ما النادي الذي يلعب له في هذه الجولة؟",opts:["النصر","ريال مدريد","مانشستر يونايتد","برشلونة"],correct:"النصر",points:1},
  {title:"ما مركز اللاعب؟",opts:["حارس مرمى","مدافع","وسط ميدان","مهاجم"],correct:"مهاجم",points:1},
- {title:"اكتب اسم اللاعب",name:true,correct:"كريستيانو رونالدو",points:2}
+ {title:"اكتب اسم اللاعب كاملاً",name:true,correct:"كريستيانو رونالدو",points:2}
 ];
 function show(id){["home","game","result"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
 function update(){document.getElementById("score").textContent=score;document.getElementById("hearts").textContent=hearts}
-function startGame(){q=0;score=0;hearts=2;update();show("game");render()}
+function setupPhoto(){
+ const img=document.getElementById("playerPhoto"),placeholder=document.getElementById("photoPlaceholder");
+ if(PLAYER_IMAGE_URL==="PASTE_PLAYER_IMAGE_URL_HERE"||!PLAYER_IMAGE_URL){img.removeAttribute("src");placeholder.classList.remove("hidden")}
+ else {img.src=PLAYER_IMAGE_URL;img.onerror=()=>placeholder.classList.remove("hidden");img.onload=()=>placeholder.classList.add("hidden")}
+ revealIndex=0;paintReveal();
+}
+function paintReveal(){
+ const stage=revealStages[Math.min(revealIndex,revealStages.length-1)];
+ const mask=document.getElementById("revealMask");
+ mask.style.setProperty("--reveal",stage.amount+"%");
+ mask.classList.add("revealed");
+ document.getElementById("revealLevel").textContent=`المرحلة ${Math.min(revealIndex+1,6)} من 6`;
+ document.getElementById("revealHint").textContent=stage.hint;
+}
+function revealMore(){revealIndex=Math.min(revealIndex+1,revealStages.length-1);paintReveal()}
+function startGame(){q=0;score=0;hearts=2;update();show("game");setupPhoto();render()}
 function render(){
  answered=false;let item=questions[q];
  document.getElementById("step").textContent=`السؤال ${q+1} من 4 · قيمة السؤال ${item.points} ${item.points===1?"نقطة":"نقطتان"}`;
@@ -106,9 +152,25 @@ function render(){
  document.getElementById("choices").innerHTML="";
  if(!item.name)item.opts.forEach(v=>{let b=document.createElement("button");b.className="answer";b.textContent=v;b.onclick=()=>check(v);document.getElementById("choices").appendChild(b)});
 }
-function check(value){if(answered)return;answered=true;const item=questions[q];if(value===item.correct){score+=item.points;document.getElementById("feedback").textContent="إجابة صحيحة! أحسنت 🎉";document.getElementById("feedback").style.color="#65f59a"}else{hearts--;document.getElementById("feedback").textContent="إجابة غير صحيحة، خسرت قلباً ❤️";document.getElementById("feedback").style.color="#ff9b9b"}update();afterAnswer()}
+function check(value){
+ if(answered)return;answered=true;const item=questions[q];
+ if(value===item.correct){
+   score+=item.points;
+   document.getElementById("feedback").textContent="إجابة صحيحة! أحسنت 🎉";
+   document.getElementById("feedback").style.color="#65f59a";
+ }else{
+   hearts--;
+   revealMore();
+   document.getElementById("feedback").textContent="إجابة خاطئة! انكشف جزء جديد وخسرت قلباً ❤️";
+   document.getElementById("feedback").style.color="#ff9b9b";
+ }
+ update();afterAnswer();
+}
 function checkName(){let value=document.getElementById("playerName").value.trim().toLowerCase();if(!value)return;check(value===player.name.toLowerCase()?player.name:value)}
-function afterAnswer(){if(hearts<=0){document.getElementById("next").textContent="عرض النتيجة";}else{document.getElementById("next").textContent=q===3?"عرض النتيجة":"السؤال التالي ←"}document.getElementById("next").classList.remove("hidden")}
+function afterAnswer(){
+ document.getElementById("next").textContent=(hearts<=0||q===3)?"عرض النتيجة":"السؤال التالي ←";
+ document.getElementById("next").classList.remove("hidden");
+}
 function nextQuestion(){if(hearts<=0||q===3){document.getElementById("finalScore").textContent=score;show("result");return}q++;render()}
 function goHome(){show("home")}
 function showInfo(message){alert(message)}
