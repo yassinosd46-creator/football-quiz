@@ -2,10 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07152d">
 <title>FOOTBALL QUIZ</title>
-
 <style>
 :root {
   --blue:#087cff;
@@ -14,7 +13,9 @@
   --panel:#10264a;
 }
 
-* { box-sizing:border-box; }
+* {
+  box-sizing:border-box;
+}
 
 body {
   margin:0;
@@ -34,7 +35,6 @@ body {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:8px;
 }
 
 .pill {
@@ -48,15 +48,12 @@ body {
 h1 {
   text-align:center;
   font-size:34px;
-  line-height:1.05;
   margin:20px 0 5px;
-  text-shadow:0 3px 0 #003b83;
 }
 
 .sub {
   text-align:center;
   color:#c5d9f7;
-  margin:0 0 18px;
 }
 
 .hero {
@@ -68,12 +65,12 @@ h1 {
   box-shadow:0 0 24px #087cff55;
 }
 
-.ball { font-size:62px; }
+.ball {
+  font-size:62px;
+}
 
 .hero h2 {
-  margin:5px 0;
   color:var(--gold);
-  font-size:24px;
 }
 
 button {
@@ -91,7 +88,6 @@ button {
   background:linear-gradient(#35e66f,#07953c);
   color:#041b0d;
   font-size:20px;
-  box-shadow:0 4px 0 #05652c;
   margin-top:15px;
 }
 
@@ -116,8 +112,14 @@ button {
   padding:14px;
 }
 
-.hidden { display:none!important; }
-.muted { color:#bdd0ec; font-size:13px; }
+.hidden {
+  display:none!important;
+}
+
+.muted {
+  color:#bdd0ec;
+  font-size:13px;
+}
 
 .question {
   font-size:21px;
@@ -138,10 +140,6 @@ button {
   min-height:54px;
 }
 
-.answer:active,.tile:active {
-  transform:scale(.98);
-}
-
 input {
   width:100%;
   padding:14px;
@@ -160,7 +158,9 @@ input {
   font-weight:bold;
 }
 
-.gold { color:var(--gold); }
+.gold {
+  color:var(--gold);
+}
 
 .smallbtn {
   background:#233f67;
@@ -169,14 +169,7 @@ input {
   width:100%;
 }
 
-footer {
-  text-align:center;
-  color:#92afd5;
-  font-size:12px;
-  margin-top:18px;
-}
-
-/* PLAYER PHOTO */
+/* PIXEL REVEAL */
 
 .photo-card {
   margin:12px 0 16px;
@@ -196,120 +189,66 @@ footer {
 }
 
 .photo-window {
-  height:270px;
-  max-width:330px;
-  margin:auto;
   position:relative;
+  width:100%;
+  max-width:330px;
+  height:270px;
+  margin:auto;
   overflow:hidden;
   border-radius:12px;
-  background:linear-gradient(145deg,#153e70,#061329);
+  background:#061329;
   border:1px solid #548ac2;
+  isolation:isolate;
 }
 
-.photo-window img {
-  position:absolute;
+#pixelCanvas {
+  display:block;
   width:100%;
   height:100%;
-  inset:0;
   object-fit:contain;
-  object-position:center center;
-  filter:brightness(.10) contrast(1.08) saturate(.82);
-  transition:filter 1.25s cubic-bezier(.2,.75,.2,1);
-  will-change:filter;
 }
 
-.photo-placeholder {
-  position:absolute;
-  inset:0;
-  display:grid;
-  place-items:center;
-  text-align:center;
-  padding:20px;
-  color:#bdd0ec;
-  font-size:14px;
+#playerPhoto {
+  display:none;
 }
 
-/* CINEMATIC SPOTLIGHT */
-
-.reveal-mask {
+.pixel-glow {
   position:absolute;
   inset:0;
   pointer-events:none;
-  opacity:.96;
-  transition:opacity 1.25s ease;
-  background:
-    radial-gradient(
-      ellipse at 50% 38%,
-      rgba(255,245,205,.16) 0%,
-      rgba(255,255,255,.045) 23%,
-      rgba(0,0,0,.25) 48%,
-      rgba(0,0,0,.88) 100%
-    );
-  mix-blend-mode:multiply;
-  overflow:hidden;
-}
-
-.reveal-mask::before {
-  content:"";
-  position:absolute;
-  inset:-45% -25%;
-  background:linear-gradient(
-    112deg,
-    transparent 35%,
-    rgba(255,245,210,.02) 43%,
-    rgba(255,247,220,.24) 50%,
-    rgba(255,245,210,.035) 57%,
-    transparent 65%
-  );
-  transform:translateX(-35%) rotate(-8deg);
-  animation:spotlightSweep 5.5s ease-in-out infinite;
-  filter:blur(12px);
-}
-
-.reveal-mask::after {
-  content:"";
-  position:absolute;
-  inset:0;
   background:radial-gradient(
-    ellipse at 50% 38%,
-    rgba(255,224,150,.22),
-    transparent 48%
+    ellipse at center,
+    transparent 35%,
+    rgba(0,0,0,.32) 100%
   );
-  opacity:.65;
-  animation:softPulse 3.8s ease-in-out infinite;
+  opacity:.7;
+  transition:opacity .7s ease;
 }
 
-@keyframes spotlightSweep {
-  0%,100% {
-    transform:translateX(-38%) rotate(-8deg);
-    opacity:.35;
-  }
-  50% {
-    transform:translateX(38%) rotate(-8deg);
-    opacity:.9;
-  }
+.photo-window.clear .pixel-glow {
+  opacity:0;
 }
 
-@keyframes softPulse {
-  0%,100% { opacity:.35; }
-  50% { opacity:.75; }
-}
-
-/* FULL REVEAL */
-
-.photo-window.fully-revealed img {
-  filter:none!important;
-}
-
-.photo-window.fully-revealed .reveal-mask {
-  opacity:0!important;
-}
-
-.reveal-note {
+.pixel-status {
   text-align:center;
   color:var(--gold);
   font-size:12px;
-  margin-top:8px;
+  margin-top:9px;
+}
+
+.pixel-progress {
+  height:5px;
+  background:#18375c;
+  border-radius:10px;
+  margin-top:9px;
+  overflow:hidden;
+}
+
+.pixel-progress-fill {
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#087cff,#ffd45a);
+  transition:width .8s ease;
 }
 
 .result-photo {
@@ -329,17 +268,22 @@ footer {
   text-align:center;
 }
 
+footer {
+  text-align:center;
+  color:#92afd5;
+  font-size:12px;
+  margin-top:18px;
+}
+
 @media(max-width:380px) {
-  .photo-window { height:235px; }
+  .photo-window {
+    height:235px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
-  .reveal-mask::before,
-  .reveal-mask::after {
-    animation:none;
-  }
-  .photo-window img,
-  .reveal-mask {
+  .pixel-progress-fill,
+  .pixel-glow {
     transition:none;
   }
 }
@@ -353,54 +297,40 @@ footer {
     <div class="pill">❤️ <span id="hearts">3</span></div>
   </div>
 
-  <!-- القائمة الرئيسية -->
   <section id="home">
 
     <h1>FOOTBALL<br><span class="gold">QUIZ</span></h1>
-
     <p class="sub">تحدّي تخمين نجوم كرة القدم</p>
 
     <div class="hero">
       <div class="ball">⚽🏆</div>
       <h2>هل تعرف اللاعب؟</h2>
-      <p>اكتشف هوية اللاعب تحت الأضواء السينمائية!</p>
+      <p>اكتشف اللاعب من خلال الصورة المشوشة!</p>
 
-      <button class="primary" type="button" onclick="startGame()">
+      <button class="primary" onclick="startGame()">
         ابدأ اللعب
       </button>
     </div>
 
     <div class="grid">
-
-      <button class="tile" type="button"
-        onclick="showInfo('كل جولة فيها 4 أسئلة، ومجموعها 5 نقاط.')">
+      <button class="tile" onclick="showInfo('كل جولة فيها 4 أسئلة ومجموعها 5 نقاط.')">
         📊 نظام النقاط
       </button>
 
-      <button class="tile" type="button"
-        onclick="showInfo('عندك ثلاثة قلوب في كل جولة ❤️❤️❤️')">
+      <button class="tile" onclick="showInfo('عندك ثلاثة قلوب في كل جولة.')">
         ❤️ القلوب
       </button>
 
-      <button class="tile" type="button"
-        onclick="showInfo('كل إجابة خاطئة تنقص قلباً وترفع مستوى الإضاءة السينمائية.')">
+      <button class="tile" onclick="showInfo('كل إجابة خاطئة تزيل جزءاً من التشويش.')">
         🧩 كشف الصورة
       </button>
 
-      <button class="tile" type="button"
-        onclick="showInfo('FOOTBALL QUIZ — تحدّي تخمين نجوم كرة القدم.')">
+      <button class="tile" onclick="showInfo('FOOTBALL QUIZ - تحدّي نجوم كرة القدم.')">
         ⚙️ حول اللعبة
       </button>
-
     </div>
-
-    <div class="panel muted">
-      كل جولة: الجنسية 1 نقطة · النادي 1 · المركز 1 · الاسم 2 نقاط.
-    </div>
-
   </section>
 
-  <!-- واجهة اللعب -->
   <section id="game" class="hidden">
 
     <div class="panel">
@@ -411,23 +341,29 @@ footer {
 
         <div class="photo-title">
           <span>🔎 اكتشف اللاعب</span>
-          <span id="revealLevel">10% · إضاءة خافتة</span>
+          <span id="pixelLevel">40px</span>
         </div>
 
-        <div class="photo-window">
+        <div class="photo-window" id="photoWindow">
 
-          <img id="playerPhoto" alt="صورة اللاعب">
+          <img
+            id="playerPhoto"
+            alt="صورة اللاعب"
+            crossorigin="anonymous"
+          >
 
-          <div id="photoPlaceholder" class="photo-placeholder hidden">
-            تعذّر تحميل صورة اللاعب
-          </div>
+          <canvas id="pixelCanvas"></canvas>
 
-          <div id="revealMask" class="reveal-mask"></div>
+          <div class="pixel-glow"></div>
 
         </div>
 
-        <div class="reveal-note" id="revealHint">
-          الوجه شبه مخفي… ركّز في التفاصيل
+        <div class="pixel-status" id="pixelHint">
+          تشويش رقمي قوي جداً
+        </div>
+
+        <div class="pixel-progress">
+          <div class="pixel-progress-fill" id="pixelProgress"></div>
         </div>
 
       </div>
@@ -439,33 +375,29 @@ footer {
       <div id="choices" class="answers"></div>
 
       <div id="nameEntry" class="hidden">
-
-        <input id="playerName"
-          placeholder="اكتب اسم اللاعب هنا"
-          autocomplete="off">
-
-        <button class="primary" type="button" onclick="checkName()">
+        <input id="playerName" placeholder="اكتب اسم اللاعب هنا">
+        <button class="primary" onclick="checkName()">
           تأكيد الإجابة
         </button>
-
       </div>
 
       <div id="feedback" class="feedback"></div>
 
-      <button id="next" class="smallbtn hidden" type="button"
+      <button
+        id="next"
+        class="smallbtn hidden"
         onclick="nextQuestion()">
         السؤال التالي ←
       </button>
 
     </div>
 
-    <button class="smallbtn" type="button" onclick="goHome()">
+    <button class="smallbtn" onclick="goHome()">
       العودة للقائمة
     </button>
 
   </section>
 
-  <!-- شاشة النتيجة -->
   <section id="result" class="hidden">
 
     <div class="hero">
@@ -481,14 +413,10 @@ footer {
 
       <p>
         اللاعب هو:
-        <strong class="gold" id="answerName">
-          كريستيانو رونالدو
-        </strong>
+        <strong class="gold" id="answerName"></strong>
       </p>
 
-      <img id="resultPhoto"
-        class="result-photo"
-        alt="صورة اللاعب كاملة">
+      <img id="resultPhoto" class="result-photo" alt="اللاعب">
 
       <p>
         جمعت
@@ -496,11 +424,11 @@ footer {
         من 5 نقاط
       </p>
 
-      <button class="primary" type="button" onclick="startGame()">
+      <button class="primary" onclick="startGame()">
         العب مرة أخرى
       </button>
 
-      <button class="smallbtn" type="button" onclick="goHome()">
+      <button class="smallbtn" onclick="goHome()">
         القائمة الرئيسية
       </button>
 
@@ -508,9 +436,7 @@ footer {
 
   </section>
 
-  <footer>
-    FOOTBALL QUIZ · تحدّي تخمين نجوم كرة القدم ⚽
-  </footer>
+  <footer>FOOTBALL QUIZ ⚽</footer>
 
 </div>
 <script>
