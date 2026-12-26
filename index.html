@@ -1,1183 +1,412 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07152d">
-<title>FOOTBALL QUIZ</title>
-<style>
-:root {
-  --blue:#087cff;
-  --gold:#ffd45a;
-  --bg:#061329;
-  --panel:#10264a;
-}
-
-* {
-  box-sizing:border-box;
-}
-
-body {
-  margin:0;
-  font-family:Tahoma,Arial,sans-serif;
-  background:radial-gradient(circle at 50% 5%,#174c8a,#07152d 52%,#030914);
-  color:white;
-  min-height:100vh;
-}
-
-.wrap {
-  max-width:520px;
-  margin:auto;
-  padding:16px 14px 30px;
-}
-
-.top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.pill {
-  background:#10264a;
-  border:1px solid #398cff;
-  border-radius:18px;
-  padding:9px 12px;
-  font-weight:bold;
-}
-
-h1 {
-  text-align:center;
-  font-size:34px;
-  margin:20px 0 5px;
-}
-
-.sub {
-  text-align:center;
-  color:#c5d9f7;
-}
-
-.hero {
-  border:2px solid var(--gold);
-  border-radius:24px;
-  padding:20px 14px;
-  text-align:center;
-  background:linear-gradient(145deg,#153e70,#07152d);
-  box-shadow:0 0 24px #087cff55;
-}
-
-.ball {
-  font-size:62px;
-}
-
-.hero h2 {
-  color:var(--gold);
-}
-
-button {
-  font:inherit;
-  cursor:pointer;
-  border:0;
-  border-radius:15px;
-  padding:14px 12px;
-  font-weight:bold;
-  touch-action:manipulation;
-}
-
-.primary {
-  width:100%;
-  background:linear-gradient(#35e66f,#07953c);
-  color:#041b0d;
-  font-size:20px;
-  margin-top:15px;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-top:14px;
-}
-
-.tile {
-  background:linear-gradient(145deg,#12366a,#0a1b36);
-  border:1px solid #2879d7;
-  color:white;
-}
-
-.panel {
-  margin-top:14px;
-  background:#0c2040;
-  border:1px solid #315d91;
-  border-radius:18px;
-  padding:14px;
-}
-
-.hidden {
-  display:none!important;
-}
-
-.muted {
-  color:#bdd0ec;
-  font-size:13px;
-}
-
-.question {
-  font-size:21px;
-  font-weight:bold;
-  margin:10px 0 14px;
-}
-
-.answers {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
-
-.answer {
-  background:#17365f;
-  color:white;
-  border:1px solid #5795dc;
-  min-height:54px;
-}
-
-input {
-  width:100%;
-  padding:14px;
-  border-radius:12px;
-  border:1px solid #5795dc;
-  background:#06152b;
-  color:white;
-  font-size:18px;
-  margin:8px 0;
-}
-
-.feedback {
-  text-align:center;
-  min-height:28px;
-  margin-top:12px;
-  font-weight:bold;
-}
-
-.gold {
-  color:var(--gold);
-}
-
-.smallbtn {
-  background:#233f67;
-  color:white;
-  margin-top:10px;
-  width:100%;
-}
-
-/* PIXEL REVEAL */
-
-.photo-card {
-  margin:12px 0 16px;
-  padding:10px;
-  border:1px solid #3976b8;
-  border-radius:18px;
-  background:#06152b;
-}
-
-.photo-title {
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-  color:#d9eaff;
-  font-size:13px;
-  margin-bottom:9px;
-}
-
 .photo-window {
-  position:relative;
-  width:100%;
-  max-width:330px;
   height:270px;
+  max-width:330px;
   margin:auto;
+  position:relative;
   overflow:hidden;
   border-radius:12px;
   background:#061329;
   border:1px solid #548ac2;
-  isolation:isolate;
+}
+
+.photo-window img {
+  position:absolute;
+  width:100%;
+  height:100%;
+  inset:0;
+  object-fit:contain;
+  object-position:center;
+  opacity:0;
+  pointer-events:none;
 }
 
 #pixelCanvas {
-  display:block;
+  position:absolute;
+  inset:0;
   width:100%;
   height:100%;
-  object-fit:contain;
+  display:block;
+  z-index:1;
 }
 
-#playerPhoto {
-  display:none;
-}
-
-.pixel-glow {
+.reveal-mask {
   position:absolute;
   inset:0;
   pointer-events:none;
+  opacity:.12;
+  z-index:2;
   background:radial-gradient(
     ellipse at center,
     transparent 35%,
-    rgba(0,0,0,.32) 100%
+    rgba(0,0,0,.2) 100%
   );
-  opacity:.7;
   transition:opacity .7s ease;
 }
 
-.photo-window.clear .pixel-glow {
+.photo-window.fully-revealed .reveal-mask {
   opacity:0;
 }
 
-.pixel-status {
+.photo-placeholder {
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
   text-align:center;
-  color:var(--gold);
-  font-size:12px;
-  margin-top:9px;
-}
-
-.pixel-progress {
-  height:5px;
-  background:#18375c;
-  border-radius:10px;
-  margin-top:9px;
-  overflow:hidden;
-}
-
-.pixel-progress-fill {
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg,#087cff,#ffd45a);
-  transition:width .8s ease;
-}
-
-.result-photo {
-  display:block;
-  width:100%;
-  max-width:300px;
-  max-height:390px;
-  object-fit:contain;
-  margin:12px auto;
-  border-radius:14px;
-}
-
-.loss-title {
-  font-size:30px;
-  color:#ff8585;
-  font-weight:bold;
-  text-align:center;
-}
-
-footer {
-  text-align:center;
-  color:#92afd5;
-  font-size:12px;
-  margin-top:18px;
+  padding:20px;
+  color:#bdd0ec;
+  font-size:14px;
+  z-index:3;
 }
 
 @media(max-width:380px) {
   .photo-window {
     height:235px;
   }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  .pixel-progress-fill,
-  .pixel-glow {
-    transition:none;
-  }
-}
-</style>
-</head>
-<body>
-<div class="wrap">
-
-  <div class="top">
-    <div class="pill">⭐ <span id="score">0</span> نقطة</div>
-    <div class="pill">❤️ <span id="hearts">3</span></div>
-  </div>
-
-  <section id="home">
-
-    <h1>FOOTBALL<br><span class="gold">QUIZ</span></h1>
-    <p class="sub">تحدّي تخمين نجوم كرة القدم</p>
-
-    <div class="hero">
-      <div class="ball">⚽🏆</div>
-      <h2>هل تعرف اللاعب؟</h2>
-      <p>اكتشف اللاعب من خلال الصورة المشوشة!</p>
-
-      <button class="primary" onclick="startGame()">
-        ابدأ اللعب
-      </button>
-    </div>
-
-    <div class="grid">
-      <button class="tile" onclick="showInfo('كل جولة فيها 4 أسئلة ومجموعها 5 نقاط.')">
-        📊 نظام النقاط
-      </button>
-
-      <button class="tile" onclick="showInfo('عندك ثلاثة قلوب في كل جولة.')">
-        ❤️ القلوب
-      </button>
-
-      <button class="tile" onclick="showInfo('كل إجابة خاطئة تزيل جزءاً من التشويش.')">
-        🧩 كشف الصورة
-      </button>
-
-      <button class="tile" onclick="showInfo('FOOTBALL QUIZ - تحدّي نجوم كرة القدم.')">
-        ⚙️ حول اللعبة
-      </button>
-    </div>
-  </section>
-
-  <section id="game" class="hidden">
-
-    <div class="panel">
-
-      <div class="muted" id="step">السؤال 1 من 4</div>
-
-      <div class="photo-card">
-
-        <div class="photo-title">
-          <span>🔎 اكتشف اللاعب</span>
-          <span id="pixelLevel">40px</span>
-        </div>
-
-        <div class="photo-window" id="photoWindow">
-
-          <img
-            id="playerPhoto"
-            alt="صورة اللاعب"
-            crossorigin="anonymous"
-          >
-
-          <canvas id="pixelCanvas"></canvas>
-
-          <div class="pixel-glow"></div>
-
-        </div>
-
-        <div class="pixel-status" id="pixelHint">
-          تشويش رقمي قوي جداً
-        </div>
-
-        <div class="pixel-progress">
-          <div class="pixel-progress-fill" id="pixelProgress"></div>
-        </div>
-
-      </div>
-
-      <div class="question" id="question">
-        ما جنسية هذا اللاعب؟
-      </div>
-
-      <div id="choices" class="answers"></div>
-
-      <div id="nameEntry" class="hidden">
-        <input id="playerName" placeholder="اكتب اسم اللاعب هنا">
-        <button class="primary" onclick="checkName()">
-          تأكيد الإجابة
-        </button>
-      </div>
-
-      <div id="feedback" class="feedback"></div>
-
-      <button
-        id="next"
-        class="smallbtn hidden"
-        onclick="nextQuestion()">
-        السؤال التالي ←
-      </button>
-
-    </div>
-
-    <button class="smallbtn" onclick="goHome()">
-      العودة للقائمة
-    </button>
-
-  </section>
-
-  <section id="result" class="hidden">
-
-    <div class="hero">
-
-      <div id="resultTitle" class="loss-title hidden">
-        أنت خسرت! 😢
-      </div>
-
-      <div id="winTitle">
-        <div class="ball">🏆</div>
-        <h2>انتهت الجولة!</h2>
-      </div>
-
-      <p>
-        اللاعب هو:
-        <strong class="gold" id="answerName"></strong>
-      </p>
-
-      <img id="resultPhoto" class="result-photo" alt="اللاعب">
-
-      <p>
-        جمعت
-        <strong class="gold" id="finalScore">0</strong>
-        من 5 نقاط
-      </p>
-
-      <button class="primary" onclick="startGame()">
-        العب مرة أخرى
-      </button>
-
-      <button class="smallbtn" onclick="goHome()">
-        القائمة الرئيسية
-      </button>
-
-    </div>
-
-  </section>
-
-  <footer>FOOTBALL QUIZ ⚽</footer>
-
-</div>
-<script>
-
 /* =================================
-   بيانات اللاعب
+   PIXEL REVEAL - IMAGE ENGINE
 ================================= */
 
-const PLAYER_IMAGE_URL =
-"https://commons.wikimedia.org/wiki/Special:Redirect/file/Cristiano_Ronaldo_2018.jpg";
+const pixelLevels = [40,25,14,6,0];
 
-const player = {
-  name:"كريستيانو رونالدو",
-  nationality:"البرتغال",
-  club:"النصر",
-  position:"مهاجم"
-};
-
-/* =================================
-   الأسئلة الأصلية
-================================= */
-
-const questions = [
-  {
-    title:"ما جنسية هذا اللاعب؟",
-    opts:["البرتغال","الأرجنتين","البرازيل","فرنسا"],
-    correct:"البرتغال",
-    points:1
-  },
-  {
-    title:"ما النادي الذي يلعب له؟",
-    opts:["النصر","ريال مدريد","مانشستر يونايتد","برشلونة"],
-    correct:"النصر",
-    points:1
-  },
-  {
-    title:"ما مركز اللاعب؟",
-    opts:["حارس مرمى","مدافع","وسط ميدان","مهاجم"],
-    correct:"مهاجم",
-    points:1
-  },
-  {
-    title:"اكتب اسم اللاعب كاملاً",
-    name:true,
-    correct:"كريستيانو رونالدو",
-    points:2
-  }
-];
-
-/* =================================
-   متغيرات اللعبة
-================================= */
-
-let q = 0;
-let score = 0;
-let hearts = 3;
-let answered = false;
-
+let pixelImageReady = false;
+let pixelAnimationFrame = 0;
 let currentPixelSize = 40;
-let targetPixelSize = 40;
-let animationFrame = null;
-let lossTimer = null;
-
-let imageReady = false;
-let audioContext = null;
-
-const pixelStages = [
-  {size:40,label:"تشويش قوي جداً"},
-  {size:25,label:"بداية ظهور التفاصيل"},
-  {size:14,label:"ملامح الوجه أوضح"},
-  {size:6,label:"تفاصيل شبه واضحة"},
-  {size:0,label:"الصورة الأصلية كاملة"}
-];
-
-/* =================================
-   عناصر Canvas
-================================= */
-
-const canvas = document.getElementById("pixelCanvas");
-const ctx = canvas.getContext("2d");
-
-const playerImage = document.getElementById("playerPhoto");
-
-let canvasWidth = 0;
-let canvasHeight = 0;
-let pixelAnimationStart = 0;
-let pixelAnimationDuration = 850;
-
-/* =================================
-   التنقل بين الصفحات
-================================= */
-
-function show(id) {
-
-  ["home","game","result"].forEach(name => {
-    document.getElementById(name)
-      .classList.toggle("hidden",name !== id);
-  });
-
-  window.scrollTo(0,0);
-}
-
-function goHome() {
-  clearTimeout(lossTimer);
-  show("home");
-}
-
-function showInfo(message) {
-  alert(message);
-}
-
-/* =================================
-   تحديث النقاط والقلوب
-================================= */
-
-function update() {
-
-  document.getElementById("score").textContent = score;
-
-  document.getElementById("hearts").textContent =
-    "❤️".repeat(hearts) +
-    "🖤".repeat(3-hearts);
-}
-
-/* =================================
-   تحميل الصورة
-================================= */
 
 function setupPhoto() {
 
-  imageReady = false;
+  const img = document.getElementById("playerPhoto");
 
-  const placeholder = document.getElementById("pixelHint");
+  const canvas = document.getElementById("pixelCanvas");
 
-  playerImage.onload = function() {
+  const placeholder =
+    document.getElementById("photoPlaceholder");
 
-    imageReady = true;
+  const windowEl = img.closest(".photo-window");
 
-    document.getElementById("resultPhoto").src =
-      PLAYER_IMAGE_URL;
+  if(pixelAnimationFrame) {
+    cancelAnimationFrame(pixelAnimationFrame);
+  }
+
+  pixelAnimationFrame = 0;
+  pixelImageReady = false;
+  currentPixelSize = 40;
+
+  windowEl.classList.remove("fully-revealed");
+
+  placeholder.classList.add("hidden");
+
+  img.onload = function() {
+
+    pixelImageReady = true;
+
+    placeholder.classList.add("hidden");
 
     resizePixelCanvas();
 
-    currentPixelSize = 40;
-    targetPixelSize = 40;
-
-    paintReveal(40,false);
-
+    paintReveal();
   };
 
-  playerImage.onerror = function() {
+  img.onerror = function() {
+
+    pixelImageReady = false;
+
+    placeholder.classList.remove("hidden");
 
     placeholder.textContent =
-      "تعذّر تحميل الصورة. تحقق من اتصال الإنترنت.";
-
+      "تعذّر تحميل صورة اللاعب";
   };
 
-  playerImage.src = PLAYER_IMAGE_URL;
+  // الصورة الأصلية المدمجة في الملف
+  img.src = PLAYER_IMAGE_URL;
 
   document.getElementById("resultPhoto").src =
     PLAYER_IMAGE_URL;
+
+  document.getElementById("resultPhoto").style.filter =
+    "none";
 }
 
 /* =================================
-   ضبط حجم Canvas
+   CANVAS SIZE
 ================================= */
 
 function resizePixelCanvas() {
 
-  const rect = canvas.getBoundingClientRect();
+  const canvas =
+    document.getElementById("pixelCanvas");
 
-  if(!rect.width || !rect.height) return;
+  const box = canvas.getBoundingClientRect();
 
-  const dpr = Math.min(window.devicePixelRatio || 1,2);
+  if(!box.width || !box.height) return;
 
-  canvasWidth = Math.round(rect.width*dpr);
-  canvasHeight = Math.round(rect.height*dpr);
+  const dpr = Math.min(
+    window.devicePixelRatio || 1,
+    2
+  );
 
-  canvas.width = canvasWidth;
-  canvas.height = canvasHeight;
+  canvas.width = Math.round(box.width*dpr);
 
-  if(imageReady) {
-    drawPixelImage(currentPixelSize);
+  canvas.height = Math.round(box.height*dpr);
+
+  if(pixelImageReady) {
+    drawPixelated(currentPixelSize);
   }
 }
 
 /* =================================
-   رسم الصورة مع الحفاظ على أبعادها
+   DRAW PIXEL IMAGE
 ================================= */
 
-function drawPixelImage(pixelSize) {
+function drawPixelated(pixelSize) {
 
-  if(!imageReady || !canvasWidth || !canvasHeight) return;
+  const img =
+    document.getElementById("playerPhoto");
 
-  const iw = playerImage.naturalWidth;
-  const ih = playerImage.naturalHeight;
+  const canvas =
+    document.getElementById("pixelCanvas");
 
-  if(!iw || !ih) return;
+  if(
+    !pixelImageReady ||
+    !img.complete ||
+    !img.naturalWidth ||
+    !canvas.width ||
+    !canvas.height
+  ) return;
 
-  const scale = Math.min(
-    canvasWidth/iw,
-    canvasHeight/ih
-  );
+  const ctx = canvas.getContext("2d");
 
-  const drawWidth = iw*scale;
-  const drawHeight = ih*scale;
+  const w = canvas.width;
+  const h = canvas.height;
 
-  const offsetX = (canvasWidth-drawWidth)/2;
-  const offsetY = (canvasHeight-drawHeight)/2;
+  const iw = img.naturalWidth;
+  const ih = img.naturalHeight;
 
-  ctx.clearRect(0,0,canvasWidth,canvasHeight);
+  ctx.clearRect(0,0,w,h);
 
-  if(pixelSize <= 0.5) {
+  const scale = Math.min(w/iw,h/ih);
+
+  const dw = iw*scale;
+  const dh = ih*scale;
+
+  const dx = (w-dw)/2;
+  const dy = (h-dh)/2;
+
+  // الصورة الأصلية دون تشويش
+  if(pixelSize <= 0) {
 
     ctx.imageSmoothingEnabled = true;
+
     ctx.imageSmoothingQuality = "high";
 
-    ctx.drawImage(
-      playerImage,
-      offsetX,
-      offsetY,
-      drawWidth,
-      drawHeight
-    );
+    ctx.drawImage(img,dx,dy,dw,dh);
 
     return;
   }
 
-  /*
-    نصغر الصورة إلى شبكة مربعات،
-    ثم نعيد تكبيرها دون تنعيم.
-  */
+  const cssWidth =
+    canvas.getBoundingClientRect().width || 330;
 
-  const block = Math.max(1,pixelSize);
-
-  const smallWidth = Math.max(
+  const block = Math.max(
     1,
-    Math.ceil(drawWidth/block)
+    pixelSize*(w/cssWidth)
   );
 
-  const smallHeight = Math.max(
-    1,
-    Math.ceil(drawHeight/block)
-  );
+  const sw = Math.max(1,Math.ceil(dw/block));
 
-  const offscreen = document.createElement("canvas");
+  const sh = Math.max(1,Math.ceil(dh/block));
 
-  offscreen.width = smallWidth;
-  offscreen.height = smallHeight;
+  const temp = document.createElement("canvas");
 
-  const smallCtx = offscreen.getContext("2d");
+  temp.width = sw;
+  temp.height = sh;
 
-  smallCtx.imageSmoothingEnabled = true;
-  smallCtx.imageSmoothingQuality = "high";
+  const tctx = temp.getContext("2d");
 
-  smallCtx.drawImage(
-    playerImage,
-    0,
-    0,
-    iw,
-    ih,
-    0,
-    0,
-    smallWidth,
-    smallHeight
+  tctx.imageSmoothingEnabled = true;
+
+  tctx.drawImage(
+    img,
+    0,0,iw,ih,
+    0,0,sw,sh
   );
 
   ctx.imageSmoothingEnabled = false;
 
   ctx.drawImage(
-    offscreen,
-    0,
-    0,
-    smallWidth,
-    smallHeight,
-    offsetX,
-    offsetY,
-    drawWidth,
-    drawHeight
+    temp,
+    0,0,sw,sh,
+    dx,dy,dw,dh
   );
 }
 
 /* =================================
-   نظام Pixel Reveal الرئيسي
+   SMOOTH PIXEL ANIMATION
 ================================= */
 
-function paintReveal(size,animate=true) {
+function animatePixelTo(target) {
 
-  if(!imageReady) return;
-
-  cancelAnimationFrame(animationFrame);
-
-  const nextSize = Math.max(0,size);
-
-  targetPixelSize = nextSize;
-
-  const level = pixelStages.findIndex(
-    stage => stage.size === nextSize
-  );
-
-  const stage = pixelStages[
-    level >= 0 ? level : 0
-  ];
-
-  document.getElementById("pixelLevel").textContent =
-    nextSize === 0 ? "0px · HD" : nextSize+"px";
-
-  document.getElementById("pixelHint").textContent =
-    stage.label;
-
-  const progress =
-    ((40-nextSize)/40)*100;
-
-  document.getElementById("pixelProgress").style.width =
-    progress+"%";
-
-  document.getElementById("photoWindow")
-    .classList.toggle("clear",nextSize===0);
-
-  if(!animate) {
-
-    currentPixelSize = nextSize;
-    drawPixelImage(currentPixelSize);
-
-    return;
+  if(pixelAnimationFrame) {
+    cancelAnimationFrame(pixelAnimationFrame);
   }
 
-  const startSize = currentPixelSize;
-  const startTime = performance.now();
+  const from = currentPixelSize;
 
   const duration = 850;
 
-  function animateFrame(now) {
+  const start = performance.now();
 
-    const elapsed = Math.min(1,(now-startTime)/duration);
+  function frame(now) {
 
-    // Ease In Out
+    const t = Math.min(
+      1,
+      (now-start)/duration
+    );
+
     const eased =
-      elapsed < .5
-        ? 4*elapsed*elapsed*elapsed
-        : 1-Math.pow(-2*elapsed+2,3)/2;
+      1-Math.pow(1-t,3);
 
     currentPixelSize =
-      startSize+(nextSize-startSize)*eased;
+      from+(target-from)*eased;
 
-    drawPixelImage(currentPixelSize);
+    drawPixelated(currentPixelSize);
 
-    if(elapsed < 1) {
+    if(t < 1) {
 
-      animationFrame =
-        requestAnimationFrame(animateFrame);
+      pixelAnimationFrame =
+        requestAnimationFrame(frame);
 
     } else {
 
-      currentPixelSize = nextSize;
-      drawPixelImage(nextSize);
+      currentPixelSize = target;
 
+      pixelAnimationFrame = 0;
+
+      drawPixelated(target);
     }
   }
 
-  animationFrame =
-    requestAnimationFrame(animateFrame);
+  pixelAnimationFrame =
+    requestAnimationFrame(frame);
+}
+ /* =================================
+   PIXEL REVEAL SYSTEM
+================================= */
+
+function paintReveal() {
+
+  const level = Math.max(
+    0,
+    Math.min(4,revealIndex)
+  );
+
+  const pixelSize = pixelLevels[level];
+
+  const mask =
+    document.getElementById("revealMask");
+
+  const windowEl =
+    document.getElementById("playerPhoto")
+      .closest(".photo-window");
+
+  const labels = [
+    "40px · تشويش قوي جداً",
+    "25px · بداية الوضوح",
+    "14px · تفاصيل الوجه",
+    "6px · شبه واضح",
+    "0px · الصورة الأصلية"
+  ];
+
+  const hints = [
+    "الصورة مشوشة… خمّن هوية اللاعب",
+    "بدأت بعض التفاصيل تظهر",
+    "ملامح الوجه أصبحت أوضح",
+    "اقتربت من اكتشاف النجم",
+    "الصورة الأصلية بجودتها الكاملة"
+  ];
+
+  document.getElementById("revealLevel").textContent =
+    labels[level];
+
+  document.getElementById("revealHint").textContent =
+    hints[level];
+
+  windowEl.classList.toggle(
+    "fully-revealed",
+    level === 4
+  );
+
+  mask.style.opacity =
+    level === 4 ? "0" : ".12";
+
+  if(pixelImageReady) {
+    animatePixelTo(pixelSize);
+  }
 }
 
 /* =================================
-   تغيير مرحلة التشويش
+   CHANGE REVEAL LEVEL
+================================= */
+
+function setCinematicLevel(level,playSound=true) {
+
+  revealIndex = Math.max(
+    0,
+    Math.min(4,level)
+  );
+
+  paintReveal();
+
+  if(playSound) {
+    playRevealSound(revealIndex===4);
+  }
+}
+
+/* =================================
+   WRONG ANSWER
 ================================= */
 
 function revealMore() {
 
-  const wrongAnswers = 3-hearts;
-
-  const stage = pixelStages[wrongAnswers];
-
-  paintReveal(stage.size,true);
-
-  playPixelSound(wrongAnswers===3);
-}
-
-/* =================================
-   مؤثرات الصوت الرقمية
-================================= */
-
-function playPixelSound(finalReveal=false) {
-
-  try {
-
-    const AudioContextClass =
-      window.AudioContext || window.webkitAudioContext;
-
-    if(!AudioContextClass) return;
-
-    if(!audioContext) {
-      audioContext = new AudioContextClass();
-    }
-
-    if(audioContext.state==="suspended") {
-      audioContext.resume();
-    }
-
-    const now = audioContext.currentTime;
-
-    const frequencies = finalReveal
-      ? [523,659,784]
-      : [240,480];
-
-    frequencies.forEach((frequency,index) => {
-
-      const oscillator =
-        audioContext.createOscillator();
-
-      const gain =
-        audioContext.createGain();
-
-      const time = now+index*.08;
-
-      oscillator.type = "sine";
-
-      oscillator.frequency.setValueAtTime(
-        frequency,
-        time
-      );
-
-      gain.gain.setValueAtTime(.0001,time);
-
-      gain.gain.exponentialRampToValueAtTime(
-        finalReveal?.07:.035,
-        time+.025
-      );
-
-      gain.gain.exponentialRampToValueAtTime(
-        .0001,
-        time+.2
-      );
-
-      oscillator.connect(gain);
-      gain.connect(audioContext.destination);
-
-      oscillator.start(time);
-      oscillator.stop(time+.22);
-
-    });
-
-  } catch(error) {
-    console.log("Audio unavailable:",error);
-  }
-}
-
-/* =================================
-   بداية اللعبة
-================================= */
-
-function startGame() {
-
-  clearTimeout(lossTimer);
-
-  cancelAnimationFrame(animationFrame);
-
-  q = 0;
-  score = 0;
-  hearts = 3;
-  answered = false;
-
-  currentPixelSize = 40;
-  targetPixelSize = 40;
-
-  update();
-
-  show("game");
-
-  setupPhoto();
-
-  render();
-}
-
-/* =================================
-   عرض السؤال
-================================= */
-
-function render() {
-
-  answered = false;
-
-  const item = questions[q];
-
-  document.getElementById("step").textContent =
-    `السؤال ${q+1} من 4`;
-
-  document.getElementById("question").textContent =
-    item.title;
-
-  document.getElementById("feedback").textContent = "";
-
-  document.getElementById("next").classList.add("hidden");
-
-  document.getElementById("choices")
-    .classList.toggle("hidden",!!item.name);
-
-  document.getElementById("nameEntry")
-    .classList.toggle("hidden",!item.name);
-
-  document.getElementById("playerName").value = "";
-
-  document.getElementById("choices").innerHTML = "";
-
-  if(!item.name) {
-
-    item.opts.forEach(value => {
-
-      const button = document.createElement("button");
-
-      button.type = "button";
-      button.className = "answer";
-      button.textContent = value;
-
-      button.onclick = () => check(value);
-
-      document.getElementById("choices")
-        .appendChild(button);
-
-    });
-  }
-}
-
-/* =================================
-   التحقق من الإجابة
-================================= */
-
-function check(value) {
-
-  if(answered) return;
-
-  answered = true;
-
-  const item = questions[q];
-
-  if(value===item.correct) {
-
-    score += item.points;
-
-    document.getElementById("feedback").textContent =
-      "إجابة صحيحة! أحسنت 🎉";
-
-    document.getElementById("feedback").style.color =
-      "#65f59a";
-
-  } else {
-
-    hearts--;
-
-    document.getElementById("feedback").textContent =
-      "إجابة خاطئة! خسرت قلباً ❤️";
-
-    document.getElementById("feedback").style.color =
-      "#ff9b9b";
-
-    update();
-
-    revealMore();
-  }
-
-  update();
-
-  if(hearts<=0) {
-
-    revealFinalAndLose();
-
-    return;
-  }
-
-  const next = document.getElementById("next");
-
-  next.textContent =
-    q===3 ? "عرض النتيجة" : "السؤال التالي ←";
-
-  next.onclick = nextQuestion;
-
-  next.classList.remove("hidden");
-}
-
-/* =================================
-   إدخال اسم اللاعب
-================================= */
-
-function checkName() {
-
-  const value =
-    document.getElementById("playerName")
-      .value.trim().toLocaleLowerCase();
-
-  if(!value) {
-    alert("اكتب اسم اللاعب أولاً");
-    return;
-  }
-
-  check(
-    value===player.name.toLocaleLowerCase()
-      ? player.name
-      : value
+  revealIndex = Math.min(
+    revealIndex+1,
+    3
   );
+
+  setCinematicLevel(revealIndex,true);
 }
 
 /* =================================
-   الكشف النهائي
+   FINAL REVEAL
 ================================= */
 
 function revealFinalAndLose() {
 
-  const next = document.getElementById("next");
+  document.getElementById("next")
+    .classList.add("hidden");
 
-  next.classList.add("hidden");
+  setTimeout(() => {
 
-  // ننتظر ظهور مرحلة 6px
-  lossTimer = setTimeout(() => {
+    setCinematicLevel(4,true);
 
-    paintReveal(0,true);
-
-    playPixelSound(true);
-
-    // ننتظر اكتمال انتقال الصورة
-    lossTimer = setTimeout(() => {
+    setTimeout(() => {
 
       showLoss();
 
     },1000);
 
-  },450);
+  },500);
 }
 
 /* =================================
-   السؤال التالي
-================================= */
-
-function nextQuestion() {
-
-  if(hearts<=0) {
-    showLoss();
-    return;
-  }
-
-  if(q===3) {
-    showWin();
-    return;
-  }
-
-  q++;
-
-  render();
-}
-
-/* =================================
-   صوت الخسارة
-================================= */
-
-function playLossSound() {
-
-  try {
-
-    if("speechSynthesis" in window) {
-
-      window.speechSynthesis.cancel();
-
-      const utter =
-        new SpeechSynthesisUtterance("أنت خسرت");
-
-      utter.lang = "ar";
-      utter.rate = .9;
-      utter.pitch = .85;
-      utter.volume = .8;
-
-      window.speechSynthesis.speak(utter);
-    }
-
-  } catch(error) {}
-}
-
-/* =================================
-   شاشة الخسارة
-================================= */
-
-function showLoss() {
-
-  document.getElementById("resultTitle")
-    .classList.remove("hidden");
-
-  document.getElementById("winTitle")
-    .classList.add("hidden");
-
-  document.getElementById("resultTitle").textContent =
-    "أنت خسرت! 😢";
-
-  document.getElementById("answerName").textContent =
-    player.name;
-
-  document.getElementById("finalScore").textContent =
-    score;
-
-  show("result");
-
-  playLossSound();
-}
-
-/* =================================
-   شاشة الفوز
-================================= */
-
-function showWin() {
-
-  document.getElementById("resultTitle")
-    .classList.add("hidden");
-
-  document.getElementById("winTitle")
-    .classList.remove("hidden");
-
-  document.getElementById("answerName").textContent =
-    player.name;
-
-  document.getElementById("finalScore").textContent =
-    score;
-
-  show("result");
-}
-
-/* =================================
-   تغيير حجم الشاشة
+   RESIZE
 ================================= */
 
 window.addEventListener("resize",() => {
 
-  if(imageReady) {
+  if(pixelImageReady) {
     resizePixelCanvas();
   }
 
 });
-
-/* =================================
-   تشغيل أولي
-================================= */
-
-update();
-
-</script>
-</body>
-</html>
+      
