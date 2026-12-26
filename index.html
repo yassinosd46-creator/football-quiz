@@ -445,7 +445,6 @@ footer {
    بيانات اللاعب
 ================================= */
 
-// رابط صورة كريستيانو رونالدو
 const PLAYER_IMAGE_URL =
 "https://commons.wikimedia.org/wiki/Special:Redirect/file/Cristiano_Ronaldo_2018.jpg";
 
@@ -457,39 +456,34 @@ const player = {
 };
 
 /* =================================
-   الأسئلة
+   الأسئلة الأصلية
 ================================= */
 
 const questions = [
-
   {
     title:"ما جنسية هذا اللاعب؟",
     opts:["البرتغال","الأرجنتين","البرازيل","فرنسا"],
     correct:"البرتغال",
     points:1
   },
-
   {
     title:"ما النادي الذي يلعب له؟",
     opts:["النصر","ريال مدريد","مانشستر يونايتد","برشلونة"],
     correct:"النصر",
     points:1
   },
-
   {
     title:"ما مركز اللاعب؟",
     opts:["حارس مرمى","مدافع","وسط ميدان","مهاجم"],
     correct:"مهاجم",
     points:1
   },
-
   {
     title:"اكتب اسم اللاعب كاملاً",
     name:true,
     correct:"كريستيانو رونالدو",
     points:2
   }
-
 ];
 
 /* =================================
@@ -500,18 +494,46 @@ let q = 0;
 let score = 0;
 let hearts = 3;
 let answered = false;
-let revealIndex = 0;
+
+let currentPixelSize = 40;
+let targetPixelSize = 40;
+let animationFrame = null;
 let lossTimer = null;
 
+let imageReady = false;
+let audioContext = null;
+
+const pixelStages = [
+  {size:40,label:"تشويش قوي جداً"},
+  {size:25,label:"بداية ظهور التفاصيل"},
+  {size:14,label:"ملامح الوجه أوضح"},
+  {size:6,label:"تفاصيل شبه واضحة"},
+  {size:0,label:"الصورة الأصلية كاملة"}
+];
+
 /* =================================
-   التنقل بين الواجهات
+   عناصر Canvas
+================================= */
+
+const canvas = document.getElementById("pixelCanvas");
+const ctx = canvas.getContext("2d");
+
+const playerImage = document.getElementById("playerPhoto");
+
+let canvasWidth = 0;
+let canvasHeight = 0;
+let pixelAnimationStart = 0;
+let pixelAnimationDuration = 850;
+
+/* =================================
+   التنقل بين الصفحات
 ================================= */
 
 function show(id) {
 
-  ["home","game","result"].forEach(x => {
-    document.getElementById(x)
-      .classList.toggle("hidden",x !== id);
+  ["home","game","result"].forEach(name => {
+    document.getElementById(name)
+      .classList.toggle("hidden",name !== id);
   });
 
   window.scrollTo(0,0);
@@ -540,241 +562,346 @@ function update() {
 }
 
 /* =================================
-   إعداد صورة اللاعب
+   تحميل الصورة
 ================================= */
 
 function setupPhoto() {
 
-  const img = document.getElementById("playerPhoto");
+  imageReady = false;
 
-  const placeholder =
-    document.getElementById("photoPlaceholder");
+  const placeholder = document.getElementById("pixelHint");
 
-  const windowEl =
-    img.closest(".photo-window");
+  playerImage.onload = function() {
 
-  clearTimeout(lossTimer);
+    imageReady = true;
 
-  windowEl.classList.remove("fully-revealed");
+    document.getElementById("resultPhoto").src =
+      PLAYER_IMAGE_URL;
 
-  placeholder.classList.add("hidden");
+    resizePixelCanvas();
 
-  img.onload = function() {
-    placeholder.classList.add("hidden");
+    currentPixelSize = 40;
+    targetPixelSize = 40;
+
+    paintReveal(40,false);
+
   };
 
-  img.onerror = function() {
-    placeholder.classList.remove("hidden");
-    placeholder.textContent = "تعذّر تحميل صورة اللاعب";
+  playerImage.onerror = function() {
+
+    placeholder.textContent =
+      "تعذّر تحميل الصورة. تحقق من اتصال الإنترنت.";
+
   };
 
-  img.src = PLAYER_IMAGE_URL;
+  playerImage.src = PLAYER_IMAGE_URL;
 
-  const resultPhoto =
-    document.getElementById("resultPhoto");
-
-  resultPhoto.src = PLAYER_IMAGE_URL;
-  resultPhoto.style.filter = "none";
-
-  revealIndex = 0;
-
-  setCinematicLevel(0,false);
+  document.getElementById("resultPhoto").src =
+    PLAYER_IMAGE_URL;
 }
 
 /* =================================
-   مستويات الإضاءة السينمائية
+   ضبط حجم Canvas
 ================================= */
 
-function cinematicLevels() {
+function resizePixelCanvas() {
 
-  return [
+  const rect = canvas.getBoundingClientRect();
 
-    {
-      brightness:0.10,
-      overlay:0.96,
-      label:"10% · إضاءة خافتة",
-      hint:"الوجه شبه مخفي… ركّز في التفاصيل"
-    },
+  if(!rect.width || !rect.height) return;
 
-    {
-      brightness:0.30,
-      overlay:0.82,
-      label:"30% · بداية الكشف",
-      hint:"بدأ الضوء يكشف ملامح اللاعب"
-    },
+  const dpr = Math.min(window.devicePixelRatio || 1,2);
 
-    {
-      brightness:0.55,
-      overlay:0.60,
-      label:"55% · نصف الإضاءة",
-      hint:"ملامح أكثر بدأت تظهر"
-    },
+  canvasWidth = Math.round(rect.width*dpr);
+  canvasHeight = Math.round(rect.height*dpr);
 
-    {
-      brightness:0.80,
-      overlay:0.30,
-      label:"80% · إضاءة قوية",
-      hint:"اقتربت من معرفة اللاعب!"
-    },
+  canvas.width = canvasWidth;
+  canvas.height = canvasHeight;
 
-    {
-      brightness:1,
-      overlay:0,
-      label:"100% · الصورة كاملة",
-      hint:"انكشفت هوية اللاعب بالكامل"
-    }
-
-  ];
-}
-
-/* =================================
-   تطبيق مستوى الإضاءة
-================================= */
-
-function setCinematicLevel(level,playSound=true) {
-
-  const img =
-    document.getElementById("playerPhoto");
-
-  const mask =
-    document.getElementById("revealMask");
-
-  const windowEl =
-    img.closest(".photo-window");
-
-  const stage =
-    cinematicLevels()[Math.max(0,Math.min(4,level))];
-
-  img.style.filter =
-    `brightness(${stage.brightness}) contrast(1.08) saturate(.82)`;
-
-  mask.style.opacity = stage.overlay;
-
-  document.getElementById("revealHint").textContent =
-    stage.hint;
-
-  document.getElementById("revealLevel").textContent =
-    stage.label;
-
-  windowEl.classList.toggle(
-    "fully-revealed",
-    level >= 4
-  );
-
-  revealIndex = level;
-
-  if(playSound) {
-    playRevealSound(level >= 4);
+  if(imageReady) {
+    drawPixelImage(currentPixelSize);
   }
 }
 
 /* =================================
-   الكشف بعد الإجابة الخاطئة
+   رسم الصورة مع الحفاظ على أبعادها
+================================= */
+
+function drawPixelImage(pixelSize) {
+
+  if(!imageReady || !canvasWidth || !canvasHeight) return;
+
+  const iw = playerImage.naturalWidth;
+  const ih = playerImage.naturalHeight;
+
+  if(!iw || !ih) return;
+
+  const scale = Math.min(
+    canvasWidth/iw,
+    canvasHeight/ih
+  );
+
+  const drawWidth = iw*scale;
+  const drawHeight = ih*scale;
+
+  const offsetX = (canvasWidth-drawWidth)/2;
+  const offsetY = (canvasHeight-drawHeight)/2;
+
+  ctx.clearRect(0,0,canvasWidth,canvasHeight);
+
+  if(pixelSize <= 0.5) {
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+
+    ctx.drawImage(
+      playerImage,
+      offsetX,
+      offsetY,
+      drawWidth,
+      drawHeight
+    );
+
+    return;
+  }
+
+  /*
+    نصغر الصورة إلى شبكة مربعات،
+    ثم نعيد تكبيرها دون تنعيم.
+  */
+
+  const block = Math.max(1,pixelSize);
+
+  const smallWidth = Math.max(
+    1,
+    Math.ceil(drawWidth/block)
+  );
+
+  const smallHeight = Math.max(
+    1,
+    Math.ceil(drawHeight/block)
+  );
+
+  const offscreen = document.createElement("canvas");
+
+  offscreen.width = smallWidth;
+  offscreen.height = smallHeight;
+
+  const smallCtx = offscreen.getContext("2d");
+
+  smallCtx.imageSmoothingEnabled = true;
+  smallCtx.imageSmoothingQuality = "high";
+
+  smallCtx.drawImage(
+    playerImage,
+    0,
+    0,
+    iw,
+    ih,
+    0,
+    0,
+    smallWidth,
+    smallHeight
+  );
+
+  ctx.imageSmoothingEnabled = false;
+
+  ctx.drawImage(
+    offscreen,
+    0,
+    0,
+    smallWidth,
+    smallHeight,
+    offsetX,
+    offsetY,
+    drawWidth,
+    drawHeight
+  );
+}
+
+/* =================================
+   نظام Pixel Reveal الرئيسي
+================================= */
+
+function paintReveal(size,animate=true) {
+
+  if(!imageReady) return;
+
+  cancelAnimationFrame(animationFrame);
+
+  const nextSize = Math.max(0,size);
+
+  targetPixelSize = nextSize;
+
+  const level = pixelStages.findIndex(
+    stage => stage.size === nextSize
+  );
+
+  const stage = pixelStages[
+    level >= 0 ? level : 0
+  ];
+
+  document.getElementById("pixelLevel").textContent =
+    nextSize === 0 ? "0px · HD" : nextSize+"px";
+
+  document.getElementById("pixelHint").textContent =
+    stage.label;
+
+  const progress =
+    ((40-nextSize)/40)*100;
+
+  document.getElementById("pixelProgress").style.width =
+    progress+"%";
+
+  document.getElementById("photoWindow")
+    .classList.toggle("clear",nextSize===0);
+
+  if(!animate) {
+
+    currentPixelSize = nextSize;
+    drawPixelImage(currentPixelSize);
+
+    return;
+  }
+
+  const startSize = currentPixelSize;
+  const startTime = performance.now();
+
+  const duration = 850;
+
+  function animateFrame(now) {
+
+    const elapsed = Math.min(1,(now-startTime)/duration);
+
+    // Ease In Out
+    const eased =
+      elapsed < .5
+        ? 4*elapsed*elapsed*elapsed
+        : 1-Math.pow(-2*elapsed+2,3)/2;
+
+    currentPixelSize =
+      startSize+(nextSize-startSize)*eased;
+
+    drawPixelImage(currentPixelSize);
+
+    if(elapsed < 1) {
+
+      animationFrame =
+        requestAnimationFrame(animateFrame);
+
+    } else {
+
+      currentPixelSize = nextSize;
+      drawPixelImage(nextSize);
+
+    }
+  }
+
+  animationFrame =
+    requestAnimationFrame(animateFrame);
+}
+
+/* =================================
+   تغيير مرحلة التشويش
 ================================= */
 
 function revealMore() {
 
-  revealIndex = Math.min(revealIndex+1,3);
+  const wrongAnswers = 3-hearts;
 
-  setCinematicLevel(revealIndex,true);
+  const stage = pixelStages[wrongAnswers];
+
+  paintReveal(stage.size,true);
+
+  playPixelSound(wrongAnswers===3);
 }
 
 /* =================================
-   المؤثرات الصوتية
+   مؤثرات الصوت الرقمية
 ================================= */
 
-function playRevealSound(finalReveal=false) {
+function playPixelSound(finalReveal=false) {
 
   try {
 
-    const AC =
+    const AudioContextClass =
       window.AudioContext || window.webkitAudioContext;
 
-    if(!AC) return;
+    if(!AudioContextClass) return;
 
-    const ctx = new AC();
-    const now = ctx.currentTime;
+    if(!audioContext) {
+      audioContext = new AudioContextClass();
+    }
 
-    const notes = finalReveal
-      ? [523.25,659.25,783.99]
-      : [392,523.25];
+    if(audioContext.state==="suspended") {
+      audioContext.resume();
+    }
 
-    notes.forEach((freq,i) => {
+    const now = audioContext.currentTime;
 
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
+    const frequencies = finalReveal
+      ? [523,659,784]
+      : [240,480];
 
-      const t = now + i*.105;
+    frequencies.forEach((frequency,index) => {
 
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq,t);
+      const oscillator =
+        audioContext.createOscillator();
 
-      gain.gain.setValueAtTime(.0001,t);
+      const gain =
+        audioContext.createGain();
+
+      const time = now+index*.08;
+
+      oscillator.type = "sine";
+
+      oscillator.frequency.setValueAtTime(
+        frequency,
+        time
+      );
+
+      gain.gain.setValueAtTime(.0001,time);
 
       gain.gain.exponentialRampToValueAtTime(
-        finalReveal ? .075 : .045,
-        t+.025
+        finalReveal?.07:.035,
+        time+.025
       );
 
       gain.gain.exponentialRampToValueAtTime(
         .0001,
-        t+.22
+        time+.2
       );
 
-      osc.connect(gain);
-      gain.connect(ctx.destination);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
 
-      osc.start(t);
-      osc.stop(t+.24);
+      oscillator.start(time);
+      oscillator.stop(time+.22);
 
     });
 
-    setTimeout(() => {
-      ctx.close().catch(() => {});
-    },900);
-
-  } catch(e) {
-    console.log("Audio unavailable",e);
+  } catch(error) {
+    console.log("Audio unavailable:",error);
   }
 }
 
 /* =================================
-   الكشف النهائي عند نفاد القلوب
-================================= */
-
-function revealFinalAndLose() {
-
-  const next = document.getElementById("next");
-
-  next.classList.add("hidden");
-
-  // نترك مرحلة 80% تظهر بوضوح أولاً
-  lossTimer = setTimeout(() => {
-
-    // الكشف النهائي 100%
-    setCinematicLevel(4,true);
-
-    // عرض الخسارة بعد اكتمال الانتقال
-    lossTimer = setTimeout(() => {
-      showLoss();
-    },1350);
-
-  },850);
-}
-
-/* =================================
-   بداية الجولة
+   بداية اللعبة
 ================================= */
 
 function startGame() {
 
   clearTimeout(lossTimer);
 
+  cancelAnimationFrame(animationFrame);
+
   q = 0;
   score = 0;
   hearts = 3;
   answered = false;
-  revealIndex = 0;
+
+  currentPixelSize = 40;
+  targetPixelSize = 40;
 
   update();
 
@@ -796,9 +923,7 @@ function render() {
   const item = questions[q];
 
   document.getElementById("step").textContent =
-    `السؤال ${q+1} من 4 · قيمة السؤال ${item.points} ${
-      item.points === 1 ? "نقطة" : "نقطتان"
-    }`;
+    `السؤال ${q+1} من 4`;
 
   document.getElementById("question").textContent =
     item.title;
@@ -848,7 +973,7 @@ function check(value) {
 
   const item = questions[q];
 
-  if(value === item.correct) {
+  if(value===item.correct) {
 
     score += item.points;
 
@@ -862,19 +987,20 @@ function check(value) {
 
     hearts--;
 
-    revealMore();
-
     document.getElementById("feedback").textContent =
       "إجابة خاطئة! خسرت قلباً ❤️";
 
     document.getElementById("feedback").style.color =
       "#ff9b9b";
+
+    update();
+
+    revealMore();
   }
 
   update();
 
-  // عند نفاد القلوب نكشف الصورة كاملة
-  if(hearts <= 0) {
+  if(hearts<=0) {
 
     revealFinalAndLose();
 
@@ -884,7 +1010,7 @@ function check(value) {
   const next = document.getElementById("next");
 
   next.textContent =
-    q === 3 ? "عرض النتيجة" : "السؤال التالي ←";
+    q===3 ? "عرض النتيجة" : "السؤال التالي ←";
 
   next.onclick = nextQuestion;
 
@@ -892,7 +1018,7 @@ function check(value) {
 }
 
 /* =================================
-   التحقق من اسم اللاعب
+   إدخال اسم اللاعب
 ================================= */
 
 function checkName() {
@@ -907,24 +1033,51 @@ function checkName() {
   }
 
   check(
-    value === player.name.toLocaleLowerCase()
+    value===player.name.toLocaleLowerCase()
       ? player.name
       : value
   );
 }
 
 /* =================================
-   الانتقال للسؤال التالي
+   الكشف النهائي
+================================= */
+
+function revealFinalAndLose() {
+
+  const next = document.getElementById("next");
+
+  next.classList.add("hidden");
+
+  // ننتظر ظهور مرحلة 6px
+  lossTimer = setTimeout(() => {
+
+    paintReveal(0,true);
+
+    playPixelSound(true);
+
+    // ننتظر اكتمال انتقال الصورة
+    lossTimer = setTimeout(() => {
+
+      showLoss();
+
+    },1000);
+
+  },450);
+}
+
+/* =================================
+   السؤال التالي
 ================================= */
 
 function nextQuestion() {
 
-  if(hearts <= 0) {
+  if(hearts<=0) {
     showLoss();
     return;
   }
 
-  if(q === 3) {
+  if(q===3) {
     showWin();
     return;
   }
@@ -939,48 +1092,6 @@ function nextQuestion() {
 ================================= */
 
 function playLossSound() {
-
-  try {
-
-    const AC =
-      window.AudioContext || window.webkitAudioContext;
-
-    if(AC) {
-
-      const ctx = new AC();
-      const now = ctx.currentTime;
-
-      [440,330,220].forEach((freq,i) => {
-
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        const t = now + i*.18;
-
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq,t);
-
-        gain.gain.setValueAtTime(.001,t);
-
-        gain.gain.exponentialRampToValueAtTime(
-          .10,t+.025
-        );
-
-        gain.gain.exponentialRampToValueAtTime(
-          .001,t+.17
-        );
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(t);
-        osc.stop(t+.18);
-
-      });
-
-    }
-
-  } catch(e) {}
 
   try {
 
@@ -999,7 +1110,7 @@ function playLossSound() {
       window.speechSynthesis.speak(utter);
     }
 
-  } catch(e) {}
+  } catch(error) {}
 }
 
 /* =================================
@@ -1007,8 +1118,6 @@ function playLossSound() {
 ================================= */
 
 function showLoss() {
-
-  document.getElementById("resultPhoto").style.filter = "none";
 
   document.getElementById("resultTitle")
     .classList.remove("hidden");
@@ -1036,8 +1145,6 @@ function showLoss() {
 
 function showWin() {
 
-  document.getElementById("resultPhoto").style.filter = "none";
-
   document.getElementById("resultTitle")
     .classList.add("hidden");
 
@@ -1052,6 +1159,24 @@ function showWin() {
 
   show("result");
 }
+
+/* =================================
+   تغيير حجم الشاشة
+================================= */
+
+window.addEventListener("resize",() => {
+
+  if(imageReady) {
+    resizePixelCanvas();
+  }
+
+});
+
+/* =================================
+   تشغيل أولي
+================================= */
+
+update();
 
 </script>
 </body>
