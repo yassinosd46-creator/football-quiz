@@ -6,254 +6,320 @@
 <title>FOOTBALL QUIZ</title>
 
 <style>
-:root {
-    --background: #071321;
-    --panel: #10243a;
-    --gold: #ffd166;
-    --green: #28c782;
-    --yellow: #f5d547;
-    --red: #ff5267;
-    --text: #f6f8fb;
-    --muted: #a9bbce;
-}
-
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    background: radial-gradient(
-        ellipse at top,
-        #1b3d5d,
-        #071321 65%
-    );
-    color: var(--text);
-    font-family: Arial, Tahoma, sans-serif;
-}
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: #071321ed;
-    border-bottom: 1px solid #31506c;
-    padding: 14px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.brand {
-    color: var(--gold);
-    font-size: 21px;
-    font-weight: 900;
-}
-
-.wallet {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-main {
-    max-width: 920px;
-    margin: auto;
-    padding: 16px;
-}
-
-.screen {
-    display: none;
-}
-
-.screen.active {
-    display: block;
-}
-
-.panel {
-    background: linear-gradient(
-        145deg,
-        #17314c,
-        #0e2034
-    );
-    border: 1px solid #34536f;
-    border-radius: 18px;
-    padding: 20px;
-    margin: 12px 0;
-    box-shadow: 0 12px 30px #0005;
-}
-
-h1 {
-    color: var(--gold);
-    font-size: 30px;
-}
-
-h2, h3 {
-    margin: 8px 0 14px;
-}
-
-p {
-    color: var(--muted);
-    line-height: 1.7;
+  font-family: Arial, sans-serif;
+  background: #071426;
+  color: white;
+  min-height: 100vh;
 }
 
 button {
-    border: 0;
-    border-radius: 12px;
-    padding: 12px 16px;
-    margin: 4px;
-    background: var(--gold);
-    color: #172235;
-    font-weight: 800;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-button.secondary {
-    background: #294762;
-    color: white;
-    border: 1px solid #4a6b87;
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background: #087f5b;
+  margin: 5px;
 }
 
 button:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+header {
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #102844;
+  border-bottom: 2px solid #e0b84b;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 900;
+  color: #f5c542;
+}
+
+.wallet {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+}
+
+main {
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  padding: 18px;
+}
+
+.screen {
+  display: none;
+  text-align: center;
+  animation: appear .3s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.hero {
+  padding: 35px 15px;
+  margin-top: 20px;
+  border-radius: 22px;
+  background: linear-gradient(145deg,#173e65,#09182b);
+  border: 1px solid #d9ad36;
+}
+
+.hero h1 {
+  color: #f5c542;
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  line-height: 1.8;
+  color: #d8e4f0;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.menu button {
+  min-height: 75px;
+  background: #173957;
+  border: 1px solid #42617d;
+}
+
+.menu button:hover {
+  background: #087f5b;
+}
+
+.section-title {
+  color: #f5c542;
+  font-size: 26px;
+  margin: 20px 0;
 }
 
 .grid {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(145px, 1fr)
-    );
-    gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  margin-top: 20px;
 }
 
-.tile {
-    background: #19344f;
-    border: 1px solid #3a5b78;
-    border-radius: 15px;
-    padding: 17px;
-    text-align: center;
-    cursor: pointer;
+.card {
+  background: #132c45;
+  border: 1px solid #36536e;
+  border-radius: 15px;
+  padding: 18px 10px;
 }
 
-.tile strong {
-    display: block;
-    margin-bottom: 8px;
+.card h3 {
+  color: #f5c542;
+  margin-bottom: 10px;
 }
 
-.muted {
-    color: var(--muted);
-    font-size: 13px;
+.card button {
+  width: 100%;
 }
 
-.row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
+.back {
+  background: #45566b;
+  margin-top: 20px;
 }
 
-#photoFrame {
-    width: min(100%, 470px);
-    height: 330px;
-    margin: 15px auto;
-    background: #020811;
-    border: 2px solid #52708c;
-    border-radius: 16px;
-    overflow: hidden;
-    position: relative;
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 8px;
+  margin-top: 20px;
 }
 
-#photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 24%;
-    position: absolute;
-    inset: 0;
-    clip-path: inset(0 0 78% 0);
-    transition: clip-path 0.65s ease;
-    z-index: 2;
+.stage {
+  padding: 15px 5px;
+  border-radius: 10px;
+  background: #173957;
+  border: 1px solid #46617a;
 }
 
-#photoPlaceholder {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    text-align: center;
-    padding: 20px;
-    color: var(--muted);
-    z-index: 1;
+.stage.locked {
+  opacity: .4;
 }
 
-.answers {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 9px;
-    max-width: 620px;
-    margin: 14px auto;
+.game-box {
+  background: #102844;
+  padding: 15px;
+  border-radius: 18px;
+  margin-top: 15px;
 }
 
-.answers button {
-    background: #203d59;
-    color: white;
-    border: 1px solid #4b6c88;
-    min-height: 52px;
+.photo-frame {
+  width: 100%;
+  max-width: 330px;
+  height: 330px;
+  margin: 15px auto;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #263c52;
+  position: relative;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 25px;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.choices button {
+  min-height: 55px;
+  background: #1d4968;
+}
+
+.correct {
+  background: #16834d !important;
+}
+
+.wrong {
+  background: #b52b37 !important;
 }
 
 .hearts {
-    font-size: 25px;
-    letter-spacing: 3px;
-    color: var(--red);
+  font-size: 25px;
+  margin: 12px;
 }
 
-.bar {
-    height: 7px;
-    background: #2b4863;
-    border-radius: 8px;
-    overflow: hidden;
+.progress {
+  height: 9px;
+  background: #34485b;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 12px 0;
 }
 
-.bar span {
-    display: block;
-    height: 100%;
-    background: var(--green);
-    width: 0;
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #f5c542;
+  transition: width .3s;
+}
+
+.feedback {
+  min-height: 35px;
+  margin: 10px;
+  color: #f5c542;
+  font-weight: bold;
+}
+
+.result-box {
+  padding: 25px;
+  margin-top: 25px;
+  background: #142e48;
+  border-radius: 18px;
 }
 
 input {
-    width: 100%;
-    padding: 12px;
-    border-radius: 10px;
-    border: 1px solid #496984;
-    background: #071827;
-    color: white;
-    margin: 7px 0;
+  padding: 13px;
+  width: 100%;
+  border-radius: 10px;
+  border: none;
+  margin: 12px 0;
+  font-size: 16px;
 }
 
-footer {
-    text-align: center;
-    padding: 24px;
-    color: #728ba4;
-    font-size: 12px;
+.shop-item {
+  background: #142e48;
+  padding: 15px;
+  border-radius: 15px;
+  margin: 10px 0;
 }
 
-@media(max-width:520px) {
-    #photoFrame {
-        height: 275px;
-    }
+.shop-icon {
+  font-size: 35px;
+}
 
-    main {
-        padding: 10px;
-    }
+.league-stat {
+  background: #142e48;
+  padding: 20px;
+  border-radius: 15px;
+  line-height: 2;
+}
 
-    h1 {
-        font-size: 25px;
-    }
+.league-answer {
+  width: 100%;
+  background: #1d4968;
+  margin: 6px 0;
+}
+
+.league-progress {
+  color: #f5c542;
+  margin-bottom: 15px;
+}
+
+.league-result {
+  padding: 20px;
+  background: #173957;
+  border-radius: 15px;
+  line-height: 2;
+}
+
+.leader-card {
+  background: #142e48;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.leader-player {
+  margin: 20px;
+  line-height: 2;
+}
+
+.leader-note {
+  color: #b7c7d8;
+  line-height: 1.7;
+}
+
+@media(max-width:500px) {
+  .hero h1 {font-size: 28px;}
+  .grid {grid-template-columns: repeat(2,1fr);}
+  .stage-grid {grid-template-columns: repeat(4,1fr);}
+  .photo-frame {height: 280px;}
 }
 </style>
 </head>
@@ -261,1126 +327,987 @@ footer {
 <body>
 
 <header>
-    <div class="brand">⚽ FOOTBALL QUIZ</div>
-    <div class="wallet" id="wallet">
-        🟢 0　🟡 0
-    </div>
+  <div class="logo">⚽ FOOTBALL QUIZ</div>
+  <div class="wallet">
+    <span id="walletGreen">🟢 0</span>
+    <span id="walletYellow">🟡 0</span>
+  </div>
 </header>
 
 <main>
 
-<!-- الصفحة الرئيسية -->
+<!-- HOME -->
 <section id="home" class="screen active">
 
-    <div class="panel" style="text-align:center">
+  <div class="hero">
+    <h1>FOOTBALL QUIZ</h1>
+    <p>
+      اختبر معلوماتك الكروية!
+      <br>
+      اكتشف وجوه أشهر نجوم كرة القدم.
+      <br>
+      اجمع النقاط وافتح مستويات جديدة.
+    </p>
+    <h2 style="margin-top:20px">🏆 READY TO PLAY?</h2>
+  </div>
 
-        <div style="font-size:55px">🏆⚽</div>
-
-        <h1>FOOTBALL QUIZ</h1>
-
-        <p>
-            اكتشف اللاعب من صورة واحدة.
-            كل غلطة تكشف جزءاً جديداً من نفس الصورة!
-        </p>
-
-        <button onclick="openLevels()">
-            ابدأ اللعب
-        </button>
-
-        <button
-            class="secondary"
-            onclick="profile()">
-            الملف الشخصي
-        </button>
-
-    </div>
-
-    <div class="grid">
-
-        <div class="tile" onclick="openWheel()">
-            <strong>🎡 عجلة الحظ</strong>
-            <span class="muted">مرة يومياً</span>
-        </div>
-
-        <div class="tile" onclick="openShop()">
-            <strong>🛒 المتجر</strong>
-            <span class="muted">المساعدات</span>
-        </div>
-
-        <div class="tile" onclick="openLeague()">
-            <strong>🏅 الرابطة</strong>
-            <span class="muted">تحدّي يومي</span>
-        </div>
-
-        <div class="tile" onclick="leaderboard()">
-            <strong>🥇 الترتيب</strong>
-            <span class="muted">أفضل النتائج</span>
-        </div>
-
-    </div>
+  <div class="menu">
+    <button onclick="openLevels()">⚽ ابدأ اللعب</button>
+    <button onclick="openWheel()">🎡 عجلة الحظ</button>
+    <button onclick="openLeague()">🏆 الرابطة اليومية</button>
+    <button onclick="openShop()">🛒 المتجر</button>
+    <button onclick="openLeaderboard()">🥇 الترتيب</button>
+    <button onclick="profile()">👤 حسابي</button>
+  </div>
 
 </section>
 
-<!-- اختيار المستوى -->
+<!-- LEVELS -->
 <section id="levels" class="screen">
-
-    <div class="row">
-        <h2>اختار المستوى</h2>
-        <button class="secondary" onclick="go('home')">
-            رجوع
-        </button>
-    </div>
-
-    <div class="grid" id="levelGrid"></div>
-
+  <h2 class="section-title">اختر المستوى</h2>
+  <div id="levelGrid" class="grid"></div>
+  <button class="back" onclick="go('home')">رجوع</button>
 </section>
 
-<!-- اختيار المرحلة -->
+<!-- STAGES -->
 <section id="stages" class="screen">
-
-    <div class="row">
-        <h2 id="stageHeading">المراحل</h2>
-        <button class="secondary" onclick="openLevels()">
-            رجوع
-        </button>
-    </div>
-
-    <div class="grid" id="stageGrid"></div>
-
+  <h2 class="section-title" id="stageHeading">المراحل</h2>
+  <div id="stageGrid" class="stage-grid"></div>
+  <button class="back" onclick="go('levels')">رجوع</button>
 </section>
 
-<!-- شاشة اللعب -->
+<!-- GAME -->
 <section id="game" class="screen">
 
-    <div class="row">
+  <h2 class="section-title" id="levelLabel">المستوى</h2>
+  <p id="stageLabel">المرحلة 1</p>
+  <p id="playerIndex">اللاعب 1</p>
 
-        <b>
-            <span id="levelLabel"></span>
-            · المرحلة
-            <span id="stageLabel"></span>
-            · اللاعب
-            <span id="playerIndex"></span>/5
-        </b>
+  <div class="hearts" id="hearts">❤️❤️❤️</div>
 
-        <span class="hearts" id="hearts">
-            ❤️❤️❤️
-        </span>
+  <div class="progress">
+    <div class="progress-bar" id="bar"></div>
+  </div>
 
+  <div class="game-box">
+
+    <p id="instruction">اكتشف اللاعب!</p>
+
+    <div class="photo-frame" id="photoFrame">
+      <div id="photoPlaceholder" class="photo-placeholder">
+        ⚽ استعد للتحدي
+      </div>
+      <img id="photo" style="display:none" alt="صورة اللاعب">
     </div>
 
-    <div class="bar">
-        <span id="bar"></span>
+    <p id="revealLabel">اكتشف الوجه تدريجياً</p>
+
+    <div class="choices" id="choices"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="menu">
+      <button onclick="buyUse('hint')">💡 تلميح</button>
+      <button onclick="buyUse('reveal')">👁️ كشف</button>
+      <button onclick="buyUse('skip')">⏭️ تجاوز</button>
     </div>
 
-    <div class="panel" style="text-align:center">
+  </div>
 
-        <div id="instruction" class="muted">
-            خمّم في اللاعب من ملامح وجهه
-        </div>
-
-        <div id="photoFrame">
-
-            <div id="photoPlaceholder">
-                جاري تحميل صورة اللاعب…
-            </div>
-
-            <img id="photo" alt="صورة اللاعب">
-
-        </div>
-
-        <div class="muted" id="revealLabel">
-            الشعر فقط
-        </div>
-
-        <div class="answers" id="choices"></div>
-
-        <div id="feedback" class="muted"></div>
-
-        <button class="secondary" onclick="buyUse('hint')">
-            💡 تلميح
-        </button>
-
-        <button class="secondary" onclick="buyUse('reveal')">
-            👁 كشف
-        </button>
-
-        <button class="secondary" onclick="buyUse('skip')">
-            ⏭ تخطي
-        </button>
-
-    </div>
+  <button class="back" onclick="go('stages')">خروج</button>
 
 </section>
 
-<!-- النتيجة -->
+<!-- RESULT -->
 <section id="result" class="screen">
-
-    <div class="panel" style="text-align:center">
-
-        <h1 id="resultTitle">النتيجة</h1>
-
-        <p id="resultText"></p>
-
-        <button onclick="renderStages()">
-            المراحل
-        </button>
-
-        <button
-            class="secondary"
-            onclick="openLevels()">
-            المستويات
-        </button>
-
-    </div>
-
+  <div class="result-box">
+    <h2 class="section-title" id="resultTitle">النتيجة</h2>
+    <p id="resultText"></p>
+    <button onclick="openLevels()">المستويات</button>
+    <button onclick="go('home')">الرئيسية</button>
+  </div>
 </section>
 
-<!-- الملف الشخصي -->
+<!-- PROFILE -->
 <section id="profile" class="screen">
-
-    <div class="row">
-        <h2>الملف الشخصي</h2>
-
-        <button
-            class="secondary"
-            onclick="go('home')">
-            رجوع
-        </button>
-    </div>
-
-    <div class="panel">
-
-        <label>اسم اللاعب</label>
-
-        <input
-            id="nameInput"
-            maxlength="24"
-            placeholder="اكتب اسمك">
-
-        <button onclick="saveName()">
-            حفظ
-        </button>
-
-        <div id="stats"></div>
-
-    </div>
-
+  <h2 class="section-title">حساب اللاعب</h2>
+  <input id="nameInput" placeholder="اكتب اسمك">
+  <button onclick="saveName()">حفظ الاسم</button>
+  <div id="stats"></div>
+  <button class="back" onclick="go('home')">رجوع</button>
 </section>
 
-<!-- عجلة الحظ -->
+<!-- WHEEL -->
 <section id="wheel" class="screen">
-
-    <div class="row">
-        <h2>🎡 عجلة الحظ</h2>
-
-        <button
-            class="secondary"
-            onclick="go('home')">
-            رجوع
-        </button>
-    </div>
-
-    <div class="panel" style="text-align:center">
-
-        <div style="font-size:64px">🎡</div>
-
-        <p>
-            دورة واحدة في اليوم.
-            الجائزة عشوائية.
-        </p>
-
-        <button id="spin" onclick="spin()">
-            دوّر العجلة
-        </button>
-
-        <h2 id="wheelMessage"></h2>
-
-    </div>
-
+  <h2 class="section-title">🎡 عجلة الحظ</h2>
+  <div class="hero">
+    <div style="font-size:90px">🎡</div>
+    <p>دورة مجانية كل يوم!</p>
+    <button id="spin">جرّب حظك</button>
+    <p id="wheelMessage"></p>
+  </div>
+  <button class="back" onclick="go('home')">رجوع</button>
 </section>
 
-<!-- المتجر -->
+<!-- SHOP -->
 <section id="shop" class="screen">
-
-    <div class="row">
-        <h2>🛒 المتجر</h2>
-
-        <button
-            class="secondary"
-            onclick="go('home')">
-            رجوع
-        </button>
-    </div>
-
-    <div class="grid" id="shopGrid"></div>
-
+  <h2 class="section-title">🛒 المتجر</h2>
+  <div id="shopGrid"></div>
+  <button class="back" onclick="go('home')">رجوع</button>
 </section>
 
-<!-- الرابطة -->
+<!-- LEAGUE -->
 <section id="league" class="screen">
-
-    <div class="row">
-        <h2>🏅 الرابطة</h2>
-
-        <button
-            class="secondary"
-            onclick="leaveLeague()">
-            رجوع
-        </button>
-    </div>
-
-    <div class="panel" style="text-align:center">
-
-        <p>
-            5 محاولات يومياً
-            · 10 أسئلة في المحاولة
-            · 30 ثانية
-        </p>
-
-        <div id="leagueInfo"></div>
-
-        <button
-            id="leagueStart"
-            onclick="startLeague()">
-            ابدأ محاولة
-        </button>
-
-        <h2 id="timer"></h2>
-
-        <div id="leagueQ"></div>
-
-        <div
-            id="leagueChoices"
-            class="answers">
-        </div>
-
-        <div id="leagueEnd"></div>
-
-    </div>
-
+  <h2 class="section-title">🏆 الرابطة اليومية</h2>
+  <div id="leagueInfo"></div>
+  <p id="timer" style="font-size:24px;margin:15px"></p>
+  <div id="leagueQ"></div>
+  <div id="leagueChoices"></div>
+  <button id="leagueStart">ابدأ التحدي</button>
+  <button id="leagueEnd" style="display:none">إنهاء المحاولة</button>
+  <button class="back" onclick="go('home')">الرئيسية</button>
 </section>
 
-<!-- الترتيب -->
+<!-- LEADERBOARD -->
 <section id="leaderboard" class="screen">
-
-    <div class="row">
-        <h2>🥇 الترتيب</h2>
-
-        <button
-            class="secondary"
-            onclick="go('home')">
-            رجوع
-        </button>
-    </div>
-
-    <div class="panel" id="leaderText"></div>
-
+  <h2 class="section-title">🥇 الترتيب</h2>
+  <div id="leaderText"></div>
+  <button class="back" onclick="go('home')">رجوع</button>
 </section>
-
-</main>
-
-<footer>
-    FOOTBALL QUIZ
-</footer>
 
 <script>
-'''
- // ========================================
-// FOOTBALL QUIZ
-// PART 2 : PLAYERS + GAME SYSTEM
-// ========================================
 
+// الجزء الثاني سيبدأ هنا
+    // ============================================
+// PART 2 - GAME ENGINE
+// ============================================
 
-// ========================================
-// 1. PLAYERS DATABASE
-// ========================================
+// ============================================
+// 1. GAME SETTINGS
+// ============================================
+
+const STORAGE_KEY = "FOOTBALL_QUIZ_V3";
+
+const HEARTS_PER_LEVEL = {
+  EASY: 3,
+  HARD: 3,
+  LEGEND: 3
+};
+
+const PLAYERS_PER_STAGE = 5;
+
+let currentLevel = "EASY";
+let currentStage = 1;
+let currentPlayerIndex = 0;
+
+let currentPlayers = [];
+let currentHearts = 3;
+let currentReveal = 0;
+let stagePoints = 0;
+let answered = false;
+
+// ============================================
+// 2. PLAYER DATABASE
+// ============================================
 
 const ROSTER = {
 
-    EASY: [
-        "Cristiano Ronaldo",
-        "Lionel Messi",
-        "Kylian Mbappe",
-        "Neymar",
-        "Lamine Yamal",
-        "Erling Haaland",
-        "Vinicius Junior",
-        "Jude Bellingham",
-        "Mohamed Salah",
-        "Harry Kane",
-        "Robert Lewandowski",
-        "Sadio Mane",
-        "Karim Benzema",
-        "Luis Suarez",
-        "Bukayo Saka",
-        "Marcus Rashford",
-        "Son Heung-min",
-        "Riyad Mahrez",
-        "Paulo Dybala",
-        "Pedri",
-        "Gavi",
-        "Joao Felix",
-        "Victor Osimhen",
-        "Rafael Leao",
-        "Cole Palmer"
-    ],
+  EASY: [
+    {
+      name: "Cristiano Ronaldo",
+      country: "Portugal",
+      club: "Al Nassr",
+      position: "Forward",
+      image: "Cristiano Ronaldo"
+    },
+    {
+      name: "Lionel Messi",
+      country: "Argentina",
+      club: "Inter Miami",
+      position: "Forward",
+      image: "Lionel Messi"
+    },
+    {
+      name: "Kylian Mbappe",
+      country: "France",
+      club: "Real Madrid",
+      position: "Forward",
+      image: "Kylian Mbappe"
+    },
+    {
+      name: "Neymar",
+      country: "Brazil",
+      club: "Santos",
+      position: "Forward",
+      image: "Neymar"
+    },
+    {
+      name: "Lamine Yamal",
+      country: "Spain",
+      club: "Barcelona",
+      position: "Forward",
+      image: "Lamine Yamal"
+    }
+  ],
 
-    HARD: [
-        "Luka Modric",
-        "Antoine Griezmann",
-        "Rodri",
-        "Bernardo Silva",
-        "Lautaro Martinez",
-        "Federico Valverde",
-        "Declan Rice",
-        "Martin Odegaard",
-        "Bruno Fernandes",
-        "Joshua Kimmich",
-        "Jamal Musiala",
-        "Florian Wirtz",
-        "Khvicha Kvaratskhelia",
-        "Frenkie de Jong",
-        "Nicolo Barella",
-        "Kai Havertz",
-        "Achraf Hakimi",
-        "Trent Alexander-Arnold",
-        "Virgil van Dijk",
-        "Ruben Dias",
-        "Alisson Becker",
-        "Thibaut Courtois",
-        "Casemiro",
-        "Ilkay Gundogan",
-        "Harry Maguire"
-    ],
+  HARD: [
+    {
+      name: "Luka Modric",
+      country: "Croatia",
+      club: "AC Milan",
+      position: "Midfielder",
+      image: "Luka Modric"
+    },
+    {
+      name: "Antoine Griezmann",
+      country: "France",
+      club: "Atletico Madrid",
+      position: "Forward",
+      image: "Antoine Griezmann"
+    },
+    {
+      name: "Rodri",
+      country: "Spain",
+      club: "Manchester City",
+      position: "Midfielder",
+      image: "Rodri"
+    },
+    {
+      name: "Bernardo Silva",
+      country: "Portugal",
+      club: "Manchester City",
+      position: "Midfielder",
+      image: "Bernardo Silva"
+    },
+    {
+      name: "Lautaro Martinez",
+      country: "Argentina",
+      club: "Inter Milan",
+      position: "Forward",
+      image: "Lautaro Martinez"
+    }
+  ],
 
-    LEGEND: [
-        "Phil Foden",
-        "Pierre-Emerick Aubameyang",
-        "Kevin De Bruyne",
-        "Toni Kroos",
-        "Alexis Mac Allister",
-        "Zinedine Zidane",
-        "Ronaldinho",
-        "Ronaldo Nazario",
-        "Thierry Henry",
-        "Andrea Pirlo",
-        "Xavi",
-        "Andres Iniesta",
-        "Kaka",
-        "David Beckham",
-        "Wayne Rooney",
-        "Steven Gerrard",
-        "Frank Lampard",
-        "Didier Drogba",
-        "Samuel Eto'o",
-        "Iker Casillas",
-        "Gianluigi Buffon",
-        "Paolo Maldini",
-        "Francesco Totti",
-        "Dennis Bergkamp",
-        "Luis Figo"
-    ]
+  LEGEND: [
+    {
+      name: "Phil Foden",
+      country: "England",
+      club: "Manchester City",
+      position: "Midfielder",
+      image: "Phil Foden"
+    },
+    {
+      name: "Pierre-Emerick Aubameyang",
+      country: "Gabon",
+      club: "Marseille",
+      position: "Forward",
+      image: "Pierre-Emerick Aubameyang"
+    },
+    {
+      name: "Kevin De Bruyne",
+      country: "Belgium",
+      club: "Napoli",
+      position: "Midfielder",
+      image: "Kevin De Bruyne"
+    },
+    {
+      name: "Toni Kroos",
+      country: "Germany",
+      club: "Retired",
+      position: "Midfielder",
+      image: "Toni Kroos"
+    },
+    {
+      name: "Alexis Mac Allister",
+      country: "Argentina",
+      club: "Liverpool",
+      position: "Midfielder",
+      image: "Alexis Mac Allister"
+    }
+  ]
 
 };
 
+// ============================================
+// 3. GAME DATA
+// ============================================
 
-// ========================================
-// 2. GAME SETTINGS
-// ========================================
+let GAME_DATA = {
+  name: "",
+  green: 0,
+  yellow: 0,
 
-const LEVELS = [
-    "EASY",
-    "HARD",
-    "LEGEND"
-];
+  totalPoints: 0,
+  totalGames: 0,
+  completedStages: {
+    EASY: 0,
+    HARD: 0,
+    LEGEND: 0
+  },
 
-const HEARTS_PER_LEVEL = {
-    EASY: 3,
-    HARD: 3,
-    LEGEND: 2
+  items: {
+    hint: 2,
+    reveal: 2,
+    skip: 1
+  },
+
+  wheelDate: "",
+
+  league: {
+    date: "",
+    attempts: 0,
+    usedQuestions: [],
+    monthlyPoints: 0,
+    month: ""
+  }
 };
 
-const STORAGE_KEY = "FOOTBALL_QUIZ_SAVE_V3";
+// ============================================
+// 4. SAVE AND LOAD
+// ============================================
 
+function saveGameData() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(GAME_DATA)
+    );
+  } catch (error) {
+    console.error("Save error:", error);
+  }
+}
 
-// ========================================
-// 3. PLAYER DATA AND SAVE SYSTEM
-// ========================================
+function loadGameData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
 
-let GAME_DATA = JSON.parse(
-    localStorage.getItem(STORAGE_KEY) || "null"
-);
+    if (saved) {
+      const parsed = JSON.parse(saved);
 
-if (!GAME_DATA) {
-
-    GAME_DATA = {
-
-        name: "Player",
-
-        green: 0,
-        yellow: 0,
-
-        totalPoints: 0,
-        completedGames: 0,
-
-        completedStages: {
-            EASY: [],
-            HARD: [],
-            LEGEND: []
-        },
-
-        wheelDate: "",
+      GAME_DATA = {
+        ...GAME_DATA,
+        ...parsed,
 
         items: {
-            hint: 0,
-            reveal: 0,
-            skip: 0
+          ...GAME_DATA.items,
+          ...(parsed.items || {})
+        },
+
+        completedStages: {
+          ...GAME_DATA.completedStages,
+          ...(parsed.completedStages || {})
         },
 
         league: {
-            date: "",
-            attempts: 0,
-            usedQuestions: [],
-            monthlyPoints: 0
+          ...GAME_DATA.league,
+          ...(parsed.league || {})
         }
-
-    };
-
+      };
+    }
+  } catch (error) {
+    console.error("Load error:", error);
+  }
 }
 
-function saveGameData() {
+loadGameData();
 
-    localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(GAME_DATA)
-    );
-
-    updateWallet();
-
-}
-
+// ============================================
+// 5. WALLET
+// ============================================
 
 function updateWallet() {
+  const green = document.getElementById("walletGreen");
+  const yellow = document.getElementById("walletYellow");
 
-    document.getElementById("wallet").textContent =
-        `🟢 ${GAME_DATA.green}　🟡 ${GAME_DATA.yellow}`;
+  if (green) {
+    green.textContent = `🟢 ${GAME_DATA.green}`;
+  }
 
+  if (yellow) {
+    yellow.textContent = `🟡 ${GAME_DATA.yellow}`;
+  }
+
+  saveGameData();
 }
 
-
-// ========================================
-// 4. SCREEN NAVIGATION
-// ========================================
+// ============================================
+// 6. SCREEN NAVIGATION
+// ============================================
 
 function go(screenId) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
 
-    document
-        .querySelectorAll(".screen")
-        .forEach(screen => {
-            screen.classList.remove("active");
-        });
+  const target = document.getElementById(screenId);
 
-    document
-        .getElementById(screenId)
-        .classList.add("active");
+  if (target) {
+    target.classList.add("active");
+  }
 
-    updateWallet();
-
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
+// ============================================
+// 7. LEVEL SYSTEM
+// ============================================
 
-// ========================================
-// 5. LEVEL SYSTEM
-// ========================================
-
-let currentLevel = "EASY";
-
-let currentStage = 0;
-
-let currentPlayerIndex = 0;
-
-let stagePlayers = [];
-
-let currentPlayer = "";
-
-let currentHearts = 3;
-
-let currentRevealStep = 0;
-
-let stagePoints = 0;
-
-let answerLocked = false;
-
+const LEVELS = [
+  {
+    id: "EASY",
+    name: "المستوى السهل",
+    icon: "🟢",
+    description: "نجوم كرة القدم المشهورون"
+  },
+  {
+    id: "HARD",
+    name: "المستوى الصعب",
+    icon: "🟡",
+    description: "اختبر معلوماتك أكثر"
+  },
+  {
+    id: "LEGEND",
+    name: "مستوى الأساطير",
+    icon: "🔴",
+    description: "التحدي الحقيقي"
+  }
+];
 
 function isLevelUnlocked(level) {
+  if (level === "EASY") return true;
 
-    if (level === "EASY") {
-        return true;
-    }
+  if (level === "HARD") {
+    return GAME_DATA.completedStages.EASY >= 5;
+  }
 
-    if (level === "HARD") {
+  if (level === "LEGEND") {
+    return GAME_DATA.completedStages.HARD >= 5;
+  }
 
-        return (
-            GAME_DATA.completedStages.EASY.length === 5
-        );
-
-    }
-
-    if (level === "LEGEND") {
-
-        return (
-            GAME_DATA.completedStages.HARD.length === 5
-        );
-
-    }
-
-    return false;
-
+  return false;
 }
-
 
 function openLevels() {
-
-    go("levels");
-
-    const grid = document.getElementById("levelGrid");
-
-    grid.innerHTML = "";
-
-    LEVELS.forEach(level => {
-
-        const unlocked = isLevelUnlocked(level);
-
-        const tile = document.createElement("div");
-
-        tile.className = "tile";
-
-        tile.innerHTML = `
-            <strong>${level}</strong>
-            <span class="muted">
-                ${unlocked ? "مفتوح" : "🔒 أكمل المستوى السابق"}
-            </span>
-        `;
-
-        tile.onclick = () => {
-
-            if (!unlocked) {
-                return;
-            }
-
-            currentLevel = level;
-
-            renderStages();
-
-        };
-
-        grid.appendChild(tile);
-
-    });
-
+  go("levels");
+  renderLevels();
 }
 
+function renderLevels() {
+  const container = document.getElementById("levelGrid");
 
-// ========================================
-// 6. STAGES SYSTEM
-// ========================================
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  LEVELS.forEach(level => {
+    const unlocked = isLevelUnlocked(level.id);
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <h3>${level.icon} ${level.name}</h3>
+      <p>${level.description}</p>
+      <p>${unlocked ? "متاح 🔓" : "مغلق 🔒"}</p>
+      <button type="button" ${unlocked ? "" : "disabled"}>
+        ${unlocked ? "دخول" : "أكمل المستوى السابق"}
+      </button>
+    `;
+
+    card.querySelector("button").addEventListener("click", () => {
+      if (!unlocked) return;
+
+      currentLevel = level.id;
+      renderStages();
+      go("stages");
+    });
+
+    container.appendChild(card);
+  });
+}
+
+// ============================================
+// 8. STAGES SYSTEM
+// ============================================
 
 function renderStages() {
+  const container = document.getElementById("stageGrid");
+  const heading = document.getElementById("stageHeading");
 
-    go("stages");
+  if (!container) return;
 
-    document.getElementById("stageHeading").textContent =
-        "مراحل " + currentLevel;
+  if (heading) {
+    const selected = LEVELS.find(
+      level => level.id === currentLevel
+    );
 
-    const grid = document.getElementById("stageGrid");
+    heading.textContent = selected
+      ? selected.name
+      : "المراحل";
+  }
 
-    grid.innerHTML = "";
+  container.innerHTML = "";
 
-    for (let i = 0; i < 5; i++) {
+  for (let i = 1; i <= 5; i++) {
+    const unlocked =
+      i === 1 ||
+      GAME_DATA.completedStages[currentLevel] >= i - 1;
 
-        const completed =
-            GAME_DATA.completedStages[currentLevel].includes(i);
+    const card = document.createElement("div");
+    card.className = unlocked ? "stage" : "stage locked";
 
-        const tile = document.createElement("div");
+    card.innerHTML = `
+      <div style="font-size:23px">
+        ${unlocked ? "⚽" : "🔒"}
+      </div>
+      <strong>مرحلة ${i}</strong>
+      <p>${unlocked ? "متاحة" : "مغلقة"}</p>
+    `;
 
-        tile.className = "tile";
+    card.addEventListener("click", () => {
+      if (!unlocked) {
+        alert("أكمل المرحلة السابقة أولاً!");
+        return;
+      }
 
-        tile.innerHTML = `
-            <strong>المرحلة ${i + 1}</strong>
-            <span class="muted">
-                ${completed ? "✅ مكتملة" : "5 لاعبين"}
-            </span>
-        `;
-
-        tile.onclick = () => {
-            startStage(i);
-        };
-
-        grid.appendChild(tile);
-
-    }
-
-}
-
-
-// ========================================
-// 7. ANSWER OPTIONS
-// ========================================
-
-function generateChoices(correctAnswer) {
-
-    const allPlayers = LEVELS.flatMap(level => {
-        return ROSTER[level];
+      startStage(i);
     });
 
-    const otherPlayers = allPlayers.filter(name => {
-        return name !== correctAnswer;
-    });
-
-    const choices = [correctAnswer];
-
-    while (choices.length < 4) {
-
-        const randomPlayer =
-            otherPlayers[
-                Math.floor(Math.random() * otherPlayers.length)
-            ];
-
-        if (!choices.includes(randomPlayer)) {
-            choices.push(randomPlayer);
-        }
-
-    }
-
-    return choices.sort(() => Math.random() - 0.5);
-
+    container.appendChild(card);
+  }
 }
 
-
-// ========================================
-// 8. START A STAGE
-// ========================================
+// ============================================
+// 9. STAGE START
+// ============================================
 
 function startStage(stageNumber) {
+  currentStage = stageNumber;
+  currentPlayerIndex = 0;
+  currentHearts = HEARTS_PER_LEVEL[currentLevel];
+  stagePoints = 0;
+  answered = false;
 
-    currentStage = stageNumber;
+  const roster = ROSTER[currentLevel];
 
-    currentPlayerIndex = 0;
+  if (!roster || roster.length === 0) {
+    alert("لا يوجد لاعبون في هذا المستوى.");
+    return;
+  }
 
-    stagePoints = 0;
+  currentPlayers = [...roster];
 
-    const startIndex = stageNumber * 5;
+  // خلط ترتيب اللاعبين
+  currentPlayers.sort(() => Math.random() - 0.5);
 
-    stagePlayers = ROSTER[currentLevel].slice(
-        startIndex,
-        startIndex + 5
-    );
+  currentPlayers = currentPlayers.slice(
+    0,
+    PLAYERS_PER_STAGE
+  );
 
-    go("game");
-
-    document.getElementById("levelLabel").textContent =
-        currentLevel;
-
-    document.getElementById("stageLabel").textContent =
-        currentStage + 1;
-
-    loadCurrentPlayer();
-
+  go("game");
+  showPlayer();
 }
 
+// ============================================
+// 10. PLAYER IMAGE
+// ============================================
 
-// ========================================
-// 9. IMAGE REVEAL SYSTEM
-// ========================================
+function getPlayerImage(player) {
+  const fileName = encodeURIComponent(player.image);
 
-// صورة واحدة لكل لاعب.
-// نكشف أجزاء متتالية من نفس الصورة.
-
-const REVEAL_CUTS = [
-    78,
-    58,
-    38,
-    18,
-    0
-];
-
-const REVEAL_LABELS = [
-    "الشعر فقط",
-    "الشعر والجبهة",
-    "الشعر والجبهة والعينان",
-    "ظهور الأنف والفم",
-    "الوجه كامل"
-];
-
-
-function updateReveal() {
-
-    currentRevealStep = Math.min(
-        currentRevealStep + 1,
-        4
-    );
-
-    const image = document.getElementById("photo");
-
-    image.style.clipPath =
-        `inset(0 0 ${REVEAL_CUTS[currentRevealStep]}% 0)`;
-
-    document.getElementById("revealLabel").textContent =
-        REVEAL_LABELS[currentRevealStep];
-
+  return `https://commons.wikimedia.org/wiki/Special:FilePath/${fileName}.jpg`;
 }
 
+// ============================================
+// 11. SHOW PLAYER
+// ============================================
 
-// ========================================
-// 10. LOAD PLAYER IMAGE
-// ========================================
+function showPlayer() {
+  if (currentPlayerIndex >= currentPlayers.length) {
+    finishStage();
+    return;
+  }
 
-function loadPlayerImage(playerName) {
+  const player = currentPlayers[currentPlayerIndex];
 
-    const image = document.getElementById("photo");
+  currentHearts = HEARTS_PER_LEVEL[currentLevel];
+  currentReveal = 10;
+  answered = false;
 
-    const placeholder =
-        document.getElementById("photoPlaceholder");
+  document.getElementById("levelLabel").textContent =
+    LEVELS.find(level => level.id === currentLevel).name;
 
-    placeholder.textContent =
-        "جاري تحميل صورة اللاعب...";
+  document.getElementById("stageLabel").textContent =
+    `المرحلة ${currentStage}`;
 
-    placeholder.style.display = "grid";
+  document.getElementById("playerIndex").textContent =
+    `اللاعب ${currentPlayerIndex + 1} من ${currentPlayers.length}`;
 
-    image.onload = () => {
+  document.getElementById("instruction").textContent =
+    "اكتشف هوية اللاعب واختر اسمه الصحيح!";
 
-        placeholder.style.display = "none";
+  document.getElementById("feedback").textContent = "";
 
-    };
+  const image = document.getElementById("photo");
+  const placeholder = document.getElementById("photoPlaceholder");
 
-    image.onerror = () => {
+  image.style.display = "block";
+  placeholder.style.display = "none";
 
-        placeholder.textContent =
-            "تعذّر تحميل الصورة. تحقق من الإنترنت أو رابط الصورة.";
+  image.style.clipPath = `inset(0 0 ${100 - currentReveal}% 0)`;
+  image.style.objectPosition = "center top";
 
-        placeholder.style.display = "grid";
+  image.onerror = () => {
+    image.style.display = "none";
+    placeholder.style.display = "flex";
+    placeholder.textContent = "تعذر تحميل الصورة";
+  };
 
-    };
+  image.onload = () => {
+    image.style.display = "block";
+    placeholder.style.display = "none";
+  };
 
-    const fileName = playerName
-        .replaceAll(" ", "_");
+  image.src = getPlayerImage(player);
 
-    image.src =
-        "https://en.wikipedia.org/wiki/Special:FilePath/" +
-        encodeURIComponent(fileName) +
-        ".jpg";
-
+  updateHearts();
+  updateRevealLabel();
+  updateProgress();
+  renderChoices();
 }
 
+// ============================================
+// 12. ANSWER OPTIONS
+// ============================================
 
-// ========================================
-// 11. LOAD CURRENT PLAYER
-// ========================================
+function renderChoices() {
+  const container = document.getElementById("choices");
 
-function loadCurrentPlayer() {
+  if (!container) return;
 
-    if (currentPlayerIndex >= stagePlayers.length) {
+  container.innerHTML = "";
 
-        finishStage();
+  const correctPlayer = currentPlayers[currentPlayerIndex];
 
-        return;
+  const allPlayers = Object.values(ROSTER).flat();
 
-    }
+  const wrongPlayers = allPlayers
+    .filter(player => player.name !== correctPlayer.name)
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 3);
 
-    currentPlayer =
-        stagePlayers[currentPlayerIndex];
+  const options = [
+    correctPlayer,
+    ...wrongPlayers
+  ].sort(() => Math.random() - 0.5);
 
-    currentHearts =
-        HEARTS_PER_LEVEL[currentLevel];
+  options.forEach(player => {
+    const button = document.createElement("button");
 
-    currentRevealStep = 0;
+    button.type = "button";
+    button.textContent = player.name;
 
-    answerLocked = false;
-
-    document.getElementById("playerIndex").textContent =
-        currentPlayerIndex + 1;
-
-    document.getElementById("hearts").textContent =
-        "❤️".repeat(currentHearts);
-
-    document.getElementById("bar").style.width =
-        (currentPlayerIndex / 5 * 100) + "%";
-
-    document.getElementById("feedback").textContent = "";
-
-    document.getElementById("instruction").textContent =
-        "خمّم في اللاعب من ملامح وجهه";
-
-    document.getElementById("revealLabel").textContent =
-        REVEAL_LABELS[0];
-
-    document.getElementById("photo").style.clipPath =
-        `inset(0 0 ${REVEAL_CUTS[0]}% 0)`;
-
-    loadPlayerImage(currentPlayer);
-
-    const answersBox =
-        document.getElementById("choices");
-
-    answersBox.innerHTML = "";
-
-    const choices = generateChoices(currentPlayer);
-
-    choices.forEach(name => {
-
-        const button = document.createElement("button");
-
-        button.textContent = name;
-
-        button.onclick = () => {
-            checkPlayerAnswer(name, button);
-        };
-
-        answersBox.appendChild(button);
-
+    button.addEventListener("click", () => {
+      checkAnswer(player.name, button);
     });
 
+    container.appendChild(button);
+  });
 }
 
+// ============================================
+// 13. CHECK ANSWER
+// ============================================
 
-// ========================================
-// 12. CHECK PLAYER ANSWER
-// ========================================
+function checkAnswer(selectedName, selectedButton) {
+  if (answered) return;
 
-function checkPlayerAnswer(answer, button) {
+  const correctPlayer = currentPlayers[currentPlayerIndex];
 
-    if (answerLocked) {
-        return;
-    }
+  if (selectedName === correctPlayer.name) {
+    answered = true;
 
-    if (answer === currentPlayer) {
+    selectedButton.classList.add("correct");
 
-        answerLocked = true;
+    document.getElementById("feedback").textContent =
+      "إجابة صحيحة! أحسنت! 🎉";
 
-        button.style.background = "#168b59";
+    stagePoints += 5;
+    GAME_DATA.totalPoints += 5;
+    GAME_DATA.green += 1;
 
-        stagePoints += 5;
+    saveGameData();
+    updateWallet();
 
-        GAME_DATA.totalPoints += 5;
+    disableChoices();
 
-        GAME_DATA.green += 1;
+    setTimeout(() => {
+      nextPlayer();
+    }, 1200);
 
-        saveGameData();
-
-        document.getElementById("feedback").textContent =
-            "إجابة صحيحة! ربحت 5 نقاط.";
-
-        setTimeout(() => {
-
-            currentPlayerIndex++;
-
-            loadCurrentPlayer();
-
-        }, 900);
-
-        return;
-
-    }
+  } else {
+    selectedButton.classList.add("wrong");
 
     currentHearts--;
 
-    document.getElementById("hearts").textContent =
-        "❤️".repeat(currentHearts);
+    updateHearts();
 
-    button.disabled = true;
-
-    button.style.background = "#9f3042";
-
-    updateReveal();
-
-    document.getElementById("feedback").textContent =
-        "إجابة خاطئة! انكشف جزء آخر من الصورة.";
-
-    if (currentHearts <= 0) {
-
-        answerLocked = true;
-
-        document.getElementById("photo").style.clipPath =
-            "inset(0)";
-
-        document.getElementById("revealLabel").textContent =
-            "الوجه كامل";
-
-        document.getElementById("feedback").textContent =
-            "انتهت القلوب. اللاعب هو: " + currentPlayer;
-
-        setTimeout(() => {
-
-            currentPlayerIndex++;
-
-            loadCurrentPlayer();
-
-        }, 2200);
-
-    }
-
-}
-
-
-// ========================================
-// 13. FINISH STAGE
-// ========================================
-
-function finishStage() {
-
-    GAME_DATA.completedGames++;
-
-    const completed =
-        GAME_DATA.completedStages[currentLevel];
-
-    if (!completed.includes(currentStage)) {
-        completed.push(currentStage);
-    }
-
-    saveGameData();
-
-    document.getElementById("resultTitle").textContent =
-        "أحسنت!";
-
-    document.getElementById("resultText").textContent =
-        `أنهيت المرحلة ${currentStage + 1} من ${currentLevel}. ` +
-        `مجموع نقاطك: ${stagePoints} من 25.`;
-
-    go("result");
-
-}
-
-
-// ========================================
-// 14. PLAYER PROFILE
-// ========================================
-
-function profile() {
-
-    go("profile");
-
-    document.getElementById("nameInput").value =
-        GAME_DATA.name;
-
-    const completedCount = LEVELS.reduce(
-        (total, level) => {
-            return total +
-                GAME_DATA.completedStages[level].length;
-        },
-        0
+    currentReveal = Math.min(
+      100,
+      currentReveal + 20
     );
 
-    document.getElementById("stats").innerHTML = `
-        <p>مجموع النقاط: ${GAME_DATA.totalPoints}</p>
-        <p>المراحل المكتملة: ${completedCount}/15</p>
-        <p>المباريات المكتملة: ${GAME_DATA.completedGames}</p>
-        <p>النقاط الخضراء: ${GAME_DATA.green}</p>
-        <p>النقاط الصفراء: ${GAME_DATA.yellow}</p>
-    `;
+    updateImageReveal();
+    updateRevealLabel();
 
+    document.getElementById("feedback").textContent =
+      "إجابة غير صحيحة! حاول مرة أخرى.";
+
+    if (currentHearts <= 0) {
+      answered = true;
+
+      document.getElementById("feedback").textContent =
+        `انتهت القلوب! اللاعب هو ${correctPlayer.name}`;
+
+      disableChoices();
+
+      setTimeout(() => {
+        nextPlayer();
+      }, 1700);
+    }
+  }
 }
 
+// ============================================
+// 14. NEXT PLAYER
+// ============================================
 
-function saveName() {
+function nextPlayer() {
+  currentPlayerIndex++;
 
-    const input =
-        document.getElementById("nameInput");
-
-    GAME_DATA.name =
-        input.value.trim() || "Player";
-
-    saveGameData();
-
-    profile();
-
+  if (currentPlayerIndex >= currentPlayers.length) {
+    finishStage();
+  } else {
+    showPlayer();
+  }
 }
 
+// ============================================
+// 15. HEARTS
+// ============================================
 
-// ========================================
-// 15. HINT AND REVEAL BUTTONS
-// ========================================
+function updateHearts() {
+  const element = document.getElementById("hearts");
+
+  if (!element) return;
+
+  element.textContent =
+    "❤️".repeat(currentHearts) +
+    "🖤".repeat(
+      HEARTS_PER_LEVEL[currentLevel] - currentHearts
+    );
+}
+
+// ============================================
+// 16. PROGRESS BAR
+// ============================================
+
+function updateProgress() {
+  const bar = document.getElementById("bar");
+
+  if (!bar) return;
+
+  const progress =
+    (currentPlayerIndex / currentPlayers.length) * 100;
+
+  bar.style.width = `${progress}%`;
+}
+
+// ============================================
+// 17. IMAGE REVEAL
+// ============================================
+
+function updateImageReveal() {
+  const image = document.getElementById("photo");
+
+  if (!image) return;
+
+  image.style.clipPath =
+    `inset(0 0 ${100 - currentReveal}% 0)`;
+}
+
+function updateRevealLabel() {
+  const label = document.getElementById("revealLabel");
+
+  if (!label) return;
+
+  label.textContent =
+    `تم كشف ${currentReveal}% من الصورة`;
+}
+
+// ============================================
+// 18. DISABLE ANSWERS
+// ============================================
+
+function disableChoices() {
+  document.querySelectorAll("#choices button").forEach(button => {
+    button.disabled = true;
+  });
+}
+
+// ============================================
+// 19. HINT / REVEAL / SKIP
+// ============================================
 
 function buyUse(type) {
+  if (answered) return;
 
-    if (type === "hint") {
+  if (!GAME_DATA.items[type] || GAME_DATA.items[type] <= 0) {
+    alert("ما عندكش رصيد كافٍ من هذه الأداة. تنجم تشريها من المتجر.");
+    return;
+  }
 
-        if (GAME_DATA.green < 5) {
+  GAME_DATA.items[type]--;
 
-            alert("النقاط الخضراء غير كافية.");
+  saveGameData();
 
-            return;
+  const player = currentPlayers[currentPlayerIndex];
 
-        }
+  if (type === "hint") {
+    document.getElementById("feedback").textContent =
+      `تلميح: ${player.country} 🇺🇳`;
 
-        GAME_DATA.green -= 5;
+  } else if (type === "reveal") {
+    currentReveal = Math.min(100, currentReveal + 30);
 
-        saveGameData();
+    updateImageReveal();
+    updateRevealLabel();
 
-        document.getElementById("instruction").textContent =
-            "تلميح: ركّز على تسريحة الشعر والملامح الظاهرة.";
+  } else if (type === "skip") {
+    answered = true;
 
-        return;
+    document.getElementById("feedback").textContent =
+      "تم تجاوز اللاعب.";
 
-    }
+    disableChoices();
 
-
-    if (type === "reveal") {
-
-        if (GAME_DATA.yellow < 6) {
-
-            alert("النقاط الصفراء غير كافية.");
-
-            return;
-
-        }
-
-        GAME_DATA.yellow -= 6;
-
-        saveGameData();
-
-        updateReveal();
-
-        return;
-
-    }
-
-
-    if (type === "skip") {
-
-        if (GAME_DATA.yellow < 10) {
-
-            alert("النقاط الصفراء غير كافية.");
-
-            return;
-
-        }
-
-        GAME_DATA.yellow -= 10;
-
-        saveGameData();
-
-        currentPlayerIndex++;
-
-        loadCurrentPlayer();
-
-    }
-
+    setTimeout(() => {
+      nextPlayer();
+    }, 700);
+  }
 }
 
+// ============================================
+// 20. FINISH STAGE
+// ============================================
 
-// ========================================
+function finishStage() {
+  const oldCompleted =
+    GAME_DATA.completedStages[currentLevel];
+
+  if (currentStage > oldCompleted) {
+    GAME_DATA.completedStages[currentLevel] = currentStage;
+  }
+
+  GAME_DATA.totalGames++;
+
+  const title = document.getElementById("resultTitle");
+  const text = document.getElementById("resultText");
+
+  if (title) {
+    title.textContent = "🏆 انتهت المرحلة!";
+  }
+
+  if (text) {
+    text.innerHTML = `
+      <p>المستوى: ${currentLevel}</p>
+      <p>المرحلة: ${currentStage}</p>
+      <p>النقاط التي جمعتها: ${stagePoints}</p>
+      <p>مجموع نقاطك: ${GAME_DATA.totalPoints}</p>
+    `;
+  }
+
+  saveGameData();
+  updateWallet();
+
+  go("result");
+}
+
+// ============================================
+// 21. PLAYER PROFILE
+// ============================================
+
+function profile() {
+  go("profile");
+
+  const input = document.getElementById("nameInput");
+  const stats = document.getElementById("stats");
+
+  if (input) {
+    input.value = GAME_DATA.name || "";
+  }
+
+  if (stats) {
+    stats.innerHTML = `
+      <div class="card">
+        <h3>إحصائياتك</h3>
+        <p>مجموع النقاط: ${GAME_DATA.totalPoints}</p>
+        <p>عدد المراحل المكتملة: ${
+          GAME_DATA.completedStages.EASY +
+          GAME_DATA.completedStages.HARD +
+          GAME_DATA.completedStages.LEGEND
+        }</p>
+        <p>عدد الألعاب: ${GAME_DATA.totalGames}</p>
+      </div>
+    `;
+  }
+}
+
+function saveName() {
+  const input = document.getElementById("nameInput");
+
+  if (!input) return;
+
+  const name = input.value.trim();
+
+  if (!name) {
+    alert("اكتب اسمك أولاً.");
+    return;
+  }
+
+  GAME_DATA.name = name;
+
+  saveGameData();
+
+  alert("تم حفظ اسمك بنجاح!");
+  profile();
+}
+
+// ============================================
+// 22. STARTUP
+// ============================================
+
+function initializeGame() {
+  updateWallet();
+  renderLevels();
+}
+
+initializeGame();
+
+// ============================================
 // END OF PART 2
-// PART 3 CONTINUES DIRECTLY AFTER THIS
-// ========================================
- // ============================================
-// PART 3 - WHEEL / SHOP / DAILY LEAGUE
+// PART 3 WILL CONTINUE HERE
+// ============================================
+    // ============================================
+// PART 3 - DAILY SYSTEMS
 // ============================================
 
-// كل لاعب عنده 3 قلوب في جميع المستويات
-HEARTS_PER_LEVEL.LEGEND = 3;
-
 // ============================================
-// DATE SYSTEM - TUNISIA
+// 1. DATE SYSTEM - TUNISIA
 // ============================================
 
 function today() {
@@ -1397,7 +1324,7 @@ function currentMonth() {
 }
 
 // ============================================
-// DAILY WHEEL
+// 2. DAILY WHEEL
 // ============================================
 
 const WHEEL_PRIZES = [10, 6, 5, 2, 1];
@@ -1408,19 +1335,19 @@ function openWheel() {
 }
 
 function refreshWheel() {
-  const spinButton = document.getElementById("spin");
+  const button = document.getElementById("spin");
   const message = document.getElementById("wheelMessage");
 
-  if (!spinButton || !message) return;
+  if (!button || !message) return;
 
   if (GAME_DATA.wheelDate === today()) {
-    spinButton.disabled = true;
-    spinButton.textContent = "رجع غدوة";
-    message.textContent = "استعملت عجلة الحظ اليوم. حظ أوفر غدوة!";
+    button.disabled = true;
+    button.textContent = "ارجع غدوة";
+    message.textContent = "استعملت دورة اليوم. حظ أوفر غدوة!";
   } else {
-    spinButton.disabled = false;
-    spinButton.textContent = "🎡 جرّب حظك";
-    message.textContent = "عندك دورة مجانية واحدة كل يوم!";
+    button.disabled = false;
+    button.textContent = "🎡 جرّب حظك";
+    message.textContent = "عندك دورة مجانية كل يوم!";
   }
 }
 
@@ -1445,6 +1372,11 @@ function spinWheel() {
   const currency = Math.random() < 0.5 ? "green" : "yellow";
 
   setTimeout(() => {
+    if (GAME_DATA.wheelDate === today()) {
+      refreshWheel();
+      return;
+    }
+
     GAME_DATA[currency] += prize;
     GAME_DATA.wheelDate = today();
 
@@ -1464,14 +1396,14 @@ function spinWheel() {
 }
 
 // ============================================
-// SHOP
+// 3. SHOP
 // ============================================
 
 const SHOP_ITEMS = [
   {
     type: "hint",
     name: "تلميح",
-    description: "يساعدك على معرفة اللاعب",
+    description: "يعطيك معلومة تساعدك على معرفة اللاعب.",
     price: 3,
     currency: "green",
     icon: "💡"
@@ -1479,15 +1411,15 @@ const SHOP_ITEMS = [
   {
     type: "reveal",
     name: "كشف الصورة",
-    description: "اكشف جزءاً إضافياً من وجه اللاعب",
+    description: "اكشف جزءاً إضافياً من وجه اللاعب.",
     price: 5,
     currency: "green",
     icon: "👁️"
   },
   {
     type: "skip",
-    name: "تجاوز السؤال",
-    description: "انتقل إلى اللاعب التالي",
+    name: "تجاوز اللاعب",
+    description: "انتقل إلى اللاعب التالي.",
     price: 8,
     currency: "yellow",
     icon: "⏭️"
@@ -1501,6 +1433,7 @@ function openShop() {
 
 function renderShop() {
   const container = document.getElementById("shopGrid");
+
   if (!container) return;
 
   container.innerHTML = "";
@@ -1517,6 +1450,7 @@ function renderShop() {
       <h3>${item.name}</h3>
       <p>${item.description}</p>
       <strong>${item.price} ${currencyIcon}</strong>
+      <p>المتوفر عندك: ${GAME_DATA.items[item.type] || 0}</p>
       <button type="button">شراء</button>
     `;
 
@@ -1530,11 +1464,12 @@ function renderShop() {
 
 function purchaseItem(item) {
   if (GAME_DATA[item.currency] < item.price) {
-    alert("رصيدك غير كافٍ لإتمام عملية الشراء!");
+    alert("رصيدك غير كافٍ!");
     return;
   }
 
   GAME_DATA[item.currency] -= item.price;
+
   GAME_DATA.items[item.type] =
     (GAME_DATA.items[item.type] || 0) + 1;
 
@@ -1546,10 +1481,11 @@ function purchaseItem(item) {
 }
 
 // ============================================
-// DAILY LEAGUE - 50 QUESTIONS
+// 4. DAILY LEAGUE - 50 QUESTIONS
 // ============================================
 
 const LEAGUE_QUESTIONS = [
+
   {
     q: "كم عدد اللاعبين في الفريق الواحد داخل الملعب؟",
     a: ["9", "10", "11", "12"],
@@ -1561,8 +1497,8 @@ const LEAGUE_QUESTIONS = [
     c: 2
   },
   {
-    q: "كم شوطاً في المباراة؟",
-    a: ["شوط واحد", "شوطان", "ثلاثة أشواط", "أربعة أشواط"],
+    q: "كم شوطاً في المباراة العادية؟",
+    a: ["شوط واحد", "شوطان", "ثلاثة", "أربعة"],
     c: 1
   },
   {
@@ -1571,12 +1507,12 @@ const LEAGUE_QUESTIONS = [
     c: 1
   },
   {
-    q: "من يحق له لمس الكرة بيده داخل منطقة جزائه؟",
-    a: ["المهاجم", "المدافع", "الحارس", "كل اللاعبين"],
+    q: "من يحق له استعمال يديه داخل منطقة جزائه؟",
+    a: ["المهاجم", "المدافع", "حارس المرمى", "كل اللاعبين"],
     c: 2
   },
   {
-    q: "كم نقطة يحصل عليها الفريق عند الفوز؟",
+    q: "كم نقطة يحصل عليها الفريق عند الفوز في الدوري؟",
     a: ["نقطة", "نقطتان", "ثلاث نقاط", "أربع نقاط"],
     c: 2
   },
@@ -1587,23 +1523,18 @@ const LEAGUE_QUESTIONS = [
   },
   {
     q: "ما اسم البطولة العالمية للمنتخبات؟",
-    a: ["دوري الأبطال", "كأس العالم", "الدوري الأوروبي", "كأس السوبر"],
+    a: ["دوري الأبطال", "كأس العالم", "الدوري الأوروبي", "السوبر"],
     c: 1
   },
   {
-    q: "ما الجهة المسؤولة عن تنظيم كرة القدم عالمياً؟",
-    a: ["FIFA", "NBA", "ATP", "IOC"],
+    q: "ما الجهة المسؤولة عن كرة القدم عالمياً؟",
+    a: ["FIFA", "NBA", "ATP", "FIBA"],
     c: 0
   },
   {
     q: "كم دقيقة في الشوط الواحد؟",
     a: ["30", "35", "45", "50"],
     c: 2
-  },
-  {
-    q: "ما اسم المنطقة التي يقف فيها حارس المرمى؟",
-    a: ["منطقة الجزاء", "منطقة الوسط", "منطقة التماس", "دائرة الوسط"],
-    c: 0
   },
   {
     q: "ماذا تسمى الركلة التي تنفذ من علامة الجزاء؟",
@@ -1616,7 +1547,7 @@ const LEAGUE_QUESTIONS = [
     c: 1
   },
   {
-    q: "ما اسم التقنية المستخدمة لمراجعة اللقطات التحكيمية؟",
+    q: "ما اسم تقنية مراجعة اللقطات التحكيمية؟",
     a: ["VAR", "GPS", "USB", "HDMI"],
     c: 0
   },
@@ -1626,7 +1557,7 @@ const LEAGUE_QUESTIONS = [
     c: 1
   },
   {
-    q: "ما اسم ضربة البداية؟",
+    q: "ما اسم ضربة بداية المباراة؟",
     a: ["Kick-off", "Corner", "Penalty", "Throw-in"],
     c: 0
   },
@@ -1661,7 +1592,7 @@ const LEAGUE_QUESTIONS = [
     c: 0
   },
   {
-    q: "ما اسم المنتخب المعروف بلقب السامبا؟",
+    q: "ما المنتخب المعروف بلقب السامبا؟",
     a: ["إيطاليا", "البرازيل", "إسبانيا", "إنجلترا"],
     c: 1
   },
@@ -1672,7 +1603,7 @@ const LEAGUE_QUESTIONS = [
   },
   {
     q: "ما لقب المنتخب الفرنسي؟",
-    a: ["الديوك", "النسور", "الأسود", "النجوم"],
+    a: ["الديوك", "النسور", "الأسود", "الماكينات"],
     c: 0
   },
   {
@@ -1691,7 +1622,7 @@ const LEAGUE_QUESTIONS = [
     c: 0
   },
   {
-    q: "ما اسم البطولة الأوروبية للمنتخبات؟",
+    q: "ما اسم بطولة المنتخبات الأوروبية؟",
     a: ["كوبا أمريكا", "يورو", "كأس آسيا", "كأس أفريقيا"],
     c: 1
   },
@@ -1706,7 +1637,7 @@ const LEAGUE_QUESTIONS = [
     c: 1
   },
   {
-    q: "أي نادٍ يلعب في ملعب كامب نو؟",
+    q: "أي نادٍ يرتبط بملعب كامب نو؟",
     a: ["برشلونة", "ريال مدريد", "مانشستر سيتي", "يوفنتوس"],
     c: 0
   },
@@ -1746,8 +1677,8 @@ const LEAGUE_QUESTIONS = [
     c: 1
   },
   {
-    q: "ما مهمة المهاجم الأساسية؟",
-    a: ["تسجيل الأهداف", "حراسة المرمى", "إدارة المباراة", "تدريب الفريق"],
+    q: "ما المهمة الأساسية للمهاجم؟",
+    a: ["تسجيل الأهداف", "حراسة المرمى", "إدارة المباراة", "التدريب"],
     c: 0
   },
   {
@@ -1761,7 +1692,7 @@ const LEAGUE_QUESTIONS = [
     c: 0
   },
   {
-    q: "كم عدد الأشواط الإضافية عند اللجوء إلى الوقت الإضافي؟",
+    q: "كم عدد الأشواط الإضافية في الوقت الإضافي المعتاد؟",
     a: ["شوط واحد", "شوطان", "ثلاثة", "أربعة"],
     c: 1
   },
@@ -1791,19 +1722,24 @@ const LEAGUE_QUESTIONS = [
     c: 0
   },
   {
-    q: "ما اسم الاتحاد الأمريكي الجنوبي لكرة القدم؟",
+    q: "ما اسم اتحاد كرة القدم في أمريكا الجنوبية؟",
     a: ["CAF", "AFC", "CONMEBOL", "UEFA"],
     c: 2
   },
   {
-    q: "ما اسم الكرة التي تستخدم في كرة القدم؟",
-    a: ["كرة السلة", "كرة القدم", "كرة اليد", "كرة التنس"],
+    q: "ما اسم اللعبة التي تستخدم فيها الكرة المستديرة والمرمى؟",
+    a: ["كرة السلة", "كرة القدم", "كرة اليد", "التنس"],
     c: 1
+  },
+  {
+    q: "ما اسم المنطقة التي يقف فيها الحارس لحماية المرمى؟",
+    a: ["منطقة المرمى", "دائرة الوسط", "منطقة التماس", "منطقة الركنية"],
+    c: 0
   }
 ];
 
 // ============================================
-// LEAGUE DAILY RESET
+// 5. DAILY LEAGUE DATA
 // ============================================
 
 function refreshLeagueDay() {
@@ -1813,7 +1749,7 @@ function refreshLeagueDay() {
       attempts: 0,
       usedQuestions: [],
       monthlyPoints: 0,
-      month: currentMonth()
+      month: ""
     };
   }
 
@@ -1838,10 +1774,14 @@ function refreshLeagueDay() {
 }
 
 // ============================================
-// LEAGUE SCREEN
+// 6. LEAGUE SCREEN
 // ============================================
 
 function openLeague() {
+  if (leagueSession.active) {
+    finishLeague("غادرت التحدي.");
+  }
+
   refreshLeagueDay();
   go("league");
   renderLeague();
@@ -1868,11 +1808,11 @@ function renderLeague() {
   info.innerHTML = `
     <div class="league-stat">
       <h3>🏆 الرابطة اليومية</h3>
-      <p>المحاولات المتبقية: <strong>${remainingAttempts}/5</strong></p>
-      <p>الأسئلة المتبقية اليوم: <strong>${remainingQuestions}/50</strong></p>
-      <p>نقاطك هذا الشهر: <strong>${league.monthlyPoints}</strong></p>
-      <p>كل محاولة تحتوي على 10 أسئلة.</p>
-      <p>الوقت المحدد للمحاولة: 30 ثانية.</p>
+      <p>المحاولات المتبقية: ${remainingAttempts}/5</p>
+      <p>الأسئلة المتبقية: ${remainingQuestions}/50</p>
+      <p>نقاطك الشهرية: ${league.monthlyPoints}</p>
+      <p>كل محاولة: 10 أسئلة</p>
+      <p>الوقت: 30 ثانية للمحاولة</p>
     </div>
   `;
 
@@ -1881,13 +1821,14 @@ function renderLeague() {
     remainingQuestions >= 10;
 
   startButton.disabled = !canStart;
+
   startButton.textContent = canStart
     ? "ابدأ التحدي 🏆"
     : "لا توجد محاولات متاحة";
 }
 
 // ============================================
-// LEAGUE GAME STATE
+// 7. LEAGUE SESSION
 // ============================================
 
 let leagueSession = {
@@ -1901,13 +1842,15 @@ let leagueSession = {
 };
 
 // ============================================
-// START LEAGUE ATTEMPT
+// 8. START LEAGUE
 // ============================================
 
 function startLeague() {
   refreshLeagueDay();
 
   const league = GAME_DATA.league;
+
+  if (leagueSession.active) return;
 
   if (league.attempts >= 5) {
     alert("استنفدت محاولاتك الخمس لهذا اليوم.");
@@ -1932,15 +1875,11 @@ function startLeague() {
       Math.random() * available.length
     );
 
-    const questionIndex = available.splice(
-      randomPosition,
-      1
-    )[0];
-
-    selected.push(questionIndex);
+    selected.push(
+      available.splice(randomPosition, 1)[0]
+    );
   }
 
-  // تسجيل الأسئلة حتى لا تتكرر حتى لو غادر اللاعب
   league.usedQuestions.push(...selected);
   league.attempts++;
 
@@ -1959,14 +1898,18 @@ function startLeague() {
   go("league");
 
   const endButton = document.getElementById("leagueEnd");
-  if (endButton) endButton.style.display = "block";
+
+  if (endButton) {
+    endButton.style.display = "block";
+  }
 
   showLeagueQuestion();
   startLeagueTimer();
+  renderLeague();
 }
 
 // ============================================
-// LEAGUE TIMER
+// 9. LEAGUE TIMER
 // ============================================
 
 function startLeagueTimer() {
@@ -1996,23 +1939,21 @@ function updateLeagueTimer() {
 
   if (!timer) return;
 
-  timer.textContent =
-    `⏱️ ${leagueSession.timeLeft} ثانية`;
+  timer.textContent = `⏱️ ${leagueSession.timeLeft} ثانية`;
 
   timer.style.color =
     leagueSession.timeLeft <= 10 ? "#ef4444" : "";
 }
 
 // ============================================
-// SHOW LEAGUE QUESTION
+// 10. SHOW QUESTION
 // ============================================
 
 function showLeagueQuestion() {
   if (!leagueSession.active || leagueSession.finished) return;
 
-  const question = leagueSession.questions[
-    leagueSession.index
-  ];
+  const question =
+    leagueSession.questions[leagueSession.index];
 
   if (!question) {
     finishLeague("أكملت جميع الأسئلة!");
@@ -2052,15 +1993,14 @@ function showLeagueQuestion() {
 }
 
 // ============================================
-// ANSWER LEAGUE QUESTION
+// 11. ANSWER QUESTION
 // ============================================
 
 function answerLeagueQuestion(answerIndex) {
   if (!leagueSession.active || leagueSession.finished) return;
 
-  const question = leagueSession.questions[
-    leagueSession.index
-  ];
+  const question =
+    leagueSession.questions[leagueSession.index];
 
   const buttons = document.querySelectorAll(
     "#leagueChoices button"
@@ -2102,11 +2042,11 @@ function answerLeagueQuestion(answerIndex) {
 }
 
 // ============================================
-// FINISH LEAGUE ATTEMPT
+// 12. FINISH LEAGUE
 // ============================================
 
 function finishLeague(message = "انتهى التحدي!") {
-  if (leagueSession.finished) return;
+  if (!leagueSession.active || leagueSession.finished) return;
 
   leagueSession.finished = true;
   leagueSession.active = false;
@@ -2137,7 +2077,7 @@ function finishLeague(message = "انتهى التحدي!") {
       <div class="league-result">
         <h2>🏆 ${message}</h2>
         <h3>نتيجتك: ${points}/10</h3>
-        <p>أجوبة صحيحة: ${points}</p>
+        <p>الإجابات الصحيحة: ${points}</p>
         <p>نقاطك الشهرية: ${GAME_DATA.league.monthlyPoints}</p>
       </div>
     `;
@@ -2152,7 +2092,7 @@ function finishLeague(message = "انتهى التحدي!") {
   }
 
   if (timerElement) {
-    timerElement.textContent = "انتهى الوقت";
+    timerElement.textContent = "انتهى التحدي";
   }
 
   if (endButton) {
@@ -2163,16 +2103,16 @@ function finishLeague(message = "انتهى التحدي!") {
 }
 
 // ============================================
-// EXIT LEAGUE
+// 13. EXIT LEAGUE
 // ============================================
 
 function exitLeague() {
-  if (leagueSession.active && !leagueSession.finished) {
-    const confirmExit = confirm(
+  if (leagueSession.active) {
+    const confirmed = confirm(
       "إذا تخرج توة، تتحسب المحاولة مستعملة. تحب تخرج؟"
     );
 
-    if (!confirmExit) return;
+    if (!confirmed) return;
 
     finishLeague("غادرت التحدي.");
   } else {
@@ -2181,7 +2121,7 @@ function exitLeague() {
 }
 
 // ============================================
-// LOCAL LEADERBOARD
+// 14. LOCAL LEADERBOARD
 // ============================================
 
 function openLeaderboard() {
@@ -2199,53 +2139,69 @@ function renderLeaderboard() {
   container.innerHTML = `
     <div class="leader-card">
       <h2>🏆 الترتيب المحلي</h2>
+
       <div class="leader-player">
         <h3>👤 ${name}</h3>
         <p>نقاط الرابطة هذا الشهر:</p>
         <strong>${GAME_DATA.league.monthlyPoints}</strong>
+        <p>مجموع نقاط اللعبة: ${GAME_DATA.totalPoints}</p>
       </div>
+
       <p class="leader-note">
-        هذا ترتيب محلي على نفس الجهاز.
-        لا يمثل ترتيباً عالمياً أو ترتيباً بين لاعبين آخرين.
+        هذا ترتيب محفوظ على نفس الجهاز،
+        وليس ترتيباً عالمياً بين اللاعبين.
       </p>
     </div>
   `;
 }
 
 // ============================================
-// GENERAL BUTTON CONNECTIONS
+// 15. BUTTON CONNECTIONS
 // ============================================
 
-function connectButton(id, callback) {
-  const element = document.getElementById(id);
-
-  if (element) {
-    element.addEventListener("click", callback);
-  }
+const wheelButton = document.getElementById("spin");
+if (wheelButton) {
+  wheelButton.addEventListener("click", spinWheel);
 }
 
-connectButton("spin", spinWheel);
-connectButton("leagueStart", startLeague);
-connectButton("leagueEnd", exitLeague);
+const leagueStartButton =
+  document.getElementById("leagueStart");
+
+if (leagueStartButton) {
+  leagueStartButton.addEventListener("click", startLeague);
+}
+
+const leagueEndButton =
+  document.getElementById("leagueEnd");
+
+if (leagueEndButton) {
+  leagueEndButton.addEventListener("click", exitLeague);
+}
 
 // ============================================
-// INITIALIZATION
+// 16. INITIALIZATION
 // ============================================
 
 function initializePart3() {
   refreshLeagueDay();
+
   updateWallet();
 
   refreshWheel();
+
   renderShop();
+
   renderLeague();
+
   renderLeaderboard();
+
+  renderLevels();
 }
 
 initializePart3();
 
 // ============================================
-// END OF PART 3
+// END OF FOOTBALL QUIZ
 // ============================================
 
 </script>
