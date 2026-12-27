@@ -2,573 +2,550 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FOOTBALL QUIZ</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10172f;color:white;font-family:Arial,sans-serif}
-button{font:inherit;cursor:pointer;touch-action:manipulation}
-.screen{display:none;min-height:100vh;padding:22px 16px 45px}
+body{margin:0;background:#071326;color:#fff;font-family:Arial,sans-serif}
+button{cursor:pointer;font:inherit;touch-action:manipulation}
+.screen{display:none;min-height:100vh;padding:18px 14px 45px}
 .screen.active{display:block}
-.container{max-width:850px;margin:auto}
-.logo{text-align:center;font-size:32px;font-weight:bold;color:#ffd43b;margin:24px 0}
-.sub{text-align:center;color:#c5d1e5;line-height:1.8}
-.panel{background:#202d50;border:1px solid #3b4b70;border-radius:24px;padding:22px;margin:20px 0}
-.btn{display:block;width:100%;border:0;border-radius:16px;padding:18px;margin-top:14px;font-weight:bold}
-.primary{background:linear-gradient(100deg,#ffb900,#ff7415);color:#15172a}
-.secondary{background:#394a75;color:white}
-input{width:100%;padding:16px;border-radius:12px;border:1px solid #647799;background:#10172f;color:white;font-size:18px;margin:12px 0}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.wallet{background:#145c45;padding:10px 15px;border-radius:20px;color:#aaffd7}
-.players-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.player-card{background:#263759;border:1px solid #465b82;color:white;border-radius:16px;padding:12px;text-align:center;min-width:0}
-.player-face{height:100px;background:#172440;border-radius:12px;display:grid;place-items:center;font-size:46px}
-.player-card h3{font-size:16px}
-.lock{color:#ffd43b}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.choice{border:0;border-radius:13px;background:#394a75;color:white;padding:16px 7px}
+.wrap{max-width:900px;margin:auto}
+.logo{text-align:center;font-size:30px;font-weight:900;color:#ffd34d;margin:22px}
+.sub{text-align:center;color:#c6d3e7;line-height:1.8}
+.panel{background:#182a48;border:1px solid #3a5075;border-radius:20px;padding:20px;margin:15px 0}
+.btn{display:block;width:100%;border:0;border-radius:13px;padding:15px;margin:9px 0;font-weight:bold}
+.gold{background:linear-gradient(100deg,#ffd33d,#ff811c);color:#111b30}
+.blue{background:#34496e;color:white}
+.green{background:#116547;color:white}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wallet{background:#12583f;padding:10px 14px;border-radius:20px;color:#aaffd1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#243958;border:1px solid #40577c;border-radius:15px;padding:10px;color:white;text-align:center;min-width:0}
+.card img{width:100%;height:125px;object-fit:cover;border-radius:10px;background:#101d33}
+.card .emoji{height:125px;display:grid;place-items:center;font-size:50px}
+.level{background:#263b5d;border-radius:17px;padding:18px;margin:12px 0;text-align:center}
+.game-photo{height:290px;position:relative;overflow:hidden;border-radius:18px;background:#111e35;margin:18px 0}
+.game-photo img{width:100%;height:100%;object-fit:cover}
+#faceCover{position:absolute;inset:0 0 auto;background:#111e35;height:100%;pointer-events:none}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{background:#34496e;color:white;border:0;border-radius:12px;padding:15px 5px}
 .choice:disabled{opacity:.5}
-.hearts{text-align:center;font-size:27px;margin:15px}
-.game-photo{height:260px;background:#172440;border-radius:18px;display:grid;place-items:center;font-size:90px;position:relative;overflow:hidden;margin:20px 0}
-#revealCover{position:absolute;top:0;left:0;width:100%;height:100%;background:#172440}
-.notice{text-align:center;padding:14px;border-radius:12px;margin:12px 0}
+.hearts{text-align:center;font-size:27px;margin:12px}
+.info{text-align:center;color:#c7d5e8}
+.notice{text-align:center;padding:13px;border-radius:12px;margin:12px 0}
 .good{background:#14532d}.bad{background:#7f1d1d}
-.item{background:#263759;border-radius:13px;padding:15px;margin:10px 0}
-@media(max-width:390px){.player-face{height:80px}}
+input{width:100%;padding:15px;border-radius:12px;background:#0c1930;color:white;border:1px solid #52698e;font-size:18px}
+#wheelCanvas{width:min(280px,80vw);height:auto;display:block;margin:15px auto}
+@media(max-width:390px){.game-photo{height:245px}.card img,.card .emoji{height:100px}}
 </style>
 </head>
 <body>
 
-<section id="home" class="screen active">
-<div class="container">
+<section id="home" class="screen active"><div class="wrap">
  <div class="logo">⚽ FOOTBALL QUIZ</div>
- <p class="sub">اكتشف اللاعبين، اجمع النقاط وافتح نجومك المفضلين.</p>
+ <p class="sub">اكتشف نجوم الكرة، اختبر معلوماتك واجمع الجواهر!</p>
  <div class="panel" style="text-align:center;margin-top:40px">
-  <div style="font-size:75px">🏆⚽</div>
-  <h1>مستعد للتحدّي؟</h1>
-  <button class="btn primary" data-action="start">ابدأ اللعب 🚀</button>
+  <div style="font-size:75px">🏆⚽</div><h1>هل أنت مستعد؟</h1>
+  <button class="btn gold" data-action="start">ابدأ اللعب 🚀</button>
  </div>
  <div class="panel">
-  <h2 style="text-align:center">المسابقات</h2>
-  <button class="btn secondary" data-action="ranking">🏆 الترتيب الأسبوعي</button>
-  <button class="btn secondary" data-action="wheel">🎡 عجلة الحظ</button>
-  <button class="btn secondary" data-action="league">⚽ الدوري اليومي</button>
+  <button class="btn blue" data-action="wheel-page">🎡 عجلة الحظ</button>
+  <button class="btn blue" data-action="ranking">🏆 الترتيب الأسبوعي</button>
+  <button class="btn blue" data-action="league-page">⚽ الدوري اليومي</button>
  </div>
-</div>
-</section>
+</div></section>
 
-<section id="account" class="screen">
-<div class="container">
- <div class="logo">👤 حساب اللاعب</div>
- <div class="panel">
-  <h2>اكتب اسمك</h2>
-  <input id="playerName" maxlength="20" placeholder="اسم اللاعب">
-  <button class="btn primary" data-action="login">دخول</button>
-  <button class="btn secondary" data-action="home">رجوع</button>
+<section id="account" class="screen"><div class="wrap">
+ <div class="logo">👤 حساب اللاعب</div><div class="panel">
+ <h2>اكتب اسمك</h2><input id="username" maxlength="20" placeholder="اسم اللاعب">
+ <button class="btn gold" data-action="login">دخول</button>
+ <button class="btn blue" data-action="home">رجوع</button>
  </div>
-</div>
-</section>
+</div></section>
 
-<section id="players" class="screen">
-<div class="container">
- <div class="topbar">
-  <button class="btn secondary" style="width:auto" data-action="home">الرئيسية</button>
-  <div class="wallet">🟢 <span id="wallet">0</span></div>
- </div>
- <div class="logo">اختار اللاعب</div>
- <div id="playersGrid" class="players-grid"></div>
-</div>
-</section>
+<section id="levels" class="screen"><div class="wrap">
+ <div class="top"><button class="btn blue" style="width:auto" data-action="home">الرئيسية</button><div class="wallet">🟢 <span id="coins">0</span> | 🟡 <span id="yellow">0</span></div></div>
+ <div class="logo">اختر مستوى اللعب</div>
+ <div class="level"><h2>🟢 EASY — سهل</h2><p>5 مراحل، 5 لاعبين في كل مرحلة</p><button class="btn gold" data-level="EASY">ابدأ</button></div>
+ <div class="level"><h2>🟠 HARD — متوسط</h2><p id="hardStatus">مغلق حتى إكمال EASY</p><button class="btn blue" data-level="HARD">ابدأ</button></div>
+ <div class="level"><h2>🔴 LEGEND — صعب</h2><p id="legendStatus">مغلق حتى إكمال HARD</p><button class="btn blue" data-level="LEGEND">ابدأ</button></div>
+ <div class="panel"><button class="btn blue" data-action="shop">🛒 متجر اللاعبين — 120 نقطة</button></div>
+</div></section>
 
-<section id="game" class="screen">
-<div class="container">
- <div class="topbar">
-  <button class="btn secondary" style="width:auto" data-action="exit">خروج</button>
-  <div class="wallet">🟢 <span id="gameWallet">0</span></div>
- </div>
- <div id="hearts" class="hearts">❤️❤️❤️</div>
- <h2 id="gameTitle" style="text-align:center">من هو اللاعب؟</h2>
- <div class="game-photo">
-  <span id="playerEmoji">⚽</span>
-  <div id="revealCover"></div>
- </div>
- <div id="choices" class="choices"></div>
- <div id="gameMessage"></div>
- <p class="sub">وقت اللعب: <span id="playTime">0</span> ثانية</p>
-</div>
-</section>
+<section id="stages" class="screen"><div class="wrap">
+ <button class="btn blue" data-action="levels">رجوع</button><div class="logo" id="stageTitle">المراحل</div><div id="stageList"></div>
+</div></section>
 
-<section id="result" class="screen">
-<div class="container">
- <div class="logo">🏆 النتيجة</div>
- <div class="panel" style="text-align:center">
-  <h2 id="resultTitle"></h2>
-  <p id="resultText"></p>
-  <button class="btn primary" data-action="players">العودة للاعبين</button>
- </div>
-</div>
-</section>
+<section id="players" class="screen"><div class="wrap">
+ <button class="btn blue" data-action="stages">رجوع للمراحل</button><div class="logo" id="playersTitle">اختر اللاعب</div><div id="playerGrid" class="grid"></div>
+</div></section>
 
-<section id="ranking" class="screen">
-<div class="container">
- <div class="logo">🏆 الترتيب الأسبوعي</div>
- <div class="panel" id="rankingList"></div>
- <button class="btn secondary" data-action="home">رجوع</button>
-</div>
-</section>
+<section id="shop" class="screen"><div class="wrap">
+ <div class="logo">🛒 متجر اللاعبين</div><div class="wallet">رصيدك 🟢 <span id="shopCoins">0</span></div><div id="shopGrid" class="grid"></div>
+ <button class="btn blue" data-action="levels">رجوع</button>
+</div></section>
 
-<section id="wheel" class="screen">
-<div class="container">
- <div class="logo">🎡 عجلة الحظ</div>
- <div class="panel" style="text-align:center">
-  <div style="font-size:90px">🎡</div>
-  <p>جرّب حظك واربح نقاطاً!</p>
-  <button class="btn primary" data-action="spin">أدر العجلة</button>
-  <p id="wheelResult"></p>
- </div>
- <button class="btn secondary" data-action="home">رجوع</button>
-</div>
-</section>
+<section id="game" class="screen"><div class="wrap">
+ <div class="top"><button class="btn blue" style="width:auto" data-action="leave">خروج</button><div class="wallet">🟢 <span id="gameCoins">0</span></div></div>
+ <div class="hearts" id="hearts">❤️❤️❤️</div>
+ <p class="info" id="questionTitle">من هو اللاعب؟</p>
+ <div class="game-photo"><img id="mysteryImage" alt="صورة اللاعب"><div id="faceCover"></div></div>
+ <p class="info" id="questionText"></p><div id="answers" class="choices"></div><div id="feedback"></div>
+ <p class="info">النقاط: <span id="roundPoints">0</span> | الوقت: <span id="gameSeconds">0</span> ثانية</p>
+</div></section>
 
-<section id="league" class="screen">
-<div class="container">
- <div class="logo">⚽ الدوري اليومي</div>
- <div class="panel">
-  <p id="leagueStatus">50 سؤالاً يومياً، 5 محاولات، 10 أسئلة في كل محاولة.</p>
-  <button class="btn primary" data-action="start-league">ابدأ المحاولة</button>
-  <div id="leagueArea"></div>
- </div>
- <button class="btn secondary" data-action="home">رجوع</button>
-</div>
-</section>
+<section id="result" class="screen"><div class="wrap">
+ <div class="logo">🏆 النتيجة</div><div class="panel" id="resultContent"></div>
+ <button class="btn gold" data-action="next-player">التالي</button>
+ <button class="btn blue" data-action="stages">المراحل</button>
+</div></section>
 
-<!-- الكود الثاني يبدأ هنا -->
+<section id="wheel" class="screen"><div class="wrap">
+ <div class="logo">🎡 عجلة الحظ</div><div class="panel" style="text-align:center">
+ <canvas id="wheelCanvas" width="500" height="500"></canvas>
+ <button class="btn gold" data-action="spin">أدر العجلة</button><h3 id="wheelResult"></h3></div>
+ <button class="btn blue" data-action="home">رجوع</button>
+</div></section>
+
+<section id="ranking" class="screen"><div class="wrap">
+ <div class="logo">🏆 الترتيب الأسبوعي</div><div id="rankingList"></div>
+ <button class="btn blue" data-action="home">رجوع</button>
+</div></section>
+
+<section id="league" class="screen"><div class="wrap">
+ <div class="logo">⚽ الدوري اليومي</div><div class="panel">
+ <p id="leagueInfo">50 سؤالاً، 5 محاولات، 10 أسئلة في المحاولة، 30 ثانية.</p>
+ <button class="btn gold" data-action="start-league">ابدأ المحاولة</button><div id="leagueArea"></div>
+ </div><button class="btn blue" data-action="home">رجوع</button>
+</div></section>
+<!-- الصق الجزء الثاني هنا -->
  <script>
 "use strict";
-
-const DBKEY="FOOTBALL_QUIZ_WORKING_V4";
+const DBKEY="FOOTBALL_QUIZ_COMPLETE_V6";
 let db;
-try{
- db=JSON.parse(localStorage.getItem(DBKEY))||{accounts:[]};
- if(!Array.isArray(db.accounts))db={accounts:[]};
-}catch(e){db={accounts:[]};}
+try{db=JSON.parse(localStorage.getItem(DBKEY))||{users:[]};if(!Array.isArray(db.users))db={users:[]};}
+catch(e){db={users:[]};}
 
-let user=null,selected=null,hearts=3,reveal=0;
-let seconds=0,gameTimer=null,answered=false;
-let leagueTimer=null,leagueIndex=0,leagueScore=0,leagueAttempt=0;
+let user=null,level="EASY",stage=1,player=null,hearts=3,roundPoints=0;
+let questionIndex=0,gameTimer=null,gameSeconds=0,answered=false;
+let leagueTimer=null,leagueData=null,leagueIndex=0,leagueScore=0,leagueQuestions=[];
 
 const roster=[
-{id:"ronaldo",name:"كريستيانو رونالدو",club:"النصر",country:"البرتغال",position:"مهاجم",emoji:"🇵🇹"},
-{id:"messi",name:"ليونيل ميسي",club:"إنتر ميامي",country:"الأرجنتين",position:"مهاجم",emoji:"🇦🇷"},
-{id:"mbappe",name:"كيليان مبابي",club:"ريال مدريد",country:"فرنسا",position:"مهاجم",emoji:"🇫🇷"},
-{id:"neymar",name:"نيمار",club:"سانتوس",country:"البرازيل",position:"مهاجم",emoji:"🇧🇷"},
-{id:"yamal",name:"لامين يامال",club:"برشلونة",country:"إسبانيا",position:"جناح",emoji:"🇪🇸"},
-{id:"modric",name:"لوكا مودريتش",club:"ميلان",country:"كرواتيا",position:"وسط",emoji:"🇭🇷"},
-{id:"griezmann",name:"أنطوان غريزمان",club:"أتلتيكو مدريد",country:"فرنسا",position:"مهاجم",emoji:"🇫🇷"},
-{id:"rodri",name:"رودري",club:"مانشستر سيتي",country:"إسبانيا",position:"وسط",emoji:"🇪🇸"},
-{id:"bernardo",name:"برناردو سيلفا",club:"مانشستر سيتي",country:"البرتغال",position:"وسط",emoji:"🇵🇹"},
-{id:"lautaro",name:"لاوتارو مارتينيز",club:"إنتر",country:"الأرجنتين",position:"مهاجم",emoji:"🇦🇷"},
-{id:"foden",name:"فيل فودين",club:"مانشستر سيتي",country:"إنجلترا",position:"وسط",emoji:"🏴"},
-{id:"auba",name:"أوباميانغ",club:"الغابون",country:"الغابون",position:"مهاجم",emoji:"🇬🇦"},
-{id:"debruyne",name:"كيفن دي بروين",club:"نابولي",country:"بلجيكا",position:"وسط",emoji:"🇧🇪"},
-{id:"kroos",name:"توني كروس",club:"معتزل",country:"ألمانيا",position:"وسط",emoji:"🇩🇪"},
-{id:"macallister",name:"ماك أليستر",club:"ليفربول",country:"الأرجنتين",position:"وسط",emoji:"🇦🇷"}
+{id:"ronaldo",name:"كريستيانو رونالدو",country:"البرتغال",club:"النصر",position:"مهاجم",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_Ronaldo_2018.jpg"},
+{id:"messi",name:"ليونيل ميسي",country:"الأرجنتين",club:"إنتر ميامي",position:"مهاجم",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_20180626.jpg"},
+{id:"mbappe",name:"كيليان مبابي",country:"فرنسا",club:"ريال مدريد",position:"مهاجم",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Kylian_Mbapp%C3%A9_2019.jpg"},
+{id:"neymar",name:"نيمار",country:"البرازيل",club:"سانتوس",position:"مهاجم",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Neymar_2018.jpg"},
+{id:"yamal",name:"لامين يامال",country:"إسبانيا",club:"برشلونة",position:"جناح",image:""},
+{id:"modric",name:"لوكا مودريتش",country:"كرواتيا",club:"ميلان",position:"وسط",image:""},
+{id:"griezmann",name:"أنطوان غريزمان",country:"فرنسا",club:"أتلتيكو مدريد",position:"مهاجم",image:""},
+{id:"rodri",name:"رودري",country:"إسبانيا",club:"مانشستر سيتي",position:"وسط",image:""},
+{id:"bernardo",name:"برناردو سيلفا",country:"البرتغال",club:"مانشستر سيتي",position:"وسط",image:""},
+{id:"lautaro",name:"لاوتارو مارتينيز",country:"الأرجنتين",club:"إنتر",position:"مهاجم",image:""},
+{id:"foden",name:"فيل فودين",country:"إنجلترا",club:"مانشستر سيتي",position:"وسط",image:""},
+{id:"auba",name:"أوباميانغ",country:"الغابون",club:"الغابون",position:"مهاجم",image:""},
+{id:"debruyne",name:"كيفن دي بروين",country:"بلجيكا",club:"نابولي",position:"وسط",image:""},
+{id:"kroos",name:"توني كروس",country:"ألمانيا",club:"معتزل",position:"وسط",image:""},
+{id:"macallister",name:"ماك أليستر",country:"الأرجنتين",club:"ليفربول",position:"وسط",image:""},
+{id:"salah",name:"محمد صلاح",country:"مصر",club:"ليفربول",position:"مهاجم",image:""},
+{id:"haaland",name:"إيرلينغ هالاند",country:"النرويج",club:"مانشستر سيتي",position:"مهاجم",image:""},
+{id:"vinicius",name:"فينيسيوس جونيور",country:"البرازيل",club:"ريال مدريد",position:"جناح",image:""},
+{id:"bellingham",name:"جود بيلينغهام",country:"إنجلترا",club:"ريال مدريد",position:"وسط",image:""},
+{id:"kane",name:"هاري كين",country:"إنجلترا",club:"بايرن ميونخ",position:"مهاجم",image:""},
+{id:"son",name:"سون هيونغ مين",country:"كوريا الجنوبية",club:"توتنهام",position:"مهاجم",image:""},
+{id:"vandijk",name:"فيرجيل فان دايك",country:"هولندا",club:"ليفربول",position:"مدافع",image:""},
+{id:"courtois",name:"تيبو كورتوا",country:"بلجيكا",club:"ريال مدريد",position:"حارس",image:""},
+{id:"benzema",name:"كريم بنزيما",country:"فرنسا",club:"الاتحاد",position:"مهاجم",image:""},
+{id:"hakimi",name:"أشرف حكيمي",country:"المغرب",club:"باريس سان جيرمان",position:"مدافع",image:""}
 ];
 
-function saveDB(){
- localStorage.setItem(DBKEY,JSON.stringify(db));
-}
+function save(){localStorage.setItem(DBKEY,JSON.stringify(db));}
 function show(id){
  stopGameTimer();
- document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
  const el=document.getElementById(id);
  if(!el){alert("الشاشة غير موجودة: "+id);return;}
- el.classList.add("active");
- window.scrollTo(0,0);
+ el.classList.add("active");window.scrollTo(0,0);
 }
-function updateWallet(){
+function todayTunis(){
+ return new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Tunis",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+}
+function weekTunis(){
+ const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Tunis"}));
+ d.setDate(d.getDate()-((d.getDay()+2)%7));
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function resetWeekly(){
+ const w=weekTunis();
+ db.users.forEach(u=>{if(u.week!==w){u.week=w;u.weekPoints=0;}});
+ save();
+}
+function wallet(){
  if(!user)return;
- document.getElementById("wallet").textContent=user.coins;
- document.getElementById("gameWallet").textContent=user.coins;
-}
-function startLogin(){
- show("account");
- document.getElementById("playerName").focus();
+ document.getElementById("coins").textContent=user.green;
+ document.getElementById("yellow").textContent=user.yellow;
+ document.getElementById("gameCoins").textContent=user.green;
 }
 function login(){
- const name=document.getElementById("playerName").value.trim();
- if(!name){alert("اكتب اسمك أولاً");return;}
- user=db.accounts.find(a=>a.name.toLowerCase()===name.toLowerCase());
+ const name=document.getElementById("username").value.trim();
+ if(!name){alert("اكتب اسمك");return;}
+ user=db.users.find(u=>u.name.toLowerCase()===name.toLowerCase());
  if(!user){
-  user={id:Date.now().toString(),name,coins:0,unlocked:["ronaldo"],weekly:0,weekDate:getWeek()};
-  db.accounts.push(user);
+  user={id:Date.now().toString(),name,green:0,yellow:0,week:weekTunis(),weekPoints:0,
+  unlocked:["ronaldo"],completed:{EASY:[],HARD:[],LEGEND:[]}};
+  db.users.push(user);
  }
+ user.green=Number(user.green)||0;user.yellow=Number(user.yellow)||0;
  user.unlocked=user.unlocked||["ronaldo"];
- user.coins=Number(user.coins)||0;
- user.weekly=Number(user.weekly)||0;
- saveDB();
- renderPlayers();
+ user.completed=user.completed||{EASY:[],HARD:[],LEGEND:[]};
+ resetWeekly();save();wallet();updateLevels();show("levels");
+}
+function updateLevels(){
+ document.getElementById("hardStatus").textContent=user.completed.EASY.length>=25?"مفتوح":"مغلق حتى إكمال EASY";
+ document.getElementById("legendStatus").textContent=user.completed.HARD.length>=25?"مفتوح":"مغلق حتى إكمال HARD";
+}
+function chooseLevel(v){
+ if(v==="HARD"&&user.completed.EASY.length<25){alert("أكمل EASY أولاً");return;}
+ if(v==="LEGEND"&&user.completed.HARD.length<25){alert("أكمل HARD أولاً");return;}
+ level=v;show("stages");renderStages();
+}
+function renderStages(){
+ document.getElementById("stageTitle").textContent="مراحل "+level;
+ const list=document.getElementById("stageList");list.innerHTML="";
+ for(let n=1;n<=5;n++){
+  const b=document.createElement("button");b.className="btn blue";
+  b.textContent="المرحلة "+n+" — "+(user.completed[level].length>=n*5?"مكتملة":"5 لاعبين");
+  b.addEventListener("click",()=>openStage(n));list.appendChild(b);
+ }
+}
+function openStage(n){
+ stage=n;const start=(n-1)*5,group=roster.slice(start,start+5);
+ document.getElementById("playersTitle").textContent=level+" — المرحلة "+n;
+ const grid=document.getElementById("playerGrid");grid.innerHTML="";
+ group.forEach(p=>{
+  const b=document.createElement("button");b.className="card";
+  if(p.image){
+   const img=document.createElement("img");img.src=p.image;img.alt=p.name;
+   img.onerror=()=>{img.remove();const em=document.createElement("div");em.className="emoji";em.textContent="⚽";b.prepend(em);};
+   b.appendChild(img);
+  }else{
+   const em=document.createElement("div");em.className="emoji";em.textContent="⚽";b.appendChild(em);
+  }
+  const h=document.createElement("h3");h.textContent=p.name;b.appendChild(h);
+  b.addEventListener("click",()=>startPlayer(p));grid.appendChild(b);
+ });
  show("players");
 }
-function getWeek(){
- const d=new Date();
- const f=new Date(d);
- f.setDate(d.getDate()-((d.getDay()+2)%7));
- return f.toISOString().slice(0,10);
-}
-function resetWeek(){
- const week=getWeek();
- db.accounts.forEach(a=>{
-  if(a.weekDate!==week){
-   a.weekly=0;
-   a.weekDate=week;
-  }
- });
- saveDB();
-}
-function renderPlayers(){
- const grid=document.getElementById("playersGrid");
- grid.innerHTML="";
- roster.forEach(p=>{
-  const unlocked=user.unlocked.includes(p.id);
-  const b=document.createElement("button");
-  b.className="player-card";
-  b.type="button";
-  b.innerHTML=
-   '<div class="player-face">'+p.emoji+'</div>'+
-   '<h3>'+p.name+'</h3><p>'+p.club+'</p>'+
-   '<div class="'+(unlocked?"":"lock")+'">'+
-   (unlocked?"✅ متاح للعب": "🔒 120 نقطة خضراء")+'</div>';
-  b.addEventListener("click",()=>choosePlayer(p.id));
-  grid.appendChild(b);
- });
- updateWallet();
-}
-function choosePlayer(id){
- const p=roster.find(x=>x.id===id);
- if(!p)return;
- if(!user.unlocked.includes(id)){
-  if(user.coins<120){alert("تحتاج إلى 120 نقطة لفتح اللاعب.");return;}
-  if(!confirm("فتح "+p.name+" مقابل 120 نقطة؟"))return;
-  user.coins-=120;
-  user.unlocked.push(id);
-  saveDB();
- }
- startGame(p);
-}
-function startGame(p){
- selected=p;
- hearts=3;
- reveal=0;
- seconds=0;
- answered=false;
+function startPlayer(p){
+ player=p;hearts=3;questionIndex=0;roundPoints=0;answered=false;gameSeconds=0;
+ document.getElementById("mysteryImage").src=p.image||"";
+ document.getElementById("mysteryImage").style.visibility=p.image?"visible":"hidden";
+ document.getElementById("faceCover").style.height="100%";
  document.getElementById("hearts").textContent="❤️❤️❤️";
- document.getElementById("gameTitle").textContent="من هو هذا اللاعب؟";
- document.getElementById("playerEmoji").textContent=p.emoji;
- document.getElementById("gameMessage").innerHTML="";
- document.getElementById("playTime").textContent="0";
- updateCover();
- makeChoices(p);
- updateWallet();
- show("game");
- startGameTimer();
+ document.getElementById("feedback").innerHTML="";
+ document.getElementById("roundPoints").textContent="0";
+ document.getElementById("gameSeconds").textContent="0";
+ show("game");makeQuestion();startGameTimer();
 }
-function updateCover(){
- document.getElementById("revealCover").style.height=(100-reveal)+"%";
+function questionList(){
+ return [
+  {text:"ما جنسية اللاعب؟",answer:player.country,points:1,field:"country"},
+  {text:"في أي نادٍ يلعب؟",answer:player.club,points:1,field:"club"},
+  {text:"ما مركزه؟",answer:player.position,points:1,field:"position"},
+  {text:"ما اسم اللاعب؟",answer:player.name,points:2,field:"name"}
+ ];
 }
-function makeChoices(correct){
- const box=document.getElementById("choices");
- box.innerHTML="";
- const other=roster.filter(p=>p.id!==correct.id).sort(()=>Math.random()-.5).slice(0,3);
- [correct,...other].sort(()=>Math.random()-.5).forEach(p=>{
-  const b=document.createElement("button");
-  b.className="choice";
-  b.textContent=p.name;
-  b.addEventListener("click",()=>answerPlayer(p.id));
-  box.appendChild(b);
+function makeQuestion(){
+ const qs=questionList();
+ if(questionIndex>=4){finishPlayer(true);return;}
+ const q=qs[questionIndex];
+ document.getElementById("questionText").textContent=q.text+" ("+q.points+" نقطة)";
+ document.getElementById("questionTitle").textContent="السؤال "+(questionIndex+1)+" من 4";
+ const values=[...new Set([q.answer,...roster.filter(p=>p.id!==player.id).map(p=>p[q.field])])];
+ const options=[q.answer,...values.filter(x=>x!==q.answer).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+ const box=document.getElementById("answers");box.innerHTML="";
+ options.forEach(value=>{
+  const b=document.createElement("button");b.className="choice";b.textContent=value;
+  b.addEventListener("click",()=>answerQuestion(value===q.answer,q.points));box.appendChild(b);
  });
 }
-function answerPlayer(id){
+function revealFace(){
+ const stages=[20,40,60,80,100];
+ document.getElementById("faceCover").style.height=(100-stages[Math.min(questionIndex,4)])+"%";
+}
+function answerQuestion(correct,points){
  if(answered)return;
- if(id===selected.id){
-  answered=true;
-  reveal=100;
-  updateCover();
-  user.coins+=5;
-  user.weekly+=5;
-  saveDB();
-  updateWallet();
-  document.getElementById("gameMessage").innerHTML='<div class="notice good">🎉 إجابة صحيحة!</div>';
-  document.querySelectorAll(".choice").forEach(b=>b.disabled=true);
-  setTimeout(()=>finishGame(true),900);
+ answered=true;
+ document.querySelectorAll("#answers button").forEach(b=>b.disabled=true);
+ if(correct){
+  roundPoints+=points;
+  document.getElementById("roundPoints").textContent=roundPoints;
+  document.getElementById("feedback").innerHTML='<div class="notice good">إجابة صحيحة! +' +points+'</div>';
+  setTimeout(()=>{questionIndex++;answered=false;makeQuestion();},650);
  }else{
-  hearts--;
-  reveal=Math.min(100,reveal+30);
-  updateCover();
+  hearts--;questionIndex++;
   document.getElementById("hearts").textContent="❤️".repeat(hearts)+"🖤".repeat(3-hearts);
-  if(hearts===0){
-   answered=true;
-   document.getElementById("gameMessage").innerHTML='<div class="notice bad">انتهت المحاولات! اللاعب هو '+selected.name+'</div>';
-   document.querySelectorAll(".choice").forEach(b=>b.disabled=true);
-   setTimeout(()=>finishGame(false),1300);
+  revealFace();
+  if(hearts<=0){
+   document.getElementById("faceCover").style.height="0%";
+   document.getElementById("feedback").innerHTML='<div class="notice bad">أنت خسرت! اللاعب هو '+player.name+'</div>';
+   loseSound();setTimeout(()=>finishPlayer(false),1400);
   }else{
-   document.getElementById("gameMessage").innerHTML='<div class="notice bad">إجابة خاطئة، حاول مجدداً!</div>';
+   document.getElementById("feedback").innerHTML='<div class="notice bad">إجابة خاطئة! انكشف جزء من الوجه.</div>';
+   setTimeout(()=>{answered=false;makeQuestion();},700);
   }
  }
+}
+function finishPlayer(won){
+ stopGameTimer();
+ if(won){
+  user.green+=roundPoints;user.weekPoints+=roundPoints;
+  if(!user.completed[level].includes(player.id))user.completed[level].push(player.id);
+  save();
+ }
+ document.getElementById("resultContent").innerHTML=
+  "<h2>"+(won?"مبروك! أكملت التحدي 🎉":"أنت خسرت!")+"</h2>"+
+  "<p>اللاعب: "+player.name+"</p><p>نقاط الجولة: "+roundPoints+"</p>"+
+  "<p>رصيدك الأخضر: "+user.green+"</p>";
+ wallet();updateLevels();show("result");
+}
+function nextPlayer(){
+ const group=roster.slice((stage-1)*5,stage*5);
+ const completed=user.completed[level];
+ const next=group.find(p=>!completed.includes(p.id));
+ if(next){startPlayer(next);return;}
+ if(stage<5){openStage(stage+1);return;}
+ if(level==="EASY"&&user.completed.EASY.length>=25)updateLevels();
+ show("levels");
+}
+function loseSound(){
+ try{
+  const c=new(window.AudioContext||window.webkitAudioContext)();
+  const o=c.createOscillator(),g=c.createGain();
+  o.connect(g);g.connect(c.destination);o.frequency.value=160;g.gain.value=.15;
+  o.start();o.stop(c.currentTime+.6);
+ }catch(e){}
 }
 function startGameTimer(){
  stopGameTimer();
  gameTimer=setInterval(()=>{
-  if(!document.getElementById("game").classList.contains("active"))return;
-  seconds++;
-  document.getElementById("playTime").textContent=seconds;
-  if(seconds%60===0){
-   user.coins++;
-   user.weekly++;
-   saveDB();
-   updateWallet();
-  }
+  gameSeconds++;document.getElementById("gameSeconds").textContent=gameSeconds;
+  if(gameSeconds%60===0){user.green++;user.weekPoints++;save();wallet();}
  },1000);
 }
-function stopGameTimer(){
- if(gameTimer){clearInterval(gameTimer);gameTimer=null;}
+function stopGameTimer(){if(gameTimer){clearInterval(gameTimer);gameTimer=null;}}
+function openShop(){
+ document.getElementById("shopCoins").textContent=user.green;
+ const grid=document.getElementById("shopGrid");grid.innerHTML="";
+ roster.forEach(p=>{
+  if(user.unlocked.includes(p.id))return;
+  const b=document.createElement("button");b.className="card";
+  b.innerHTML="<div class='emoji'>⚽</div><h3>"+p.name+"</h3><p>🟢 120</p>";
+  b.addEventListener("click",()=>{
+   if(user.green<120){alert("تحتاج 120 نقطة");return;}
+   if(!confirm("شراء "+p.name+" مقابل 120 نقطة؟"))return;
+   user.green-=120;user.unlocked.push(p.id);save();wallet();openShop();
+  });
+  grid.appendChild(b);
+ });
+ show("shop");
 }
-function finishGame(won){
- stopGameTimer();
- document.getElementById("resultTitle").textContent=won?"مبروك! ربحت التحدّي":"حاول مرة أخرى";
- document.getElementById("resultText").textContent="اللاعب: "+selected.name+" — نقاطك: "+user.coins;
- show("result");
+  /* ===== عجلة الحظ المرئية ===== */
+const prizes=[
+ {value:10,type:"green",label:"10 خضراء"},
+ {value:5,type:"green",label:"5 خضراء"},
+ {value:3,type:"green",label:"3 خضراء"},
+ {value:1,type:"green",label:"1 خضراء"},
+ {value:10,type:"yellow",label:"10 صفراء"},
+ {value:5,type:"yellow",label:"5 صفراء"},
+ {value:3,type:"yellow",label:"3 صفراء"},
+ {value:1,type:"yellow",label:"1 صفراء"}
+];
+let wheelAngle=0;
+function drawWheel(){
+ const canvas=document.getElementById("wheelCanvas");
+ const ctx=canvas.getContext("2d");
+ const cx=250,cy=250,r=225;
+ ctx.clearRect(0,0,500,500);
+ prizes.forEach((p,i)=>{
+  const a=-Math.PI/2+i*Math.PI/4;
+  ctx.beginPath();ctx.moveTo(cx,cy);
+  ctx.arc(cx,cy,r,a,a+Math.PI/4);ctx.closePath();
+  ctx.fillStyle=p.type==="green"?"#16875e":"#d99b19";ctx.fill();
+  ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.stroke();
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(a+Math.PI/8);
+  ctx.fillStyle="#fff";ctx.font="bold 20px Arial";ctx.textAlign="right";
+  ctx.fillText(p.label,190,8);ctx.restore();
+ });
+ ctx.beginPath();ctx.arc(cx,cy,35,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();
+ ctx.fillStyle="#14213b";ctx.font="bold 20px Arial";ctx.textAlign="center";
+ ctx.fillText("⚽",cx,cy+7);
+ ctx.fillStyle="#ff3d3d";ctx.beginPath();ctx.moveTo(250,5);
+ ctx.lineTo(230,45);ctx.lineTo(270,45);ctx.closePath();ctx.fill();
 }
-function escapeText(t){
- return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function spinWheel(){
+ const key="FOOTBALL_WHEEL_"+user.id;
+ if(localStorage.getItem(key)===todayTunis()){
+  document.getElementById("wheelResult").textContent="استعملت دورتك اليوم. ارجع غدوة!";
+  return;
+ }
+ const chosen=Math.floor(Math.random()*8);
+ const segment=360/8;
+ const target=360*5+(360-chosen*segment-segment/2);
+ const canvas=document.getElementById("wheelCanvas");
+ canvas.style.transition="transform 4s cubic-bezier(.12,.7,.18,1)";
+ canvas.style.transform="rotate("+target+"deg)";
+ localStorage.setItem(key,todayTunis());
+ setTimeout(()=>{
+  const p=prizes[chosen];
+  if(p.type==="green"){user.green+=p.value;user.weekPoints+=p.value;}
+  else user.yellow+=p.value;
+  save();wallet();
+  document.getElementById("wheelResult").textContent="🎉 ربحت "+p.label;
+  canvas.style.transition="";
+  canvas.style.transform="rotate(0deg)";
+ },4100);
 }
 
-/* أسئلة الدوري */
-const questions=[
-{q:"ما جنسية رونالدو؟",a:"البرتغال",o:["البرتغال","البرازيل","فرنسا","إسبانيا"]},
-{q:"ما جنسية ميسي؟",a:"الأرجنتين",o:["إيطاليا","الأرجنتين","ألمانيا","فرنسا"]},
-{q:"أين يلعب مبابي؟",a:"ريال مدريد",o:["ليفربول","ريال مدريد","برشلونة","النصر"]},
-{q:"ما مركز رودري؟",a:"وسط",o:["حارس","وسط","مدافع","مهاجم"]},
-{q:"ما جنسية نيمار؟",a:"البرازيل",o:["البرازيل","البرتغال","ألمانيا","إسبانيا"]},
-{q:"أين يلعب يامال؟",a:"برشلونة",o:["برشلونة","ميلان","النصر","إنتر"]},
-{q:"ما جنسية مودريتش؟",a:"كرواتيا",o:["فرنسا","كرواتيا","إسبانيا","إنجلترا"]},
-{q:"ما مركز فودين؟",a:"وسط",o:["وسط","حارس","مدافع","مهاجم"]},
-{q:"ما جنسية دي بروين؟",a:"بلجيكا",o:["ألمانيا","بلجيكا","إيطاليا","البرازيل"]},
-{q:"أين يلعب لاوتارو؟",a:"إنتر",o:["إنتر","ليفربول","برشلونة","النصر"]}
-];
-  /* ===== الترتيب الأسبوعي ===== */
+/* ===== الترتيب الأسبوعي ===== */
 function openRanking(){
- if(!user){alert("ابدأ اللعب وأنشئ حسابك أولاً.");return;}
- resetWeek();
- const list=[...db.accounts].sort((a,b)=>(b.weekly||0)-(a.weekly||0));
- document.getElementById("rankingList").innerHTML=
-  list.length?list.map((a,i)=>
-   '<div class="item">'+(i+1)+'. '+escapeText(a.name)+' — 🟢 '+(a.weekly||0)+'</div>'
-  ).join(""):'لا توجد نتائج بعد.';
+ resetWeekly();
+ const sorted=[...db.users].sort((a,b)=>(b.weekPoints||0)-(a.weekPoints||0));
+ const box=document.getElementById("rankingList");
+ box.innerHTML="";
+ sorted.forEach((u,i)=>{
+  const row=document.createElement("div");row.className="panel";
+  row.textContent=(i+1)+". "+u.name+" — 🟢 "+(u.weekPoints||0);
+  box.appendChild(row);
+ });
  show("ranking");
 }
 
-/* ===== عجلة الحظ ===== */
-function spinWheel(){
- if(!user){alert("أنشئ حسابك أولاً.");return;}
- const today=new Date().toISOString().slice(0,10);
- const key="wheel_"+user.id;
- if(localStorage.getItem(key)===today){
-  alert("استعملت عجلة الحظ اليوم. ارجع غدوة!");
-  return;
- }
- const prizes=[
-  {n:10,t:"خضراء"},{n:5,t:"خضراء"},{n:3,t:"خضراء"},{n:1,t:"خضراء"},
-  {n:10,t:"صفراء"},{n:5,t:"صفراء"},{n:3,t:"صفراء"},{n:1,t:"صفراء"}
- ];
- const p=prizes[Math.floor(Math.random()*prizes.length)];
- if(p.t==="خضراء"){
-  user.coins+=p.n;
-  user.weekly+=p.n;
- }else{
-  user.yellowCoins=(user.yellowCoins||0)+p.n;
- }
- localStorage.setItem(key,today);
- saveDB();
- document.getElementById("wheelResult").textContent="🎉 ربحت "+p.n+" نقاط "+p.t+"!";
- updateWallet();
+/* ===== الدوري اليومي: 50 سؤالاً و5 محاولات ===== */
+function leagueKey(){return "FOOTBALL_LEAGUE_"+user.id;}
+function loadLeague(){
+ let d;
+ try{d=JSON.parse(localStorage.getItem(leagueKey()));}catch(e){}
+ if(!d||d.date!==todayTunis())d={date:todayTunis(),attempts:0,used:[],score:0};
+ return d;
 }
-
-/* ===== إنشاء 50 سؤالاً من بيانات اللاعبين ===== */
-function buildDailyQuestions(){
+function buildLeagueQuestions(){
  const qs=[];
  roster.forEach(p=>{
-  qs.push({q:"ما جنسية "+p.name+"؟",a:p.country});
-  qs.push({q:"ما مركز "+p.name+"؟",a:p.position});
-  qs.push({q:"في أي فريق يلعب "+p.name+"؟",a:p.club});
+  qs.push({q:"ما جنسية "+p.name+"؟",a:p.country,kind:"country"});
+  qs.push({q:"ما مركز "+p.name+"؟",a:p.position,kind:"position"});
  });
- return qs.slice(0,50).map((q,i)=>{
-  const wrong=roster.filter(p=>p.id!==roster[i%roster.length].id);
-  let options=[q.a];
-  while(options.length<4){
-   const candidate=wrong[Math.floor(Math.random()*wrong.length)];
-   const value=q.q.includes("جنسية")?candidate.country:
-    q.q.includes("مركز")?candidate.position:candidate.club;
-   if(value!==q.a&&!options.includes(value))options.push(value);
-  }
-  return {...q,o:options.sort(()=>Math.random()-.5),id:i};
- });
-}
-
-let dailyQuestions=[];
-let leagueData=null;
-let leagueQuestionIndex=0;
-let leagueSeconds=30;
-let leagueClock=null;
-
-function getLeagueData(){
- const today=new Date().toISOString().slice(0,10);
- const key="dailyLeague_"+user.id;
- let data;
- try{data=JSON.parse(localStorage.getItem(key));}catch(e){}
- if(!data||data.date!==today){
-  data={date:today,attempts:0,used:[],points:0};
-  localStorage.setItem(key,JSON.stringify(data));
- }
- return data;
-}
-function saveLeague(){
- localStorage.setItem("dailyLeague_"+user.id,JSON.stringify(leagueData));
+ return qs.slice(0,50);
 }
 function startLeague(){
- if(!user){alert("أنشئ حسابك أولاً.");return;}
- leagueData=getLeagueData();
+ leagueData=loadLeague();
  if(leagueData.attempts>=5){
-  alert("استهلكت المحاولات الخمس اليوم. ارجع غدوة!");
+  document.getElementById("leagueArea").textContent="انتهت محاولاتك الخمس اليوم.";
   return;
  }
- dailyQuestions=buildDailyQuestions();
- const remaining=dailyQuestions.filter(q=>!leagueData.used.includes(q.id));
- if(remaining.length<10){
-  alert("أكملت الأسئلة المتاحة اليوم!");
+ leagueQuestions=buildLeagueQuestions();
+ const available=leagueQuestions.map((q,i)=>i).filter(i=>!leagueData.used.includes(i));
+ if(available.length<10){
+  document.getElementById("leagueArea").textContent="أكملت الأسئلة المتاحة اليوم.";
   return;
  }
+ leagueData.current=available.sort(()=>Math.random()-.5).slice(0,10);
  leagueData.attempts++;
- leagueData.current=remaining.sort(()=>Math.random()-.5).slice(0,10).map(q=>q.id);
  leagueData.currentScore=0;
- saveLeague();
- leagueQuestionIndex=0;
- show("league");
- showLeagueQuestion();
+ leagueIndex=0;leagueScore=0;
+ saveLeague();showLeagueQuestion();
 }
+function saveLeague(){localStorage.setItem(leagueKey(),JSON.stringify(leagueData));}
 function showLeagueQuestion(){
- clearInterval(leagueClock);
- if(leagueQuestionIndex>=10){
-  finishLeague();
-  return;
- }
- const id=leagueData.current[leagueQuestionIndex];
- const q=dailyQuestions.find(x=>x.id===id);
- if(!q){finishLeague();return;}
+ clearInterval(leagueTimer);
+ if(leagueIndex>=10){finishLeague();return;}
+ const q=leagueQuestions[leagueData.current[leagueIndex]];
  leagueSeconds=30;
-
  const area=document.getElementById("leagueArea");
- area.innerHTML=
-  '<div class="item"><p>المحاولة '+leagueData.attempts+' من 5</p>'+
-  '<p>السؤال '+(leagueQuestionIndex+1)+' من 10</p>'+
-  '<h3>'+escapeText(q.q)+'</h3>'+
-  '<h3>⏱️ <span id="leagueClock">30</span></h3>'+
-  '<div id="leagueOptions"></div></div>';
-
- q.o.forEach(option=>{
-  const b=document.createElement("button");
-  b.className="btn secondary";
-  b.textContent=option;
-  b.addEventListener("click",()=>answerLeague(option,q,b));
-  document.getElementById("leagueOptions").appendChild(b);
+ area.innerHTML="<div class='panel'><p>السؤال "+(leagueIndex+1)+" من 10</p>"+
+ "<p>المحاولة "+leagueData.attempts+" من 5</p><h3>"+q.q+"</h3>"+
+ "<h2>⏱️ <span id='leagueClock'>30</span></h2><div id='leagueAnswers'></div></div>";
+ let wrong=roster.filter(p=>p[q.kind]!==q.a).map(p=>p[q.kind]);
+ let options=[q.a,...wrong.sort(()=>Math.random()-.5).slice(0,3)];
+ [...new Set(options)].slice(0,4).sort(()=>Math.random()-.5).forEach(v=>{
+  const b=document.createElement("button");b.className="btn blue";b.textContent=v;
+  b.addEventListener("click",()=>answerLeague(v===q.a));document.getElementById("leagueAnswers").appendChild(b);
  });
-
- leagueClock=setInterval(()=>{
+ leagueTimer=setInterval(()=>{
   leagueSeconds--;
   const clock=document.getElementById("leagueClock");
   if(clock)clock.textContent=leagueSeconds;
-  if(leagueSeconds<=0){
-   clearInterval(leagueClock);
-   nextLeagueQuestion();
-  }
+  if(leagueSeconds<=0){clearInterval(leagueTimer);nextLeague(false);}
  },1000);
 }
-function answerLeague(option,q){
- clearInterval(leagueClock);
- if(option===q.a){
-  leagueData.currentScore++;
-  document.getElementById("leagueArea").insertAdjacentHTML("beforeend",
-   '<div class="notice good">إجابة صحيحة!</div>');
- }else{
-  document.getElementById("leagueArea").insertAdjacentHTML("beforeend",
-   '<div class="notice bad">الإجابة الصحيحة: '+escapeText(q.a)+'</div>');
- }
- document.querySelectorAll("#leagueOptions button").forEach(b=>b.disabled=true);
- setTimeout(nextLeagueQuestion,700);
+function answerLeague(correct){
+ clearInterval(leagueTimer);
+ document.querySelectorAll("#leagueAnswers button").forEach(b=>b.disabled=true);
+ nextLeague(correct);
 }
-function nextLeagueQuestion(){
- const id=leagueData.current[leagueQuestionIndex];
+function nextLeague(correct){
+ const id=leagueData.current[leagueIndex];
  if(!leagueData.used.includes(id))leagueData.used.push(id);
- leagueQuestionIndex++;
- saveLeague();
- showLeagueQuestion();
+ if(correct){leagueScore++;leagueData.currentScore++;}
+ leagueIndex++;saveLeague();
+ setTimeout(showLeagueQuestion,500);
 }
 function finishLeague(){
- clearInterval(leagueClock);
- leagueData.points+=leagueData.currentScore;
- user.weekly+=leagueData.currentScore;
- user.coins+=leagueData.currentScore;
- saveLeague();
- saveDB();
- updateWallet();
+ clearInterval(leagueTimer);
+ user.green+=leagueScore;user.weekPoints+=leagueScore;
+ leagueData.score+=leagueScore;saveLeague();save();wallet();
  document.getElementById("leagueArea").innerHTML=
-  '<div class="notice good"><h2>انتهت المحاولة!</h2>'+
-  '<p>نتيجتك: '+leagueData.currentScore+' من 10</p>'+
-  '<p>المحاولات المستعملة: '+leagueData.attempts+' من 5</p>'+
-  '<button class="btn primary" data-action="start-league">محاولة أخرى</button></div>';
+  "<div class='notice good'><h2>نتيجتك "+leagueScore+" / 10</h2>"+
+  "<p>المحاولات: "+leagueData.attempts+" / 5</p>"+
+  "<button class='btn gold' data-action='start-league'>محاولة أخرى</button></div>";
 }
 
-/* ===== ربط كل الأزرار بنظام واحد ===== */
-document.addEventListener("click",function(event){
- const button=event.target.closest("[data-action]");
- if(!button)return;
-
- switch(button.dataset.action){
-  case "start":startLogin();break;
+/* ===== نظام التنقل الموحد ===== */
+document.addEventListener("click",function(e){
+ const b=e.target.closest("button");
+ if(!b)return;
+ const action=b.dataset.action;
+ const target=b.dataset.go;
+ if(target){show(target);return;}
+ if(b.dataset.level){chooseLevel(b.dataset.level);return;}
+ switch(action){
+  case "start":show("account");break;
   case "login":login();break;
   case "home":show("home");break;
-  case "players":
-   if(user){renderPlayers();show("players");}
-   else startLogin();
-   break;
-  case "exit":
-   stopGameTimer();
-   renderPlayers();
-   show("players");
-   break;
-  case "ranking":openRanking();break;
-  case "wheel":
-   if(!user){startLogin();break;}
-   show("wheel");
-   break;
+  case "levels":show("levels");updateLevels();break;
+  case "stages":renderStages();show("stages");break;
+  case "wheel-page":if(!user){show("account");break;}drawWheel();show("wheel");break;
+  case "ranking":if(!user){show("account");break;}openRanking();break;
+  case "league-page":
+   if(!user){show("account");break;}
+   leagueData=loadLeague();
+   document.getElementById("leagueInfo").textContent=
+    "الأسئلة اليومية: 50 | المحاولات المستعملة: "+leagueData.attempts+"/5";
+   show("league");break;
   case "spin":spinWheel();break;
-  case "league":
-   if(!user){startLogin();break;}
-   leagueData=getLeagueData();
-   document.getElementById("leagueStatus").textContent=
-    "الأسئلة: 50 يومياً | المحاولات: "+leagueData.attempts+"/5 | كل محاولة 10 أسئلة.";
-   show("league");
-   break;
   case "start-league":startLeague();break;
+  case "shop":if(user)openShop();else show("account");break;
+  case "leave":
+   stopGameTimer();show("players");break;
+  case "next-player":nextPlayer();break;
  }
 });
 
 /* إدخال الاسم بالضغط على Enter */
-document.getElementById("playerName").addEventListener("keydown",e=>{
+document.getElementById("username").addEventListener("keydown",e=>{
  if(e.key==="Enter")login();
 });
 
-resetWeek();
+/* إيقاف المؤقت عند إخفاء الصفحة */
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden)stopGameTimer();
+ else if(document.getElementById("game").classList.contains("active"))startGameTimer();
+});
+window.addEventListener("pagehide",()=>{
+ stopGameTimer();clearInterval(leagueTimer);
+});
+
+resetWeekly();
 console.log("FOOTBALL QUIZ READY");
 </script>
 </body>
