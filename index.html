@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#061426">
+<meta name="theme-color" content="#020817">
 <title>FOOTBALL QUIZ</title>
 
 <style>
@@ -13,54 +14,68 @@
   padding: 0;
 }
 
+:root {
+  --black: #020817;
+  --blue: #087eff;
+  --cyan: #42c5ff;
+  --gold: #ffc928;
+  --panel: #091c35;
+  --white: #ffffff;
+  --muted: #a9bfd8;
+  --green: #00e78a;
+  --red: #ff4568;
+}
+
+html {
+  min-height: 100%;
+  background: var(--black);
+}
+
 body {
   min-height: 100vh;
-  background: #061426;
-  color: white;
+  color: var(--white);
+  background: var(--black);
   font-family: Arial, sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .app {
   min-height: 100vh;
-  padding: 20px;
-  display: flex;
-  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 12px;
+  background:
+    radial-gradient(ellipse at 50% 15%, #103e78 0%, transparent 48%),
+    linear-gradient(180deg, #020817, #071b35 60%, #020817);
 }
 
 .container {
   width: 100%;
   max-width: 650px;
-}
-
-header {
-  text-align: center;
-  padding: 20px 0 30px;
-}
-
-.logo {
-  color: #f5c542;
-  font-size: 30px;
-  font-weight: 900;
-  direction: ltr;
-}
-
-.tagline {
-  color: #9db0c8;
-  font-size: 12px;
-  letter-spacing: 4px;
-  margin-top: 8px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
 }
 
 .screen {
   display: none;
-  animation: appear 0.4s ease;
+  animation: screenEnter .35s ease;
 }
 
 .screen.active {
   display: block;
 }
 
-@keyframes appear {
+@keyframes screenEnter {
   from {
     opacity: 0;
     transform: translateY(12px);
@@ -71,452 +86,473 @@ header {
   }
 }
 
-button {
-  border: none;
-  cursor: pointer;
-  font-size: 16px;
-  font-weight: bold;
-  border-radius: 12px;
-  padding: 15px 20px;
-  transition: 0.2s;
-}
-
-button:active {
-  transform: scale(0.97);
-}
-
 .main-btn {
   width: 100%;
-  background: linear-gradient(135deg, #f5c542, #ff9f1c);
-  color: #061426;
+  padding: 17px;
+  border-radius: 18px;
+  color: white;
+  font-weight: bold;
+  background: linear-gradient(110deg, #0049b9, #087eff);
+  border: 2px solid #50baff;
+  box-shadow: 0 0 22px #087eff66;
 }
 
 .secondary-btn {
   width: 100%;
-  background: #172b43;
+  padding: 14px;
   color: white;
-  border: 1px solid #304761;
+  background: #102743;
+  border: 1px solid #28517a;
+  border-radius: 13px;
+  margin-top: 12px;
 }
 
-@media (max-width: 400px) {
-  .logo {
-    font-size: 25px;
-  }
+button:active {
+  transform: scale(.98);
+}
 
+.section-title {
+  color: var(--gold);
+  text-align: center;
+  font-size: 25px;
+  margin-bottom: 18px;
+}
+
+@media(max-width: 380px) {
   .app {
-    padding: 12px;
+    padding: 8px;
   }
 }
 </style>
 </head>
 <body>
-  <div class="app">
+
+<div class="app">
 <div class="container">
 
-<header>
-  <div class="logo">⚽ FOOTBALL QUIZ</div>
-  <div class="tagline">ULTIMATE CHALLENGE</div>
-</header>
-
-<!-- الشاشة الرئيسية -->
+<!-- الواجهة الرئيسية -->
 <section id="homeScreen" class="screen active">
-  <div class="home-card">
-    <div class="football-icon">⚽</div>
-    <h1>FOOTBALL QUIZ</h1>
-    <p>هل أنت مستعد لتحدي معرفة نجوم كرة القدم؟</p>
 
-    <button class="main-btn" onclick="showModes()">
-      ابدأ اللعب
+  <div class="home-artwork">
+
+    <img
+      src="images/home-screen.png"
+      alt="FOOTBALL QUIZ"
+      class="home-screen-image"
+    >
+
+    <button
+      class="image-play-button"
+      onclick="showModes()"
+      aria-label="ابدأ اللعب">
     </button>
 
+    <button
+      class="image-easy-button"
+      onclick="startGame('easy')"
+      aria-label="المستوى السهل">
+    </button>
+
+    <button
+      class="image-hard-button"
+      onclick="startGame('hard')"
+      aria-label="المستوى الصعب">
+    </button>
+
+    <button
+      class="image-legend-button"
+      onclick="startGame('legend')"
+      aria-label="المستوى الأسطوري">
+    </button>
+
+  </div>
+
+  <div class="home-extra">
     <button class="secondary-btn" onclick="showInfo()">
       حول اللعبة
     </button>
   </div>
+
 </section>
+
+<style>
+.home-artwork {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid #168bff;
+  box-shadow: 0 0 30px #087eff55;
+}
+
+.home-screen-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.home-artwork button {
+  position: absolute;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 18px;
+}
+
+.home-artwork button:focus-visible {
+  border-color: #42c5ff;
+  outline: 2px solid white;
+}
+
+.image-play-button {
+  left: 15%;
+  width: 70%;
+  top: 47%;
+  height: 10%;
+}
+
+.image-easy-button {
+  left: 4%;
+  width: 29%;
+  top: 62%;
+  height: 14%;
+}
+
+.image-hard-button {
+  left: 35%;
+  width: 29%;
+  top: 62%;
+  height: 14%;
+}
+
+.image-legend-button {
+  left: 67%;
+  width: 29%;
+  top: 62%;
+  height: 14%;
+}
+
+.home-extra {
+  margin-top: 12px;
+}
+</style>
+</div>
+</div>
 
 <!-- شاشة اختيار المستوى -->
 <section id="modeScreen" class="screen">
-  <h2>اختر مستوى التحدي</h2>
-  <p class="section-description">كل مستوى فيه 5 لاعبين وتحديات مختلفة.</p>
 
-  <div class="mode-card easy" onclick="startGame('easy')">
+  <h2 class="section-title">اختر مستوى التحدي</h2>
+
+  <p class="mode-description">
+    هل أنت مستعد لإثبات معرفتك بكرة القدم؟
+  </p>
+
+  <div class="mode-card easy-mode"
+       onclick="startGame('easy')">
     <div class="mode-icon">🥉</div>
     <h3>المستوى السهل</h3>
-    <p>رونالدو • ميسي • مبابي • نيمار • لامين يامال</p>
-    <span>❤️ ❤️ ❤️</span>
+    <p>نجوم كرة القدم العالميون</p>
+    <div class="mode-players">
+      رونالدو • ميسي • مبابي • نيمار • لامين يامال
+    </div>
+    <div class="mode-hearts">❤️ ❤️ ❤️</div>
   </div>
 
-  <div class="mode-card hard" onclick="startGame('hard')">
+  <div class="mode-card hard-mode"
+       onclick="startGame('hard')">
     <div class="mode-icon">🥈</div>
     <h3>المستوى الصعب</h3>
-    <p>تحدي أقوى لعشاق كرة القدم</p>
-    <span>❤️ ❤️ ❤️</span>
+    <p>تحديات أقوى لعشاق كرة القدم</p>
+    <div class="mode-players">
+      مودريتش • غريزمان • رودري • برناردو • لاوتارو
+    </div>
+    <div class="mode-hearts">❤️ ❤️ ❤️</div>
   </div>
 
-  <div class="mode-card legend" onclick="startGame('legend')">
+  <div class="mode-card legend-mode"
+       onclick="startGame('legend')">
     <div class="mode-icon">🏆</div>
     <h3>المستوى الأسطوري</h3>
-    <p>اختبر معلوماتك مع نجوم كبار</p>
-    <span>❤️ ❤️</span>
-  </div>
-
-  <button class="secondary-btn" onclick="showScreen('homeScreen')">
-    رجوع
-  </button>
-</section>
-<style>
-.home-card {
-  background: linear-gradient(145deg, #102943, #0a1b30);
-  border: 1px solid #29435e;
-  border-radius: 22px;
-  padding: 30px 20px;
-  text-align: center;
-  box-shadow: 0 15px 40px #0005;
-}
-
-.football-icon {
-  font-size: 75px;
-  margin-bottom: 15px;
-}
-
-.home-card h1 {
-  color: #f5c542;
-  font-size: 28px;
-  margin-bottom: 12px;
-  direction: ltr;
-}
-
-.home-card p {
-  color: #b8c8d9;
-  line-height: 1.8;
-  margin-bottom: 25px;
-}
-
-.home-card button {
-  margin-top: 12px;
-}
-
-#modeScreen h2,
-#infoScreen h2,
-#gameScreen h2 {
-  color: #f5c542;
-  text-align: center;
-  margin-bottom: 12px;
-}
-
-.section-description {
-  color: #aabbd0;
-  text-align: center;
-  margin-bottom: 22px;
-}
-
-.mode-card {
-  padding: 20px;
-  margin-bottom: 15px;
-  border-radius: 18px;
-  background: #102943;
-  border: 1px solid #29435e;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.mode-card:active {
-  transform: scale(0.98);
-}
-
-.mode-card h3 {
-  margin: 8px 0;
-  color: #f5c542;
-}
-
-.mode-card p {
-  color: #c2cfdd;
-  line-height: 1.7;
-  font-size: 14px;
-}
-
-.mode-card span {
-  display: block;
-  margin-top: 12px;
-}
-
-.mode-icon {
-  font-size: 30px;
-}
-
-.easy {
-  border-right: 5px solid #35c979;
-}
-
-.hard {
-  border-right: 5px solid #42a5f5;
-}
-
-.legend {
-  border-right: 5px solid #f5c542;
-}
-
-#modeScreen > button,
-#infoScreen > button {
-  margin-top: 15px;
-}
-
-.info-card,
-.game-card {
-  background: #102943;
-  border: 1px solid #29435e;
-  border-radius: 18px;
-  padding: 22px;
-  margin-top: 20px;
-  text-align: center;
-}
-
-.info-card p {
-  color: #c2cfdd;
-  line-height: 2;
-}
-
-.player-image {
-  width: 100%;
-  max-width: 280px;
-  height: 280px;
-  object-fit: contain;
-  background: #08182a;
-  border-radius: 18px;
-  margin: 15px auto;
-  display: block;
-}
-
-.game-question {
-  color: white;
-  font-size: 19px;
-  margin: 18px 0;
-}
-
-.answer-input {
-  width: 100%;
-  padding: 15px;
-  border-radius: 12px;
-  border: 1px solid #45617e;
-  background: #07182a;
-  color: white;
-  font-size: 17px;
-  margin: 12px 0;
-  text-align: center;
-}
-
-.game-status {
-  display: flex;
-  justify-content: space-between;
-  color: #f5c542;
-  margin-bottom: 15px;
-  font-weight: bold;
-}
-
-.feedback {
-  min-height: 30px;
-  margin: 12px 0;
-  font-weight: bold;
-}
-</style>
-
-<!-- شاشة حول اللعبة -->
-<section id="infoScreen" class="screen">
-  <h2>حول اللعبة</h2>
-
-  <div class="info-card">
-    <div class="football-icon">⚽</div>
-    <p>
-      FOOTBALL QUIZ هي لعبة لاختبار معلوماتك
-      حول أشهر لاعبي كرة القدم.
-    </p>
-    <p>
-      أجب عن الأسئلة واجمع النقاط
-      وحاول إكمال التحديات!
-    </p>
+    <p>تحدي الأساطير والنجوم الكبار</p>
+    <div class="mode-players">
+      فودين • أوباميانغ • دي بروين • كروس • ماك أليستر
+    </div>
+    <div class="mode-hearts">❤️ ❤️</div>
   </div>
 
   <button class="secondary-btn"
           onclick="showScreen('homeScreen')">
-    رجوع
+    العودة للرئيسية
   </button>
+
 </section>
+
+<style>
+.mode-description {
+  text-align: center;
+  color: #a9bfd8;
+  margin-bottom: 22px;
+  line-height: 1.8;
+}
+
+.mode-card {
+  background: linear-gradient(145deg, #102b4b, #06152a);
+  border: 1px solid #2874bd;
+  border-radius: 20px;
+  padding: 20px 14px;
+  margin-bottom: 15px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 0 18px #087eff18;
+  transition: .25s;
+}
+
+.mode-card:active {
+  transform: scale(.98);
+}
+
+.mode-icon {
+  font-size: 35px;
+  margin-bottom: 8px;
+}
+
+.mode-card h3 {
+  color: #ffc928;
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.mode-card p {
+  color: #d2e5fa;
+  margin-bottom: 10px;
+}
+
+.mode-players {
+  color: #a9bfd8;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.mode-hearts {
+  margin-top: 12px;
+  font-size: 19px;
+}
+
+.easy-mode {
+  border-color: #00e78a;
+}
+
+.hard-mode {
+  border-color: #168bff;
+}
+
+.legend-mode {
+  border-color: #ffc928;
+}
+</style>
 
 <!-- شاشة اللعب -->
 <section id="gameScreen" class="screen">
-  <h2 id="levelTitle">التحدي</h2>
 
-  <div class="game-card">
-    <div class="game-status">
-      <span id="playerProgress">اللاعب 1 / 5</span>
-      <span id="scoreDisplay">النقاط: 0</span>
-    </div>
+  <h2 id="levelTitle" class="section-title">
+    المستوى السهل
+  </h2>
 
-    <div id="heartsDisplay">❤️ ❤️ ❤️</div>
+  <div class="game-status">
+    <span id="playerProgress">اللاعب 1 / 5</span>
+    <span id="scoreDisplay">النقاط: 0</span>
+  </div>
+
+  <div class="hearts-box" id="heartsDisplay">
+    ❤️ ❤️ ❤️
+  </div>
+
+  <div class="player-frame">
 
     <img
       id="playerImage"
-      class="player-image"
       src=""
       alt="صورة اللاعب"
     >
 
-    <div id="questionText" class="game-question">
-      السؤال سيظهر هنا
+    <div id="imagePlaceholder" class="image-placeholder">
+      استعد للتحدي ⚽
     </div>
 
+    <div id="revealStage" class="reveal-stage">
+      المرحلة الأولى
+    </div>
+
+  </div>
+
+  <div class="question-box">
+    <div class="question-number" id="questionNumber">
+      السؤال 1
+    </div>
+
+    <h3 id="questionText">
+      ما هي جنسية هذا اللاعب؟
+    </h3>
+  </div>
+
+  <div id="choicesContainer" class="choices-grid">
+
+    <button class="choice-btn">الاختيار الأول</button>
+    <button class="choice-btn">الاختيار الثاني</button>
+    <button class="choice-btn">الاختيار الثالث</button>
+    <button class="choice-btn">الاختيار الرابع</button>
+
+  </div>
+
+  <div id="nameAnswerBox" class="name-answer-box"
+       style="display:none">
+
     <input
-      id="answerInput"
-      class="answer-input"
+      id="nameInput"
       type="text"
-      placeholder="اكتب إجابتك هنا"
+      placeholder="اكتب الاسم أو اللقب أو الاسم الكامل"
       autocomplete="off"
     >
 
-    <div id="feedback" class="feedback"></div>
-
-    <button id="answerButton" class="main-btn"
-            onclick="submitAnswer()">
-      تأكيد الإجابة
+    <button class="main-btn" onclick="submitNameAnswer()">
+      تأكيد الاسم
     </button>
+
   </div>
+
+  <div id="feedback" class="feedback"></div>
 
   <button class="secondary-btn"
           onclick="showScreen('modeScreen')">
-    العودة للمستويات
+    الخروج من التحدي
   </button>
-</section>
-<!-- شاشة النتيجة النهائية -->
-<section id="resultScreen" class="screen">
 
-  <div class="result-card">
-
-    <div class="result-trophy">🏆</div>
-
-    <h2>انتهى التحدي!</h2>
-
-    <p class="result-message" id="resultMessage">
-      أحسنت! لقد أكملت التحدي.
-    </p>
-
-    <div class="final-score">
-      <span>مجموع نقاطك</span>
-      <strong id="finalScore">0</strong>
-      <small>من 25 نقطة</small>
-    </div>
-
-    <div class="result-details">
-      <div>
-        <span>الإجابات الصحيحة</span>
-        <strong id="correctAnswers">0</strong>
-      </div>
-
-      <div>
-        <span>الإجابات الخاطئة</span>
-        <strong id="wrongAnswers">0</strong>
-      </div>
-    </div>
-
-    <button class="main-btn" onclick="restartGame()">
-      إعادة اللعب
-    </button>
-
-    <button class="secondary-btn"
-            onclick="showScreen('modeScreen')">
-      اختيار مستوى آخر
-    </button>
-
-    <button class="secondary-btn"
-            onclick="showScreen('homeScreen')">
-      القائمة الرئيسية
-    </button>
-
-  </div>
 </section>
 
 <style>
-.result-card {
-  background: linear-gradient(145deg, #102943, #07182a);
-  border: 1px solid #405b78;
-  border-radius: 22px;
-  padding: 25px 18px;
-  text-align: center;
-  box-shadow: 0 15px 40px #0005;
+.game-status {
+  display: flex;
+  justify-content: space-between;
+  color: #42c5ff;
+  font-weight: bold;
+  margin-bottom: 14px;
 }
 
-.result-trophy {
-  font-size: 75px;
+.hearts-box {
+  text-align: center;
+  color: #ff4568;
+  font-size: 24px;
   margin-bottom: 15px;
 }
 
-.result-card h2 {
-  color: #f5c542;
-  font-size: 27px;
-  margin-bottom: 12px;
+.player-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 340px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #06152a;
+  border: 2px solid #168bff;
+  box-shadow: 0 0 25px #087eff44;
 }
 
-.result-message {
-  color: #c2cfdd;
-  margin-bottom: 25px;
-  line-height: 1.8;
+.player-frame img {
+  width: 100%;
+  height: 100%;
+  display: none;
+  object-fit: cover;
 }
 
-.final-score {
-  background: #07182a;
-  border: 1px solid #f5c542;
-  border-radius: 18px;
-  padding: 20px;
-  margin-bottom: 20px;
-}
-
-.final-score span,
-.final-score small {
-  display: block;
-  color: #aabbd0;
-}
-
-.final-score strong {
-  display: block;
-  color: #f5c542;
-  font-size: 55px;
-  margin: 10px 0;
-}
-
-.result-details {
+.image-placeholder {
+  width: 100%;
+  height: 100%;
   display: flex;
-  gap: 12px;
-  margin-bottom: 22px;
-}
-
-.result-details div {
-  flex: 1;
-  background: #172b43;
-  padding: 15px 8px;
-  border-radius: 12px;
-}
-
-.result-details span {
-  display: block;
-  color: #aabbd0;
-  font-size: 12px;
-  margin-bottom: 8px;
-}
-
-.result-details strong {
-  color: #fff;
+  align-items: center;
+  justify-content: center;
+  color: #42c5ff;
   font-size: 24px;
+  background: radial-gradient(circle, #123d6a, #020817);
 }
 
-.result-card button {
-  margin-top: 12px;
+.reveal-stage {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px;
+  text-align: center;
+  color: white;
+  background: #020817bb;
+}
+
+.question-box {
+  text-align: center;
+  margin: 20px 0;
+  padding: 18px;
+  border-radius: 16px;
+  background: #091c35;
+  border: 1px solid #23578a;
+}
+
+.question-number {
+  color: #ffc928;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.question-box h3 {
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.choices-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+.choice-btn {
+  min-height: 65px;
+  padding: 12px 7px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #102b4b, #07172b);
+  border: 1px solid #168bff;
+  color: white;
+  font-weight: bold;
+}
+
+.choice-btn:disabled {
+  opacity: .6;
+}
+
+.name-answer-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.name-answer-box input {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  background: #06152a;
+  color: white;
+  border: 1px solid #168bff;
+  text-align: center;
+}
+
+.feedback {
+  text-align: center;
+  min-height: 35px;
+  margin-top: 15px;
+  font-weight: bold;
+  line-height: 1.7;
 }
 </style>
-<script>
 
 // =====================================
-// FOOTBALL QUIZ
-// قاعدة بيانات اللاعبين
+// FOOTBALL QUIZ - PLAYERS DATABASE
 // =====================================
 
 const playersDatabase = {
@@ -525,56 +561,41 @@ const playersDatabase = {
     {
       name: "Cristiano Ronaldo",
       aliases: ["Cristiano", "Ronaldo", "كريستيانو", "رونالدو", "كريستيانو رونالدو"],
-      nationality: "Portugal",
-      nationalityAliases: ["Portugal", "Portuguese", "البرتغال", "برتغالي"],
-      club: "Al Nassr",
-      clubAliases: ["Al Nassr", "النصر"],
-      position: "Forward",
-      positionAliases: ["Forward", "Striker", "مهاجم"],
+      nationality: "البرتغال",
+      club: "النصر",
+      position: "مهاجم",
       image: "images/ronaldo.jpg"
     },
     {
       name: "Lionel Messi",
       aliases: ["Messi", "Leo", "ميسي", "ليونيل ميسي"],
-      nationality: "Argentina",
-      nationalityAliases: ["Argentina", "Argentinian", "الأرجنتين", "أرجنتيني"],
-      club: "Inter Miami",
-      clubAliases: ["Inter Miami", "إنتر ميامي"],
-      position: "Forward",
-      positionAliases: ["Forward", "مهاجم"],
+      nationality: "الأرجنتين",
+      club: "إنتر ميامي",
+      position: "مهاجم",
       image: "images/messi.jpg"
     },
     {
       name: "Kylian Mbappe",
       aliases: ["Mbappe", "مبابي", "كيليان مبابي"],
-      nationality: "France",
-      nationalityAliases: ["France", "French", "فرنسا", "فرنسي"],
-      club: "Real Madrid",
-      clubAliases: ["Real Madrid", "ريال مدريد"],
-      position: "Forward",
-      positionAliases: ["Forward", "مهاجم"],
+      nationality: "فرنسا",
+      club: "ريال مدريد",
+      position: "مهاجم",
       image: "images/mbappe.jpg"
     },
     {
       name: "Neymar",
       aliases: ["Neymar Jr", "نيمار", "نيمار جونيور"],
-      nationality: "Brazil",
-      nationalityAliases: ["Brazil", "Brazilian", "البرازيل", "برازيلي"],
-      club: "Santos",
-      clubAliases: ["Santos", "سانتوس"],
-      position: "Forward",
-      positionAliases: ["Forward", "مهاجم"],
+      nationality: "البرازيل",
+      club: "سانتوس",
+      position: "مهاجم",
       image: "images/neymar.jpg"
     },
     {
       name: "Lamine Yamal",
       aliases: ["Yamal", "لامين", "يامال", "لامين يامال"],
-      nationality: "Spain",
-      nationalityAliases: ["Spain", "Spanish", "إسبانيا", "إسباني"],
-      club: "Barcelona",
-      clubAliases: ["Barcelona", "برشلونة"],
-      position: "Forward",
-      positionAliases: ["Forward", "مهاجم"],
+      nationality: "إسبانيا",
+      club: "برشلونة",
+      position: "جناح",
       image: "images/yamal.jpg"
     }
   ],
@@ -583,56 +604,41 @@ const playersDatabase = {
     {
       name: "Luka Modric",
       aliases: ["Modric", "مودريتش", "لوكا مودريتش"],
-      nationality: "Croatia",
-      nationalityAliases: ["Croatia", "Croatian", "كرواتيا", "كرواتي"],
-      club: "AC Milan",
-      clubAliases: ["AC Milan", "ميلان"],
-      position: "Midfielder",
-      positionAliases: ["Midfielder", "وسط ميدان", "وسط"],
+      nationality: "كرواتيا",
+      club: "ميلان",
+      position: "وسط ميدان",
       image: "images/modric.jpg"
     },
     {
       name: "Antoine Griezmann",
-      aliases: ["Griezmann", "غريزمان", "غريزمان"],
-      nationality: "France",
-      nationalityAliases: ["France", "French", "فرنسا", "فرنسي"],
-      club: "Atletico Madrid",
-      clubAliases: ["Atletico Madrid", "أتلتيكو مدريد"],
-      position: "Forward",
-      positionAliases: ["Forward", "مهاجم"],
+      aliases: ["Griezmann", "غريزمان"],
+      nationality: "فرنسا",
+      club: "أتلتيكو مدريد",
+      position: "مهاجم",
       image: "images/griezmann.jpg"
     },
     {
       name: "Rodri",
-      aliases: ["Rodri", "رودري"],
-      nationality: "Spain",
-      nationalityAliases: ["Spain", "Spanish", "إسبانيا", "إسباني"],
-      club: "Manchester City",
-      clubAliases: ["Manchester City", "مانشستر سيتي"],
-      position: "Midfielder",
-      positionAliases: ["Midfielder", "وسط ميدان", "وسط"],
+      aliases: ["رودري"],
+      nationality: "إسبانيا",
+      club: "مانشستر سيتي",
+      position: "وسط ميدان",
       image: "images/rodri.jpg"
     },
     {
       name: "Bernardo Silva",
       aliases: ["Bernardo", "برناردو", "برناردو سيلفا"],
-      nationality: "Portugal",
-      nationalityAliases: ["Portugal", "Portuguese", "البرتغال", "برتغالي"],
-      club: "Manchester City",
-      clubAliases: ["Manchester City", "مانشستر سيتي"],
-      position: "Midfielder",
-      positionAliases: ["Midfielder", "وسط ميدان", "وسط"],
+      nationality: "البرتغال",
+      club: "مانشستر سيتي",
+      position: "وسط ميدان",
       image: "images/bernardo.jpg"
     },
     {
       name: "Lautaro Martinez",
       aliases: ["Lautaro", "Martinez", "لاوتارو", "مارتينيز"],
-      nationality: "Argentina",
-      nationalityAliases: ["Argentina", "Argentinian", "الأرجنتين", "أرجنتيني"],
-      club: "Inter Milan",
-      clubAliases: ["Inter Milan", "إنتر ميلان"],
-      position: "Forward",
-      positionAliases: ["Forward", "مهاجم"],
+      nationality: "الأرجنتين",
+      club: "إنتر ميلان",
+      position: "مهاجم",
       image: "images/lautaro.jpg"
     }
   ],
@@ -641,572 +647,409 @@ const playersDatabase = {
     {
       name: "Phil Foden",
       aliases: ["Foden", "فودين", "فيل فودين"],
-      nationality: "England",
-      nationalityAliases: ["England", "English", "إنجلترا", "إنجليزي"],
-      club: "Manchester City",
-      clubAliases: ["Manchester City", "مانشستر سيتي"],
-      position: "Midfielder",
-      positionAliases: ["Midfielder", "وسط ميدان", "وسط"],
+      nationality: "إنجلترا",
+      club: "مانشستر سيتي",
+      position: "وسط هجومي",
       image: "images/foden.jpg"
     },
     {
       name: "Pierre-Emerick Aubameyang",
       aliases: ["Aubameyang", "Auba", "أوباميانغ"],
-      nationality: "Gabon",
-      nationalityAliases: ["Gabon", "Gabonese", "الغابون", "غابوني"],
-      club: "Marseille",
-      clubAliases: ["Marseille", "مارسيليا"],
-      position: "Forward",
-      positionAliases: ["Forward", "مهاجم"],
+      nationality: "الغابون",
+      club: "مارسيليا",
+      position: "مهاجم",
       image: "images/aubameyang.jpg"
     },
     {
       name: "Kevin De Bruyne",
       aliases: ["De Bruyne", "KDB", "دي بروين", "كيفين دي بروين"],
-      nationality: "Belgium",
-      nationalityAliases: ["Belgium", "Belgian", "بلجيكا", "بلجيكي"],
-      club: "Napoli",
-      clubAliases: ["Napoli", "نابولي"],
-      position: "Midfielder",
-      positionAliases: ["Midfielder", "وسط ميدان", "وسط"],
+      nationality: "بلجيكا",
+      club: "نابولي",
+      position: "وسط ميدان",
       image: "images/debruyne.jpg"
     },
     {
       name: "Toni Kroos",
       aliases: ["Kroos", "توني كروس", "كروس"],
-      nationality: "Germany",
-      nationalityAliases: ["Germany", "German", "ألمانيا", "ألماني"],
-      club: "Retired",
-      clubAliases: ["Retired", "معتزل"],
-      position: "Midfielder",
-      positionAliases: ["Midfielder", "وسط ميدان", "وسط"],
+      nationality: "ألمانيا",
+      club: "معتزل",
+      position: "وسط ميدان",
       image: "images/kroos.jpg"
     },
     {
       name: "Alexis Mac Allister",
       aliases: ["Mac Allister", "Macallister", "ماك أليستر", "أليكسيس"],
-      nationality: "Argentina",
-      nationalityAliases: ["Argentina", "Argentinian", "الأرجنتين", "أرجنتيني"],
-      club: "Liverpool",
-      clubAliases: ["Liverpool", "ليفربول"],
-      position: "Midfielder",
-      positionAliases: ["Midfielder", "وسط ميدان", "وسط"],
+      nationality: "الأرجنتين",
+      club: "ليفربول",
+      position: "وسط ميدان",
       image: "images/macallister.jpg"
     }
   ]
 
 };
 
-</script>
-<script>
-
+// أسئلة اللعبة
+const questions = [
+  { key: "nationality", label: "ما جنسية هذا اللاعب؟", points: 1 },
+  { key: "club", label: "ما نادي هذا اللاعب؟", points: 1 },
+  { key: "position", label: "ما مركز هذا اللاعب؟", points: 1 },
+  { key: "name", label: "اكتب اسم اللاعب أو لقبه", points: 2 }
+];
+</div>
+</div>
+  
 // =====================================
-// نظام تشغيل اللعبة والتنقل
+// PART 6 - GAME STATE & LEVEL SELECTION
 // =====================================
 
-let currentMode = "";
+let currentLevel = "easy";
 let currentPlayers = [];
 let currentPlayerIndex = 0;
+let currentPlayer = null;
+
 let currentQuestionIndex = 0;
-
 let score = 0;
-let correctCount = 0;
-let wrongCount = 0;
 let hearts = 3;
+let answered = false;
 
-const questions = [
-  {
-    key: "nationality",
-    label: "ما هي جنسية هذا اللاعب؟",
-    points: 1
-  },
-  {
-    key: "club",
-    label: "ما هو نادي هذا اللاعب؟",
-    points: 1
-  },
-  {
-    key: "position",
-    label: "ما هو مركز هذا اللاعب؟",
-    points: 1
-  },
-  {
-    key: "name",
-    label: "اكتب اسم هذا اللاعب",
-    points: 2
-  }
-];
+const heartsByLevel = {
+  easy: 3,
+  hard: 3,
+  legend: 2
+};
 
-// التنقل بين الشاشات
 function showScreen(screenId) {
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
   });
 
   const target = document.getElementById(screenId);
-
-  if (target) {
-    target.classList.add("active");
-  }
+  if (target) target.classList.add("active");
 }
 
 function showModes() {
   showScreen("modeScreen");
 }
 
-function showInfo() {
-  showScreen("infoScreen");
-}
-
-// بداية مستوى جديد
-function startGame(mode) {
-  if (!playersDatabase[mode]) {
-    alert("هذا المستوى غير موجود!");
+function startGame(level) {
+  if (!playersDatabase[level]) {
+    alert("المستوى غير موجود!");
     return;
   }
 
-  currentMode = mode;
-  currentPlayers = [...playersDatabase[mode]];
-
+  currentLevel = level;
+  currentPlayers = [...playersDatabase[level]];
   currentPlayerIndex = 0;
   currentQuestionIndex = 0;
-
   score = 0;
-  correctCount = 0;
-  wrongCount = 0;
+  hearts = heartsByLevel[level];
+  currentPlayer = currentPlayers[currentPlayerIndex];
+  answered = false;
 
-  hearts = mode === "legend" ? 2 : 3;
-
-  const titles = {
+  const levelNames = {
     easy: "المستوى السهل",
     hard: "المستوى الصعب",
     legend: "المستوى الأسطوري"
   };
 
   document.getElementById("levelTitle").textContent =
-    titles[mode];
+    levelNames[level];
 
+  updateGameStatus();
   showScreen("gameScreen");
-  renderQuestion();
+  loadCurrentPlayer();
 }
 
-// عرض السؤال الحالي
-function renderQuestion() {
-  if (currentPlayerIndex >= currentPlayers.length) {
-    finishGame();
-    return;
-  }
-
-  const player = currentPlayers[currentPlayerIndex];
-  const question = questions[currentQuestionIndex];
+function updateGameStatus() {
+  document.getElementById("scoreDisplay").textContent =
+    "النقاط: " + score;
 
   document.getElementById("playerProgress").textContent =
     "اللاعب " + (currentPlayerIndex + 1) +
     " / " + currentPlayers.length;
 
-  document.getElementById("scoreDisplay").textContent =
-    "النقاط: " + score;
-
   document.getElementById("heartsDisplay").textContent =
-    "❤️".repeat(hearts) || "💔";
+    "❤️ ".repeat(hearts);
+}
 
-  document.getElementById("playerImage").src =
-    player.image;
+function loadCurrentPlayer() {
+  if (!currentPlayer) return;
+
+  const playerImage = document.getElementById("playerImage");
+
+  playerImage.src = currentPlayer.image;
+  playerImage.alt = "صورة اللاعب";
+
+  document.getElementById("imagePlaceholder").style.display = "none";
+
+  currentQuestionIndex = 0;
+  answered = false;
+
+  updateGameStatus();
+  renderQuestion();
+}
+<script>
+  
+// =====================================
+// PART 7 - QUESTIONS & ANSWERS
+// =====================================
+
+function renderQuestion() {
+  if (!currentPlayer) return;
+
+  const question = questions[currentQuestionIndex];
+
+  document.getElementById("questionNumber").textContent =
+    "السؤال " + (currentQuestionIndex + 1) + " / 4";
 
   document.getElementById("questionText").textContent =
     question.label;
 
-  document.getElementById("answerInput").value = "";
-
   document.getElementById("feedback").textContent = "";
 
-  document.getElementById("answerInput").focus();
+  const choices = document.getElementById("choicesContainer");
+  const nameBox = document.getElementById("nameAnswerBox");
 
-  document.getElementById("answerButton").disabled = false;
-}
+  answered = false;
 
-// إنهاء المستوى وعرض النتيجة
-function finishGame() {
-  document.getElementById("finalScore").textContent =
-    score;
-
-  document.getElementById("correctAnswers").textContent =
-    correctCount;
-
-  document.getElementById("wrongAnswers").textContent =
-    wrongCount;
-
-  const message =
-    score >= 20 ? "رائع! أنت بطل كرة القدم! 🏆" :
-    score >= 12 ? "أحسنت! لديك معلومات جيدة! ⚽" :
-    "واصل التدريب وحاول مرة أخرى! 💪";
-
-  document.getElementById("resultMessage").textContent =
-    message;
-
-  showScreen("resultScreen");
-}
-
-// إعادة اللعب
-function restartGame() {
-  startGame(currentMode);
-}
-
-</script>
-<script>
-
-// =====================================
-// نظام التحقق من الإجابات
-// =====================================
-
-// تنظيف الإجابة
-function normalizeAnswer(value) {
-  return String(value || "")
-    .toLowerCase()
-    .trim()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[أإآ]/g, "ا")
-    .replace(/ى/g, "ي")
-    .replace(/ة/g, "ه")
-    .replace(/[^a-z0-9\u0600-\u06FF]/g, "");
-}
-
-// حساب الاختلاف بين كلمتين
-function editDistance(a, b) {
-  const matrix = [];
-
-  for (let i = 0; i <= a.length; i++) {
-    matrix[i] = [i];
-  }
-
-  for (let j = 0; j <= b.length; j++) {
-    matrix[0][j] = j;
-  }
-
-  for (let i = 1; i <= a.length; i++) {
-    for (let j = 1; j <= b.length; j++) {
-      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-
-      matrix[i][j] = Math.min(
-        matrix[i - 1][j] + 1,
-        matrix[i][j - 1] + 1,
-        matrix[i - 1][j - 1] + cost
-      );
-    }
-  }
-
-  return matrix[a.length][b.length];
-}
-
-// التحقق من إجابة السؤال
-function checkAnswer(answer, player, questionKey) {
-  const input = normalizeAnswer(answer);
-
-  if (!input) return false;
-
-  let accepted = [];
-
-  if (questionKey === "name") {
-    accepted = [player.name, ...player.aliases];
-  }
-
-  if (questionKey === "nationality") {
-    accepted = [
-      player.nationality,
-      ...player.nationalityAliases
-    ];
-  }
-
-  if (questionKey === "club") {
-    accepted = [
-      player.club,
-      ...player.clubAliases
-    ];
-  }
-
-  if (questionKey === "position") {
-    accepted = [
-      player.position,
-      ...player.positionAliases
-    ];
-  }
-
-  const normalizedOptions = accepted.map(normalizeAnswer);
-
-  // المطابقة الكاملة
-  if (normalizedOptions.includes(input)) {
-    return true;
-  }
-
-  // التسامح مع خطأ إملائي بسيط في اسم اللاعب فقط
-  if (questionKey === "name" && input.length >= 5) {
-    return normalizedOptions.some(option => {
-      return option.length >= 5 &&
-        Math.abs(option.length - input.length) <= 1 &&
-        editDistance(input, option) <= 1;
-    });
-  }
-
-  return false;
-}
-
-// معالجة الإجابة
-function submitAnswer() {
-  const input = document.getElementById("answerInput");
-  const feedback = document.getElementById("feedback");
-  const button = document.getElementById("answerButton");
-
-  if (button.disabled) return;
-
-  const answer = input.value.trim();
-
-  if (!answer) {
-    feedback.textContent = "اكتب إجابتك أولاً!";
-    feedback.style.color = "#ffbd45";
+  if (question.key === "name") {
+    choices.style.display = "none";
+    nameBox.style.display = "block";
+    document.getElementById("nameInput").value = "";
     return;
   }
 
-  const player = currentPlayers[currentPlayerIndex];
-  const question = questions[currentQuestionIndex];
+  choices.style.display = "grid";
+  nameBox.style.display = "none";
+  choices.innerHTML = "";
 
-  const isCorrect = checkAnswer(
-    answer,
-    player,
-    question.key
-  );
+  const correctAnswer = currentPlayer[question.key];
 
-  button.disabled = true;
+  const allAnswers = currentPlayers
+    .map(player => player[question.key])
+    .filter((value, index, array) =>
+      value && array.indexOf(value) === index
+    );
 
-  if (isCorrect) {
-    score += question.points;
-    correctCount++;
+  const wrongAnswers = allAnswers
+    .filter(answer => answer !== correctAnswer);
 
-    feedback.textContent =
-      "إجابة صحيحة! +" + question.points + " نقطة 🎉";
+  const shuffledWrong = wrongAnswers.sort(() => Math.random() - 0.5);
 
-    feedback.style.color = "#35c979";
+  const options = [
+    correctAnswer,
+    ...shuffledWrong.slice(0, 3)
+  ].sort(() => Math.random() - 0.5);
 
+  options.forEach(option => {
+    const button = document.createElement("button");
+    button.className = "choice-btn";
+    button.textContent = option;
+
+    button.onclick = () => submitChoice(option);
+
+    choices.appendChild(button);
+  });
+}
+
+function submitChoice(answer) {
+  if (answered) return;
+
+  answered = true;
+
+  const correctAnswer = currentPlayer[
+    questions[currentQuestionIndex].key
+  ];
+
+  if (answer === correctAnswer) {
+    score += 1;
+    document.getElementById("feedback").textContent =
+      "إجابة صحيحة! أحسنت 🎉";
   } else {
-    wrongCount++;
-    hearts = Math.max(0, hearts - 1);
-
-    feedback.textContent =
-      "إجابة خاطئة! الإجابة الصحيحة: " +
-      getCorrectAnswer(player, question.key);
-
-    feedback.style.color = "#ff6b6b";
+    hearts--;
+    document.getElementById("feedback").textContent =
+      "إجابة خاطئة! حاول مرة أخرى ⚠️";
   }
 
-  document.getElementById("scoreDisplay").textContent =
-    "النقاط: " + score;
+  updateGameStatus();
 
-  document.getElementById("heartsDisplay").textContent =
-    "❤️".repeat(hearts) || "💔";
+  setTimeout(nextQuestion, 1200);
+}
 
-  setTimeout(() => {
-    if (hearts <= 0) {
-      finishGame();
+function normalizeAnswer(value) {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\u0600-\u06ff]/g, "");
+}
+
+function submitNameAnswer() {
+  if (answered) return;
+
+  const input = document.getElementById("nameInput");
+  const answer = normalizeAnswer(input.value);
+
+  const acceptedNames = [
+    currentPlayer.name,
+    ...currentPlayer.aliases
+  ].map(normalizeAnswer);
+
+  if (!answer) {
+    document.getElementById("feedback").textContent =
+      "اكتب اسم اللاعب أولاً!";
+    return;
+  }
+
+  answered = true;
+
+  if (acceptedNames.includes(answer)) {
+    score += 2;
+    document.getElementById("feedback").textContent =
+      "صحيح! برافو عليك 🏆";
+  } else {
+    hearts--;
+    document.getElementById("feedback").textContent =
+      "الاسم غير صحيح!";
+  }
+
+  updateGameStatus();
+
+  setTimeout(nextQuestion, 1200);
+}
+
+function nextQuestion() {
+  if (hearts <= 0) {
+    endGame(false);
+    return;
+  }
+
+  currentQuestionIndex++;
+
+  if (currentQuestionIndex >= questions.length) {
+    currentPlayerIndex++;
+
+    if (currentPlayerIndex >= currentPlayers.length) {
+      endGame(true);
       return;
     }
 
-    currentQuestionIndex++;
+    currentPlayer = currentPlayers[currentPlayerIndex];
+    loadCurrentPlayer();
+    return;
+  }
 
-    if (currentQuestionIndex >= questions.length) {
-      currentQuestionIndex = 0;
-      currentPlayerIndex++;
-    }
-
-    renderQuestion();
-
-  }, 1500);
+  renderQuestion();
 }
 
-// إظهار الإجابة الصحيحة
-function getCorrectAnswer(player, key) {
-  if (key === "name") return player.name;
-  if (key === "nationality") return player.nationality;
-  if (key === "club") return player.club;
-  if (key === "position") return player.position;
+function endGame(completed) {
+  const message = completed
+    ? "مبروك! أكملت المستوى 🎉"
+    : "انتهت القلوب! حاول مرة أخرى ❤️";
 
-  return "";
+  document.getElementById("questionText").textContent =
+    message;
+
+  document.getElementById("choicesContainer").style.display = "none";
+  document.getElementById("nameAnswerBox").style.display = "none";
+
+  document.getElementById("feedback").textContent =
+    "مجموع نقاطك: " + score;
 }
-
-// الإجابة بزر Enter
-document.getElementById("answerInput")
-  .addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-      submitAnswer();
-    }
-  });
-
-</script>
-<script>
 
 // =====================================
-// نظام تحميل صور اللاعبين
+// PART 8 - PROGRESSIVE FACE REVEAL
 // =====================================
 
-const playerImageElement =
-  document.getElementById("playerImage");
+// مراحل كشف الصورة من الأعلى إلى الأسفل
+let revealStage = 0;
 
-let imageLoadFailed = false;
+const revealStages = [
+  { percent: 15, label: "الشعر فقط" },
+  { percent: 35, label: "الشعر والجبهة" },
+  { percent: 65, label: "ظهور العينين" },
+  { percent: 100, label: "الوجه كاملاً" }
+];
 
-// إظهار حالة الصورة
-function showImageMessage(message) {
-  playerImageElement.removeAttribute("src");
-  playerImageElement.alt = message;
-  playerImageElement.style.display = "none";
+function updateReveal() {
+  const image = document.getElementById("playerImage");
+  const label = document.getElementById("revealStage");
 
-  let messageBox = document.getElementById("imageMessage");
+  const stage = revealStages[revealStage];
 
-  if (!messageBox) {
-    messageBox = document.createElement("div");
-    messageBox.id = "imageMessage";
+  image.style.clipPath =
+    `inset(0 0 ${100 - stage.percent}% 0)`;
 
-    messageBox.style.cssText = `
-      width: 100%;
-      max-width: 280px;
-      height: 280px;
-      margin: 15px auto;
-      border-radius: 18px;
-      background: #08182a;
-      border: 1px solid #29435e;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #f5c542;
-      font-size: 17px;
-      text-align: center;
-    `;
-
-    playerImageElement.insertAdjacentElement(
-      "afterend",
-      messageBox
-    );
-  }
-
-  messageBox.textContent = message;
-  messageBox.style.display = "flex";
+  label.textContent = stage.label;
 }
 
-// تحميل صورة اللاعب
-function loadPlayerImage(player) {
-  const messageBox =
-    document.getElementById("imageMessage");
-
-  if (messageBox) {
-    messageBox.style.display = "none";
+function revealMore() {
+  if (revealStage < revealStages.length - 1) {
+    revealStage++;
+    updateReveal();
   }
-
-  imageLoadFailed = false;
-
-  playerImageElement.style.display = "block";
-  playerImageElement.alt = "صورة " + player.name;
-
-  playerImageElement.onload = function() {
-    imageLoadFailed = false;
-    playerImageElement.style.display = "block";
-
-    if (messageBox) {
-      messageBox.style.display = "none";
-    }
-  };
-
-  playerImageElement.onerror = function() {
-    imageLoadFailed = true;
-    showImageMessage("صورة اللاعب غير متوفرة");
-  };
-
-  playerImageElement.src = player.image;
 }
 
-// ربط تحميل الصورة بعرض السؤال
-const originalRenderQuestion = renderQuestion;
+// إعادة تحميل اللاعب مع بداية كشف جديد
+function loadCurrentPlayer() {
+  if (!currentPlayer) return;
 
-renderQuestion = function() {
-  originalRenderQuestion();
+  revealStage = 0;
 
-  if (currentPlayers[currentPlayerIndex]) {
-    loadPlayerImage(
-      currentPlayers[currentPlayerIndex]
-    );
+  const image = document.getElementById("playerImage");
+
+  image.src = currentPlayer.image;
+  image.alt = "صورة اللاعب";
+  image.style.display = "block";
+
+  document.getElementById("imagePlaceholder").style.display = "none";
+
+  currentQuestionIndex = 0;
+  answered = false;
+
+  updateReveal();
+  updateGameStatus();
+  renderQuestion();
+}
+
+// كشف مرحلة إضافية عند الإجابة الخاطئة
+const originalSubmitChoice = submitChoice;
+
+submitChoice = function(answer) {
+  if (answered) return;
+
+  const correctAnswer = currentPlayer[
+    questions[currentQuestionIndex].key
+  ];
+
+  if (answer !== correctAnswer) {
+    revealMore();
   }
+
+  originalSubmitChoice(answer);
 };
 
-</script>
-<style>
+const originalSubmitNameAnswer = submitNameAnswer;
 
-/* تحسين العرض على الهاتف */
+submitNameAnswer = function() {
+  if (answered) return;
 
-button {
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-}
+  const answer = normalizeAnswer(
+    document.getElementById("nameInput").value
+  );
 
-.mode-card {
-  position: relative;
-  overflow: hidden;
-}
+  const acceptedNames = [
+    currentPlayer.name,
+    ...currentPlayer.aliases
+  ].map(normalizeAnswer);
 
-.mode-card:hover {
-  border-color: #f5c542;
-  transform: translateY(-3px);
-}
-
-.main-btn:hover {
-  filter: brightness(1.12);
-  box-shadow: 0 5px 20px #f5c54233;
-}
-
-.secondary-btn:hover {
-  background: #203c59;
-}
-
-.answer-input:focus {
-  outline: none;
-  border-color: #f5c542;
-  box-shadow: 0 0 0 3px #f5c54222;
-}
-
-#answerButton:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.player-image {
-  transition: opacity 0.4s ease;
-}
-
-.feedback {
-  transition: color 0.3s ease;
-}
-
-@media (max-width: 480px) {
-  .result-details {
-    gap: 8px;
+  if (answer && !acceptedNames.includes(answer)) {
+    revealMore();
   }
 
-  .result-details div {
-    padding: 12px 5px;
-  }
+  originalSubmitNameAnswer();
+};
 
-  .result-details span {
-    font-size: 11px;
-  }
-
-  .game-question {
-    font-size: 17px;
-  }
-
-  .player-image {
-    height: 240px;
-  }
-}
-
-</style>
-</div>
-</div>
-
-</body>
-</html>
+// =====================================
+// END OF FOOTBALL QUIZ
+// =====================================
