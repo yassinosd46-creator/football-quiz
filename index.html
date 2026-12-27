@@ -2707,4 +2707,280 @@ startGreenPointsSystem();
 });
 
 </script>  </body>  
-</html>  
+</html>
+
+// ==========================================
+// PART 1 - LEVELS, STAGES & 75 PLAYERS
+// ==========================================
+
+const FOOTBALL_LEVELS = {
+  EASY: { hearts: 3, stages: 5 },
+  HARD: { hearts: 3, stages: 5 },
+  LEGEND: { hearts: 2, stages: 5 }
+};
+
+const FOOTBALL_PLAYERS = {
+  EASY: [
+    ["Cristiano Ronaldo", "Lionel Messi", "Kylian Mbappe", "Neymar", "Lamine Yamal"],
+    ["Erling Haaland", "Mohamed Salah", "Vinicius Junior", "Jude Bellingham", "Harry Kane"],
+    ["Robert Lewandowski", "Karim Benzema", "Sadio Mane", "Son Heung-min", "Kevin De Bruyne"],
+    ["Antoine Griezmann", "Pedri", "Gavi", "Phil Foden", "Bukayo Saka"],
+    ["Riyad Mahrez", "Achraf Hakimi", "Luka Modric", "Bruno Fernandes", "Marcus Rashford"]
+  ],
+
+  HARD: [
+    ["Luka Modric", "Antoine Griezmann", "Rodri", "Bernardo Silva", "Lautaro Martinez"],
+    ["Declan Rice", "Federico Valverde", "Martin Odegaard", "Joshua Kimmich", "Nicolas Barella"],
+    ["Virgil van Dijk", "Ruben Dias", "William Saliba", "Trent Alexander-Arnold", "Joao Cancelo"],
+    ["Jamal Musiala", "Florian Wirtz", "Cole Palmer", "Khvicha Kvaratskhelia", "Victor Osimhen"],
+    ["Alisson Becker", "Thibaut Courtois", "Ederson", "Jan Oblak", "Mike Maignan"]
+  ],
+
+  LEGEND: [
+    ["Phil Foden", "Pierre-Emerick Aubameyang", "Kevin De Bruyne", "Toni Kroos", "Alexis Mac Allister"],
+    ["Andres Iniesta", "Xavi Hernandez", "Zinedine Zidane", "Ronaldinho", "Kaka"],
+    ["Thierry Henry", "Didier Drogba", "Samuel Eto'o", "Wayne Rooney", "Francesco Totti"],
+    ["Andrea Pirlo", "Steven Gerrard", "Frank Lampard", "Paul Scholes", "Clarence Seedorf"],
+    ["Iker Casillas", "Gianluigi Buffon", "Paolo Maldini", "Carles Puyol", "Fabio Cannavaro"]
+  ]
+};
+
+// تقدم مستقل لكل حساب
+function getFootballProgress() {
+  const key = "footballProgress_" +
+    (localStorage.getItem("currentUser") || "guest");
+
+  let data = JSON.parse(localStorage.getItem(key) || "null");
+
+  if (!data) {
+    data = { EASY: 0, HARD: 0, LEGEND: 0 };
+    localStorage.setItem(key, JSON.stringify(data));
+  }
+
+  return data;
+}
+
+function saveFootballProgress(data) {
+  const key = "footballProgress_" +
+    (localStorage.getItem("currentUser") || "guest");
+
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
+function isFootballLevelUnlocked(level) {
+  const p = getFootballProgress();
+
+  if (level === "EASY") return true;
+  if (level === "HARD") return p.EASY >= 5;
+  if (level === "LEGEND") return p.HARD >= 5;
+
+  return false;
+}
+
+function isFootballStageUnlocked(level, stage) {
+  const p = getFootballProgress();
+
+  return isFootballLevelUnlocked(level) &&
+    stage >= 1 &&
+    stage <= Math.min(5, p[level] + 1);
+}
+
+function completeFootballStage(level, stage) {
+  const p = getFootballProgress();
+
+  if (!FOOTBALL_PLAYERS[level] || stage < 1 || stage > 5) return false;
+  if (stage > p[level] + 1) return false;
+
+  p[level] = Math.max(p[level], stage);
+  saveFootballProgress(p);
+
+  return true;
+}
+
+function getFootballStagePlayers(level, stage) {
+  if (!isFootballStageUnlocked(level, stage)) return [];
+  return FOOTBALL_PLAYERS[level]?.[stage - 1] || [];
+}
+
+function getFootballHearts(level) {
+  return FOOTBALL_LEVELS[level]?.hearts || 3;
+}
+
+function getFootballPoints() {
+  return {
+    nationality: 1,
+    club: 1,
+    position: 1,
+    name: 2,
+    total: 5
+  };
+}
+      
+// ==========================================
+// PART 2 - DAILY WHEEL
+// ==========================================
+
+function getWheelDate() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Tunis",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
+}
+
+function getWheelUser() {
+  return localStorage.getItem("currentUser") || "guest";
+}
+
+function getWheelKey() {
+  return "footballWheel_" + getWheelUser();
+}
+
+function getWheelData() {
+  const key = getWheelKey();
+  let data = JSON.parse(localStorage.getItem(key) || "null");
+
+  if (!data || data.date !== getWheelDate()) {
+    data = {
+      date: getWheelDate(),
+      played: false
+    };
+    localStorage.setItem(key, JSON.stringify(data));
+  }
+
+  return data;
+}
+
+function getFootballWallet() {
+  const key = "footballWallet_" + getWheelUser();
+
+  return JSON.parse(localStorage.getItem(key) ||
+    '{"green":0,"yellow":0}');
+}
+
+function saveFootballWallet(wallet) {
+  localStorage.setItem(
+    "footballWallet_" + getWheelUser(),
+    JSON.stringify(wallet)
+  );
+}
+
+function spinFootballWheel() {
+  const data = getWheelData();
+
+  if (data.played) {
+    return { success: false, message: "استعملت عجلة الحظ اليوم!" };
+  }
+
+  const prizes = [
+    { color: "green", points: 10 },
+    { color: "green", points: 6 },
+    { color: "green", points: 5 },
+    { color: "green", points: 2 },
+    { color: "green", points: 1 },
+    { color: "yellow", points: 10 },
+    { color: "yellow", points: 6 },
+    { color: "yellow", points: 5 },
+    { color: "yellow", points: 2 },
+    { color: "yellow", points: 1 }
+  ];
+
+  const prize = prizes[Math.floor(Math.random() * prizes.length)];
+
+  data.played = true;
+  localStorage.setItem(getWheelKey(), JSON.stringify(data));
+
+  const wallet = getFootballWallet();
+  wallet[prize.color] += prize.points;
+  saveFootballWallet(wallet);
+
+  return {
+    success: true,
+    color: prize.color,
+    points: prize.points,
+    wallet: wallet
+  };
+}
+      
+// ==========================================
+// PART 3 - DAILY LEAGUE LIMITS
+// ==========================================
+
+function getLeagueDate() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Tunis",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
+}
+
+function getLeagueUser() {
+  return localStorage.getItem("currentUser") || "guest";
+}
+
+function getDailyLeagueData() {
+  const key = "dailyLeagueData_" + getLeagueUser();
+
+  let data = JSON.parse(localStorage.getItem(key) || "null");
+
+  if (!data || data.date !== getLeagueDate()) {
+    data = {
+      date: getLeagueDate(),
+      attempts: 0,
+      used: []
+    };
+
+    localStorage.setItem(key, JSON.stringify(data));
+  }
+
+  return data;
+}
+
+function saveDailyLeagueData(data) {
+  localStorage.setItem(
+    "dailyLeagueData_" + getLeagueUser(),
+    JSON.stringify(data)
+  );
+}
+
+function canStartLeague() {
+  const data = getDailyLeagueData();
+
+  return data.attempts < 5 &&
+    leagueQuestions.length - data.used.length >= 10;
+}
+
+function getLeagueQuestionsForAttempt() {
+  const data = getDailyLeagueData();
+
+  if (data.attempts >= 5) {
+    return { success: false, message: "استكملت محاولات اليوم." };
+  }
+
+  const available = leagueQuestions
+    .map((q, index) => ({ q, index }))
+    .filter(item => !data.used.includes(item.index));
+
+  if (available.length < 10) {
+    return { success: false, message: "استكملت أسئلة اليوم." };
+  }
+
+  const selected = available
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 10);
+
+  data.attempts++;
+  data.used.push(...selected.map(item => item.index));
+
+  saveDailyLeagueData(data);
+
+  return {
+    success: true,
+    questions: selected.map(item => item.q),
+    attempt: data.attempts,
+    remainingAttempts: 5 - data.attempts
+  };
+}
+
