@@ -10,15 +10,6 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 
-:root{
-  --blue:#087eff;
-  --cyan:#42c5ff;
-  --gold:#ffc928;
-  --dark:#020817;
-  --panel:#0b203b;
-  --white:#fff;
-}
-
 body{
   min-height:100vh;
   background:#020817;
@@ -26,63 +17,50 @@ body{
   font-family:Arial,sans-serif;
 }
 
-button,input{font:inherit}
-button{cursor:pointer;border:0}
-
 .app{
   min-height:100vh;
-  padding:18px 12px 35px;
+  padding:18px 12px;
   background:
-    radial-gradient(ellipse at 50% 15%,#164b85 0%,transparent 45%),
-    linear-gradient(180deg,#020817,#061b35 55%,#020817);
-  overflow:hidden;
+    radial-gradient(ellipse at 50% 10%,#164b85,transparent 50%),
+    linear-gradient(180deg,#020817,#071b35,#020817);
 }
 
-.container{
-  width:100%;
-  max-width:650px;
-  margin:auto;
-}
+.container{max-width:650px;margin:auto}
 
-header{
-  text-align:center;
-  padding:12px 0 24px;
-}
+header{text-align:center;padding:15px 0 25px}
 
 .logo{
   font-size:clamp(30px,8vw,48px);
   font-weight:1000;
   direction:ltr;
-  color:white;
-  text-shadow:0 0 15px var(--blue),0 0 30px var(--blue);
+  text-shadow:0 0 20px #087eff;
 }
 
-.logo span{color:var(--gold)}
+.logo span{color:#ffc928}
 
 .tagline{
-  color:var(--cyan);
+  color:#42c5ff;
   font-size:11px;
   letter-spacing:4px;
   margin-top:7px;
-  direction:ltr;
 }
 
 .screen{display:none}
 .screen.active{display:block}
 
 .panel{
-  background:linear-gradient(145deg,#102d4d,#07172c);
-  border:1px solid #286096;
+  background:#0b203b;
+  border:1px solid #2876b8;
   border-radius:22px;
   padding:20px;
   box-shadow:0 10px 35px #0008;
 }
 
 .home-hero{
-  min-height:390px;
+  min-height:430px;
+  padding:25px 18px;
   border:2px solid #168bff;
   border-radius:25px;
-  padding:25px 18px;
   display:flex;
   flex-direction:column;
   justify-content:flex-end;
@@ -92,7 +70,7 @@ header{
   background:
     linear-gradient(180deg,#02081722,#020817ee),
     url("images/home-screen.png") center/cover no-repeat,
-    radial-gradient(ellipse at center,#14569a,#020817);
+    #10345b;
   box-shadow:0 0 28px #087eff55;
 }
 
@@ -100,15 +78,11 @@ header{
   font-size:clamp(32px,9vw,48px);
   font-weight:1000;
   direction:ltr;
-  text-shadow:0 0 18px #087eff;
 }
 
-.hero-title span{color:var(--gold)}
+.hero-title span{color:#ffc928}
 
-.hero-subtitle{
-  color:#c8eaff;
-  font-size:15px;
-}
+.hero-subtitle{color:#c8eaff;font-size:15px}
 
 .main-btn{
   width:100%;
@@ -118,7 +92,6 @@ header{
   font-weight:bold;
   background:linear-gradient(110deg,#0053c7,#087eff);
   border:1px solid #64c5ff;
-  box-shadow:0 0 18px #087eff66;
 }
 
 .secondary-btn{
@@ -133,7 +106,7 @@ header{
 
 .section-title{
   text-align:center;
-  color:var(--gold);
+  color:#ffc928;
   font-size:25px;
   margin-bottom:20px;
 }
@@ -148,8 +121,8 @@ header{
   background:linear-gradient(120deg,#12365b,#08182c);
   border:1px solid #2876b8;
   display:flex;
-  align-items:center;
   justify-content:space-between;
+  align-items:center;
 }
 
 .mode-card strong{font-size:20px}
@@ -159,7 +132,6 @@ header{
 .game-status{
   display:flex;
   justify-content:space-between;
-  gap:8px;
   margin-bottom:15px;
   color:#d7ecff;
   font-size:14px;
@@ -181,7 +153,6 @@ header{
   border:3px solid #168bff;
   border-radius:20px;
   background:#06172a;
-  box-shadow:0 0 25px #087eff66;
 }
 
 #playerImage{
@@ -209,7 +180,7 @@ header{
   padding:10px;
   text-align:center;
   background:#020817cc;
-  color:var(--gold);
+  color:#ffc928;
 }
 
 .question-box{
@@ -221,16 +192,8 @@ header{
   text-align:center;
 }
 
-.question-number{
-  color:var(--cyan);
-  font-size:13px;
-  margin-bottom:10px;
-}
-
-#questionText{
-  font-size:20px;
-  line-height:1.5;
-}
+.question-number{color:#42c5ff;margin-bottom:10px}
+#questionText{font-size:20px;line-height:1.5}
 
 .choices-grid{
   display:grid;
@@ -247,13 +210,7 @@ header{
   border:1px solid #3187c9;
 }
 
-.choice-btn:active,.main-btn:active{
-  transform:scale(.97);
-}
-
-.name-answer-box{
-  display:none;
-}
+.name-answer-box{display:none}
 
 #nameInput{
   width:100%;
@@ -264,26 +221,24 @@ header{
   background:#06172a;
   color:white;
   text-align:center;
-  outline:none;
 }
 
 .feedback{
   min-height:35px;
   margin-top:15px;
   text-align:center;
-  color:var(--gold);
+  color:#ffc928;
   font-weight:bold;
 }
 
 .result-score{
   font-size:32px;
-  color:var(--gold);
+  color:#ffc928;
   text-align:center;
   margin:20px 0;
 }
 
 @media(max-width:380px){
-  .app{padding:10px 8px}
   .player-frame{height:290px}
 }
 </style>
@@ -298,7 +253,6 @@ header{
   <div class="tagline">THE ULTIMATE FOOTBALL CHALLENGE</div>
 </header>
 
-<!-- الشاشة الرئيسية -->
 <section id="homeScreen" class="screen active">
   <div class="home-hero">
     <div class="hero-title">FOOTBALL <span>QUIZ</span></div>
@@ -307,7 +261,6 @@ header{
   </div>
 </section>
 
-<!-- اختيار المستوى -->
 <section id="modeScreen" class="screen">
   <div class="panel">
     <h2 class="section-title">اختر مستوى التحدي</h2>
@@ -331,10 +284,8 @@ header{
   </div>
 </section>
 
-<!-- شاشة اللعب -->
 <section id="gameScreen" class="screen">
   <div class="panel">
-
     <h2 id="levelTitle" class="section-title">المستوى السهل</h2>
 
     <div class="game-status">
@@ -363,13 +314,10 @@ header{
     </div>
 
     <div id="feedback" class="feedback"></div>
-
     <button class="secondary-btn" onclick="showModes()">الخروج من التحدي</button>
-
   </div>
 </section>
 
-<!-- شاشة النتيجة -->
 <section id="resultScreen" class="screen">
   <div class="panel">
     <h2 class="section-title">نهاية التحدي 🏆</h2>
@@ -380,15 +328,8 @@ header{
   </div>
 </section>
 
-</div>
-</div>
-
 <script>
-
-// ========================================
-// PART 2 - PLAYERS DATABASE & GAME ENGINE
-// ========================================
-
+  
 const playersDatabase = {
   easy: [
     {
@@ -520,7 +461,6 @@ const playersDatabase = {
   ]
 };
 
-// الأسئلة والنقاط
 const questions = [
   {key:"nationality",label:"ما جنسية هذا اللاعب؟",points:1},
   {key:"club",label:"ما نادي هذا اللاعب؟",points:1},
@@ -528,7 +468,6 @@ const questions = [
   {key:"name",label:"اكتب اسم اللاعب أو لقبه",points:2}
 ];
 
-// حالة اللعبة
 let currentLevel = "easy";
 let currentPlayers = [];
 let currentPlayerIndex = 0;
@@ -544,30 +483,24 @@ const heartsByLevel = {
   legend:2
 };
 
-// التنقل بين الشاشات
 function showScreen(screenId){
   document.querySelectorAll(".screen").forEach(screen=>{
     screen.classList.remove("active");
   });
 
-  const target = document.getElementById(screenId);
-  if(target) target.classList.add("active");
+  document.getElementById(screenId).classList.add("active");
 }
 
 function showModes(){
   showScreen("modeScreen");
 }
 
-// بداية المستوى
 function startGame(level){
-  if(!playersDatabase[level]) return;
-
   currentLevel = level;
   currentPlayers = [...playersDatabase[level]];
   currentPlayerIndex = 0;
   currentQuestionIndex = 0;
   currentPlayer = currentPlayers[0];
-
   score = 0;
   hearts = heartsByLevel[level];
   answered = false;
@@ -581,11 +514,9 @@ function startGame(level){
   document.getElementById("levelTitle").textContent = names[level];
 
   showScreen("gameScreen");
-  updateGameStatus();
   loadCurrentPlayer();
 }
 
-// تحديث النقاط والقلوب
 function updateGameStatus(){
   document.getElementById("scoreDisplay").textContent =
     "النقاط: " + score;
@@ -597,26 +528,22 @@ function updateGameStatus(){
     "❤️ ".repeat(hearts);
 }
 
-// تحميل اللاعب
 function loadCurrentPlayer(){
-  if(!currentPlayer) return;
-
   currentQuestionIndex = 0;
   answered = false;
 
   const image = document.getElementById("playerImage");
-
   image.src = currentPlayer.image;
   image.style.display = "block";
 
   document.getElementById("imagePlaceholder").style.display = "none";
 
+  revealStage = 0;
   updateReveal();
   updateGameStatus();
   renderQuestion();
 }
 
-// عرض السؤال
 function renderQuestion(){
   const question = questions[currentQuestionIndex];
 
@@ -646,20 +573,15 @@ function renderQuestion(){
 
   const correct = currentPlayer[question.key];
 
-  const otherAnswers = currentPlayers
+  const wrongAnswers = currentPlayers
     .map(player=>player[question.key])
     .filter((value,index,array)=>
       value && value !== correct && array.indexOf(value) === index
-    );
+    )
+    .sort(()=>Math.random()-0.5)
+    .slice(0,3);
 
-  const options = [
-    correct,
-    ...otherAnswers.sort(()=>Math.random()-0.5).slice(0,3)
-  ];
-
-  while(options.length < 4){
-    options.push("اختيار آخر");
-  }
+  const options = [correct,...wrongAnswers];
 
   options.sort(()=>Math.random()-0.5);
 
@@ -672,16 +594,14 @@ function renderQuestion(){
   });
 }
 
-// الإجابة على الاختيارات
 function submitChoice(answer){
   if(answered) return;
 
   answered = true;
 
   const question = questions[currentQuestionIndex];
-  const correct = answer === currentPlayer[question.key];
 
-  if(correct){
+  if(answer === currentPlayer[question.key]){
     score += question.points;
     document.getElementById("feedback").textContent =
       "إجابة صحيحة! أحسنت 🏆";
@@ -696,7 +616,6 @@ function submitChoice(answer){
   setTimeout(nextQuestion,1200);
 }
 
-// قبول الاسم أو اللقب
 function normalizeAnswer(value){
   return value.toLowerCase()
     .normalize("NFD")
@@ -739,7 +658,6 @@ function submitNameAnswer(){
   setTimeout(nextQuestion,1200);
 }
 
-// الانتقال للسؤال أو اللاعب التالي
 function nextQuestion(){
   if(hearts <= 0){
     endGame(false);
@@ -763,12 +681,11 @@ function nextQuestion(){
 
   renderQuestion();
 }
-
+  
 // ========================================
-// PART 3 - FACE REVEAL & GAME FINISH
+// PART 3 - FACE REVEAL & RESULTS
 // ========================================
 
-// مراحل كشف وجه اللاعب
 let revealStage = 0;
 
 const revealStages = [
@@ -778,7 +695,6 @@ const revealStages = [
   {height:100,label:"الوجه كاملاً"}
 ];
 
-// إعادة ضبط كشف الصورة
 function updateReveal(){
   const image = document.getElementById("playerImage");
   const label = document.getElementById("revealStage");
@@ -791,7 +707,6 @@ function updateReveal(){
   label.textContent = stage.label;
 }
 
-// كشف مرحلة جديدة بعد الإجابة الخاطئة
 function revealMore(){
   if(revealStage < revealStages.length-1){
     revealStage++;
@@ -799,7 +714,6 @@ function revealMore(){
   }
 }
 
-// إنهاء المستوى
 function endGame(completed){
   showScreen("resultScreen");
 
@@ -812,28 +726,11 @@ function endGame(completed){
     score + " نقطة";
 }
 
-// إعادة كشف الصورة من البداية عند تحميل لاعب جديد
-const originalLoadCurrentPlayer = loadCurrentPlayer;
-
-loadCurrentPlayer = function(){
-  revealStage = 0;
-
-  const image = document.getElementById("playerImage");
-  image.style.clipPath = "inset(0 0 85% 0)";
-
-  originalLoadCurrentPlayer();
-};
-
-// إظهار الصورة كاملة عند الوصول إلى آخر مرحلة
-function showFullPlayerImage(){
-  revealStage = 3;
-  updateReveal();
-}
-
 // ========================================
-// END OF FOOTBALL QUIZ
+// END OF GAME
 // ========================================
-
 </script>
 </body>
 </html>
+
+
