@@ -2741,4 +2741,546 @@ window.addEventListener("load", function() {
 
 </body>
 </html>
+/* NEW FEATURES - ADDITIONS ONLY */
+
+.stage-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.stage-card {
+    background: #173653;
+    border: 1px solid #47617c;
+    padding: 17px 8px;
+    border-radius: 13px;
+    text-align: center;
+}
+
+.stage-card.completed {
+    border: 2px solid #22c55e;
+    background: #064e3b;
+}
+
+.stage-card.locked {
+    opacity: .45;
+}
+
+.stage-card strong {
+    display: block;
+    color: #facc15;
+    margin-bottom: 7px;
+}
+
+.wheel-wrap {
+    text-align: center;
+    margin: 20px auto;
+}
+
+.wheel-pointer {
+    font-size: 35px;
+    color: #facc15;
+    margin-bottom: -5px;
+}
+
+.wheel {
+    width: 280px;
+    height: 280px;
+    max-width: 85vw;
+    max-height: 85vw;
+    border-radius: 50%;
+    margin: auto;
+    position: relative;
+    border: 9px solid #facc15;
+    background: conic-gradient(
+        #16a34a 0deg 36deg,
+        #eab308 36deg 72deg,
+        #16a34a 72deg 108deg,
+        #eab308 108deg 144deg,
+        #16a34a 144deg 180deg,
+        #eab308 180deg 216deg,
+        #16a34a 216deg 252deg,
+        #eab308 252deg 288deg,
+        #16a34a 288deg 324deg,
+        #eab308 324deg 360deg
+    );
+    transition: transform 4s cubic-bezier(.15,.75,.15,1);
+}
+
+.wheel-label {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    background: #071426;
+    border: 4px solid #facc15;
+    border-radius: 50%;
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    color: #facc15;
+}
+
+.wheel-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.wheel-legend div {
+    background: #102944;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.green-text {
+    color: #4ade80;
+}
+
+.yellow-text {
+    color: #facc15;
+}
+
+.wheel-result {
+    padding: 18px;
+    background: #102944;
+    border-radius: 15px;
+    text-align: center;
+    margin: 15px 0;
+    font-size: 20px;
+    font-weight: bold;
+}
+<!-- NEW STAGES SCREEN -->
+<section id="stageScreen" class="screen">
+
+    <h2 class="screen-title" id="stageTitle">
+        مراحل المستوى
+    </h2>
+
+    <p class="description">
+        أكمل اللاعبين الخمسة لفتح المرحلة التالية.
+    </p>
+
+    <div id="stageGrid" class="stage-grid"></div>
+
+    <button class="secondary-button" onclick="showModes()">
+        رجوع
+    </button>
+
+</section>
+
+<!-- NEW FORTUNE WHEEL SCREEN -->
+<section id="wheelScreen" class="screen">
+
+    <h2 class="screen-title">🎡 عجلة الحظ</h2>
+
+    <p class="description">
+        دورة واحدة فقط في اليوم لكل لاعب!
+    </p>
+
+    <div class="wheel-wrap">
+
+        <div class="wheel-pointer">▼</div>
+
+        <div class="wheel" id="fortuneWheel">
+            <div class="wheel-label">🎡</div>
+        </div>
+
+    </div>
+
+    <div class="wheel-legend">
+
+        <div class="green-text">🟢 10 نقاط خضراء</div>
+        <div class="green-text">🟢 6 نقاط خضراء</div>
+        <div class="green-text">🟢 5 نقاط خضراء</div>
+        <div class="green-text">🟢 2 نقاط خضراء</div>
+        <div class="green-text">🟢 1 نقطة خضراء</div>
+
+        <div class="yellow-text">🟡 10 نقاط صفراء</div>
+        <div class="yellow-text">🟡 6 نقاط صفراء</div>
+        <div class="yellow-text">🟡 5 نقاط صفراء</div>
+        <div class="yellow-text">🟡 2 نقاط صفراء</div>
+        <div class="yellow-text">🟡 1 نقطة صفراء</div>
+
+    </div>
+
+    <div id="wheelResult" class="wheel-result">
+        حظاً موفقاً! 🍀
+    </div>
+
+    <button
+        id="spinWheelButton"
+        class="main-button"
+        onclick="spinWheel()">
+        🎡 أدر العجلة
+    </button>
+
+    <button class="secondary-button" onclick="showModes()">
+        رجوع
+    </button>
+
+</section>
+/* =====================================
+   FOOTBALL QUIZ - STAGES SYSTEM
+   CODE 2/3 - PART 1/2
+   ADDITION ONLY
+===================================== */
+
+const STAGES_KEY = "footballQuizStages_v1";
+
+const extraPlayersDatabase = {
+
+  easy: [
+    ["Erling Haaland","النرويج","Manchester City","مهاجم"],
+    ["Jude Bellingham","إنجلترا","Real Madrid","وسط"],
+    ["Vinicius Junior","البرازيل","Real Madrid","جناح"],
+    ["Harry Kane","إنجلترا","Bayern Munich","مهاجم"],
+    ["Mohamed Salah","مصر","Liverpool","جناح"],
+
+    ["Robert Lewandowski","بولندا","Barcelona","مهاجم"],
+    ["Kevin De Bruyne","بلجيكا","Manchester City","وسط"],
+    ["Sadio Mane","السنغال","Al Nassr","جناح"],
+    ["Son Heung-min","كوريا الجنوبية","Tottenham","جناح"],
+    ["Virgil van Dijk","هولندا","Liverpool","مدافع"],
+
+    ["Pedri","إسبانيا","Barcelona","وسط"],
+    ["Gavi","إسبانيا","Barcelona","وسط"],
+    ["Bukayo Saka","إنجلترا","Arsenal","جناح"],
+    ["Phil Foden","إنجلترا","Manchester City","وسط"],
+    ["Riyad Mahrez","الجزائر","Al Ahli","جناح"],
+
+    ["Ederson","البرازيل","Manchester City","حارس"],
+    ["Alisson Becker","البرازيل","Liverpool","حارس"],
+    ["Ruben Dias","البرتغال","Manchester City","مدافع"],
+    ["Declan Rice","إنجلترا","Arsenal","وسط"],
+    ["Lautaro Martinez","الأرجنتين","Inter Milan","مهاجم"]
+  ],
+
+  hard: [
+    ["Joshua Kimmich","ألمانيا","Bayern Munich","وسط"],
+    ["Bruno Fernandes","البرتغال","Manchester United","وسط"],
+    ["Federico Valverde","الأوروغواي","Real Madrid","وسط"],
+    ["Joao Cancelo","البرتغال","Barcelona","مدافع"],
+    ["Son Heung-min","كوريا الجنوبية","Tottenham","جناح"],
+
+    ["Casemiro","البرازيل","Manchester United","وسط"],
+    ["Paulo Dybala","الأرجنتين","Roma","مهاجم"],
+    ["Rafael Leao","البرتغال","AC Milan","جناح"],
+    ["Martin Odegaard","النرويج","Arsenal","وسط"],
+    ["Victor Osimhen","نيجيريا","Galatasaray","مهاجم"],
+
+    ["Bernardo Silva","البرتغال","Manchester City","وسط"],
+    ["Frenkie de Jong","هولندا","Barcelona","وسط"],
+    ["Achraf Hakimi","المغرب","PSG","مدافع"],
+    ["Antony","البرازيل","Manchester United","جناح"],
+    ["Ousmane Dembele","فرنسا","PSG","جناح"],
+
+    ["Nicolo Barella","إيطاليا","Inter Milan","وسط"],
+    ["Jamal Musiala","ألمانيا","Bayern Munich","وسط"],
+    ["Khvicha Kvaratskhelia","جورجيا","Napoli","جناح"],
+    ["Enzo Fernandez","الأرجنتين","Chelsea","وسط"],
+    ["Darwin Nunez","الأوروغواي","Liverpool","مهاجم"]
+  ],
+
+  legend: [
+    ["Zinedine Zidane","فرنسا","Real Madrid","وسط"],
+    ["Ronaldinho","البرازيل","Barcelona","وسط"],
+    ["Ronaldo Nazario","البرازيل","Real Madrid","مهاجم"],
+    ["Thierry Henry","فرنسا","Arsenal","مهاجم"],
+    ["Andres Iniesta","إسبانيا","Barcelona","وسط"],
+
+    ["Xavi Hernandez","إسبانيا","Barcelona","وسط"],
+    ["Kaka","البرازيل","AC Milan","وسط"],
+    ["Didier Drogba","ساحل العاج","Chelsea","مهاجم"],
+    ["David Beckham","إنجلترا","Manchester United","وسط"],
+    ["Francesco Totti","إيطاليا","Roma","مهاجم"],
+
+    ["Wayne Rooney","إنجلترا","Manchester United","مهاجم"],
+    ["Steven Gerrard","إنجلترا","Liverpool","وسط"],
+    ["Frank Lampard","إنجلترا","Chelsea","وسط"],
+    ["Andrea Pirlo","إيطاليا","Juventus","وسط"],
+    ["Carles Puyol","إسبانيا","Barcelona","مدافع"],
+
+    ["Samuel Eto'o","الكاميرون","Barcelona","مهاجم"],
+    ["Luis Figo","البرتغال","Real Madrid","جناح"],
+    ["Patrick Vieira","فرنسا","Arsenal","وسط"],
+    ["Iker Casillas","إسبانيا","Real Madrid","حارس"],
+    ["Fabio Cannavaro","إيطاليا","Real Madrid","مدافع"]
+  ]
+
+};
+
+/* إضافة اللاعبين دون حذف اللاعبين الأصليين */
+
+Object.keys(extraPlayersDatabase).forEach(level => {
+
+  extraPlayersDatabase[level].forEach(player => {
+
+    playersDatabase[level].push({
+      name: player[0],
+      nationality: player[1],
+      club: player[2],
+      position: player[3],
+      image: ""
+    });
+
+  });
+
+});
+
+/* حفظ تقدم المراحل لكل حساب */
+
+function getStagesProgress() {
+
+  const profile = getProfile();
+
+  if (!profile || !profile.id) return null;
+
+  const key = STAGES_KEY + "_" + profile.id;
+
+  let data = JSON.parse(localStorage.getItem(key) || "null");
+
+  if (!data) {
+
+    data = {
+      easy: 0,
+      hard: 0,
+      legend: 0,
+      currentLevel: "easy",
+      currentStage: 1
+    };
+
+    localStorage.setItem(key, JSON.stringify(data));
+  }
+
+  return data;
+}
+
+function saveStagesProgress(data) {
+
+  const profile = getProfile();
+
+  if (!profile || !profile.id) return;
+
+  const key = STAGES_KEY + "_" + profile.id;
+
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
+/* التحقق من فتح المستوى */
+
+function isLevelUnlocked(level) {
+
+  const progress = getStagesProgress();
+
+  if (!progress) return false;
+
+  if (level === "easy") return true;
+
+  if (level === "hard") {
+    return progress.easy >= 5;
+  }
+
+  if (level === "legend") {
+    return progress.hard >= 5;
+  }
+
+  return false;
+}
+/* =====================================
+   FOOTBALL QUIZ
+   CODE 3/3 - FORTUNE WHEEL
+===================================== */
+
+/* إضافة رصيد النقاط الصفراء للحسابات القديمة */
+
+function getYellowPoints() {
+    const profile = getProfile();
+
+    if (!profile) return 0;
+
+    if (typeof profile.yellowPoints !== "number") {
+        profile.yellowPoints = 0;
+        updateUserRecord(profile);
+    }
+
+    return profile.yellowPoints;
+}
+
+function addYellowPoints(amount) {
+    const profile = getProfile();
+
+    if (!profile) return;
+
+    profile.yellowPoints =
+        (Number(profile.yellowPoints) || 0) + amount;
+
+    updateUserRecord(profile);
+
+    if (typeof openProfile === "function") {
+        openProfile();
+    }
+}
+
+/* جوائز عجلة الحظ */
+
+const fortunePrizes = [
+    { type: "green", points: 10 },
+    { type: "yellow", points: 10 },
+    { type: "green", points: 6 },
+    { type: "yellow", points: 6 },
+    { type: "green", points: 5 },
+    { type: "yellow", points: 5 },
+    { type: "green", points: 2 },
+    { type: "yellow", points: 2 },
+    { type: "green", points: 1 },
+    { type: "yellow", points: 1 }
+];
+
+/* تاريخ تونس */
+
+function getTunisiaDateKey() {
+    return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Africa/Tunis",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).format(new Date());
+}
+
+/* منع أكثر من دورة في اليوم */
+
+function getWheelStorageKey() {
+    const profile = getProfile();
+
+    if (!profile) return null;
+
+    return "footballQuizWheel_" + profile.id;
+}
+
+function hasUsedWheelToday() {
+    const key = getWheelStorageKey();
+
+    if (!key) return true;
+
+    const saved = localStorage.getItem(key);
+
+    return saved === getTunisiaDateKey();
+}
+
+/* فتح شاشة العجلة */
+
+function openFortuneWheel() {
+    if (!getProfile()) {
+        alert("سجّل الدخول أولاً!");
+        return;
+    }
+
+    showScreen("wheelScreen");
+
+    const button = document.getElementById("spinWheelButton");
+    const result = document.getElementById("wheelResult");
+
+    if (hasUsedWheelToday()) {
+        button.disabled = true;
+        button.textContent = "انتهت دورة اليوم";
+
+        result.textContent =
+            "🎁 استعملت عجلة الحظ اليوم. ارجع غدوة!";
+    } else {
+        button.disabled = false;
+        button.textContent = "🎡 أدر العجلة";
+
+        result.textContent = "حظاً موفقاً! 🍀";
+    }
+}
+
+/* تشغيل العجلة */
+
+let wheelIsSpinning = false;
+
+function spinWheel() {
+
+    if (wheelIsSpinning) return;
+
+    if (!getProfile()) {
+        alert("سجّل الدخول أولاً!");
+        return;
+    }
+
+    if (hasUsedWheelToday()) {
+        alert("يمكنك استعمال العجلة مرة واحدة فقط في اليوم!");
+        return;
+    }
+
+    const wheel = document.getElementById("fortuneWheel");
+    const button = document.getElementById("spinWheelButton");
+    const result = document.getElementById("wheelResult");
+
+    if (!wheel || !button || !result) return;
+
+    wheelIsSpinning = true;
+    button.disabled = true;
+
+    const prizeIndex = Math.floor(
+        Math.random() * fortunePrizes.length
+    );
+
+    const prize = fortunePrizes[prizeIndex];
+
+    const segmentAngle = 360 / fortunePrizes.length;
+
+    const targetAngle =
+        360 - (prizeIndex * segmentAngle + segmentAngle / 2);
+
+    const finalRotation = 360 * 6 + targetAngle;
+
+    wheel.style.transform =
+        "rotate(" + finalRotation + "deg)";
+
+    setTimeout(() => {
+
+        /* تسجيل استعمال دورة اليوم */
+
+        const key = getWheelStorageKey();
+
+        localStorage.setItem(key, getTunisiaDateKey());
+
+        /* منح الجائزة */
+
+        if (prize.type === "green") {
+
+            const profile = getProfile();
+
+            profile.greenPoints =
+                (Number(profile.greenPoints) || 0) + prize.points;
+
+            updateUserRecord(profile);
+
+            result.innerHTML =
+                "🎉 ربحت " + prize.points +
+                " نقاط خضراء 🟢";
+
+        } else {
+
+            addYellowPoints(prize.points);
+
+            result.innerHTML =
+                "🎉 ربحت " + prize.points +
+                " نقاط صفراء 🟡";
+        }
+
+        button.textContent = "انتهت دورة اليوم";
+
+        wheelIsSpinning = false;
+
+    }, 4200);
+}
+
  
